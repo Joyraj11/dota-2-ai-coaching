@@ -1,1 +1,1 @@
-"""Local HTTP API for the core pipeline. No dashboard in Phase 1."""
+"""Local HTTP API, WebSocket and dashboard for the coach."""

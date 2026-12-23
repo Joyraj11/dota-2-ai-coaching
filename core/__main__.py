@@ -1,4 +1,4 @@
-"""Run the Phase 1 pipeline beside Dota. No dashboard."""
+"""Run the coach beside Dota: pipeline plus the dashboard."""
 
 from __future__ import annotations
 
@@ -14,9 +14,14 @@ from core.pipeline import Pipeline
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Dota 2 AI coach core pipeline")
+    parser = argparse.ArgumentParser(description="Dota 2 AI coach")
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--recordings", type=Path, default=None)
+    parser.add_argument(
+        "--phone",
+        action="store_true",
+        help="Allow phone access on the local network. Off by default. Needs a pairing code.",
+    )
     args = parser.parse_args()
     settings = load_settings()
     token = settings.token if settings else os.environ.get("DOTA_COACH_TOKEN", "")
@@ -25,8 +30,14 @@ def main() -> int:
         raise SystemExit("No GSI token. Run capture setup first, or set DOTA_COACH_TOKEN.")
     folder = args.recordings or (kit_home() / "recordings")
     pipeline = Pipeline(folder, token=token)
-    app = create_app(pipeline, token, host=ADDRESS, port=port)
-    uvicorn.run(app, host=ADDRESS, port=port, log_level="warning")
+    app = create_app(pipeline, token, host=ADDRESS, port=port, phone=args.phone)
+    bind = "0.0.0.0" if args.phone else ADDRESS  # noqa: S104
+    if args.phone:
+        print(f"Phone pairing code: {app.state.pairing_code}")
+        print("GSI stays on localhost. Open the dashboard with ?pair=CODE")
+    else:
+        print(f"Dashboard: http://127.0.0.1:{port}/")
+    uvicorn.run(app, host=bind, port=port, log_level="warning")
     return 0
 
 

@@ -1,0 +1,1846 @@
+{
+  "abilities": {
+    "axe_battle_hunger": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "Battle Hunger",
+      "name": "axe_battle_hunger",
+      "patch_checked": "7.42a"
+    },
+    "axe_berserkers_call": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "Berserker's Call",
+      "name": "axe_berserkers_call",
+      "patch_checked": "7.42a"
+    },
+    "axe_counter_helix": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "Counter Helix",
+      "name": "axe_counter_helix",
+      "patch_checked": "7.42a"
+    },
+    "axe_culling_blade": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "Culling Blade",
+      "name": "axe_culling_blade",
+      "patch_checked": "7.42a"
+    },
+    "axe_one_man_army": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "One Man Army",
+      "name": "axe_one_man_army",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_brilliance_aura": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Arcane Aura",
+      "name": "crystal_maiden_brilliance_aura",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_crystal_clone": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Crystal Clone",
+      "name": "crystal_maiden_crystal_clone",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_crystal_nova": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Crystal Nova",
+      "name": "crystal_maiden_crystal_nova",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_freezing_field": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Freezing Field",
+      "name": "crystal_maiden_freezing_field",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_freezing_field_stop": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Stop Freezing Field",
+      "name": "crystal_maiden_freezing_field_stop",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_frostbite": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Frostbite",
+      "name": "crystal_maiden_frostbite",
+      "patch_checked": "7.42a"
+    },
+    "crystal_maiden_glacial_guard": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "Glacial Guard",
+      "name": "crystal_maiden_glacial_guard",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_frost_arrows": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Frost Arrows",
+      "name": "drow_ranger_frost_arrows",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_glacier": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Glacier",
+      "name": "drow_ranger_glacier",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_marksmanship": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Marksmanship",
+      "name": "drow_ranger_marksmanship",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_multishot": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Multishot",
+      "name": "drow_ranger_multishot",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_trueshot": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Precision Aura",
+      "name": "drow_ranger_trueshot",
+      "patch_checked": "7.42a"
+    },
+    "drow_ranger_wave_of_silence": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "Gust",
+      "name": "drow_ranger_wave_of_silence",
+      "patch_checked": "7.42a"
+    },
+    "juggernaut_blade_dance": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "Blade Dance",
+      "name": "juggernaut_blade_dance",
+      "patch_checked": "7.42a"
+    },
+    "juggernaut_blade_fury": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "Blade Fury",
+      "name": "juggernaut_blade_fury",
+      "patch_checked": "7.42a"
+    },
+    "juggernaut_bladeform": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "Bladeform",
+      "name": "juggernaut_bladeform",
+      "patch_checked": "7.42a"
+    },
+    "juggernaut_healing_ward": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "Healing Ward",
+      "name": "juggernaut_healing_ward",
+      "patch_checked": "7.42a"
+    },
+    "juggernaut_omni_slash": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "Omnislash",
+      "name": "juggernaut_omni_slash",
+      "patch_checked": "7.42a"
+    },
+    "lina_dragon_slave": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Dragon Slave",
+      "name": "lina_dragon_slave",
+      "patch_checked": "7.42a"
+    },
+    "lina_fiery_soul": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Fiery Soul",
+      "name": "lina_fiery_soul",
+      "patch_checked": "7.42a"
+    },
+    "lina_flame_cloak": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Flame Cloak",
+      "name": "lina_flame_cloak",
+      "patch_checked": "7.42a"
+    },
+    "lina_laguna_blade": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Laguna Blade",
+      "name": "lina_laguna_blade",
+      "patch_checked": "7.42a"
+    },
+    "lina_light_strike_array": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Light Strike Array",
+      "name": "lina_light_strike_array",
+      "patch_checked": "7.42a"
+    },
+    "lina_slow_burn": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "Slow Burn",
+      "name": "lina_slow_burn",
+      "patch_checked": "7.42a"
+    },
+    "lion_finger_of_death": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "Finger of Death",
+      "name": "lion_finger_of_death",
+      "patch_checked": "7.42a"
+    },
+    "lion_impale": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "Earth Spike",
+      "name": "lion_impale",
+      "patch_checked": "7.42a"
+    },
+    "lion_mana_drain": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "Mana Drain",
+      "name": "lion_mana_drain",
+      "patch_checked": "7.42a"
+    },
+    "lion_to_hell_and_back": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "To Hell and Back",
+      "name": "lion_to_hell_and_back",
+      "patch_checked": "7.42a"
+    },
+    "lion_voodoo": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "Hex",
+      "name": "lion_voodoo",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_dark_lord": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Presence of the Dark Lord",
+      "name": "nevermore_dark_lord",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_frenzy": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Feast of Souls",
+      "name": "nevermore_frenzy",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_necromastery": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Necromastery",
+      "name": "nevermore_necromastery",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_requiem": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Requiem of Souls",
+      "name": "nevermore_requiem",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_shadowraze1": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Shadowraze",
+      "name": "nevermore_shadowraze1",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_shadowraze2": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Shadowraze",
+      "name": "nevermore_shadowraze2",
+      "patch_checked": "7.42a"
+    },
+    "nevermore_shadowraze3": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Shadowraze",
+      "name": "nevermore_shadowraze3",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_blur": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Blur",
+      "name": "phantom_assassin_blur",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_coup_de_grace": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Coup de Grace",
+      "name": "phantom_assassin_coup_de_grace",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_fan_of_knives": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Fan of Knives",
+      "name": "phantom_assassin_fan_of_knives",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_immaterial": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Immaterial",
+      "name": "phantom_assassin_immaterial",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_phantom_strike": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Phantom Strike",
+      "name": "phantom_assassin_phantom_strike",
+      "patch_checked": "7.42a"
+    },
+    "phantom_assassin_stifling_dagger": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Stifling Dagger",
+      "name": "phantom_assassin_stifling_dagger",
+      "patch_checked": "7.42a"
+    },
+    "sniper_assassinate": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Assassinate",
+      "name": "sniper_assassinate",
+      "patch_checked": "7.42a"
+    },
+    "sniper_concussive_grenade": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Concussive Grenade",
+      "name": "sniper_concussive_grenade",
+      "patch_checked": "7.42a"
+    },
+    "sniper_headshot": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Headshot",
+      "name": "sniper_headshot",
+      "patch_checked": "7.42a"
+    },
+    "sniper_keen_scope": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Keen Scope",
+      "name": "sniper_keen_scope",
+      "patch_checked": "7.42a"
+    },
+    "sniper_shrapnel": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Shrapnel",
+      "name": "sniper_shrapnel",
+      "patch_checked": "7.42a"
+    },
+    "sniper_take_aim": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "Take Aim",
+      "name": "sniper_take_aim",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_hp_300": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+300 Health",
+      "name": "special_bonus_hp_300",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_mp_regen_175": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+1.75 Mana Regen",
+      "name": "special_bonus_mp_regen_175",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+8 Battle Hunger Damage Per Second",
+      "name": "special_bonus_unique_axe",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_2": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+70 Berserker's Call AoE",
+      "name": "special_bonus_unique_axe_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_4": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+40 Counter Helix Damage",
+      "name": "special_bonus_unique_axe_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_5": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+150 Culling Blade Damage",
+      "name": "special_bonus_unique_axe_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_7": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+10 Berserker's Call Armor",
+      "name": "special_bonus_unique_axe_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_8": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+8% Movement Speed per active Battle Hunger",
+      "name": "special_bonus_unique_axe_8",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_axe_culling_blade_speed_duration": {
+      "hero": "npc_dota_hero_axe",
+      "localized_name": "+3s Culling Blade Kill Buff Bonus Duration",
+      "name": "special_bonus_unique_axe_culling_blade_speed_duration",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_1": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "+1.0s Frostbite Duration",
+      "name": "special_bonus_unique_crystal_maiden_1",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_2": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "+300 Crystal Nova Damage",
+      "name": "special_bonus_unique_crystal_maiden_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_3": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "+45 Freezing Field Damage",
+      "name": "special_bonus_unique_crystal_maiden_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_5": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "-4.5s Crystal Nova Cooldown",
+      "name": "special_bonus_unique_crystal_maiden_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_frostbite_castrange": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "+100 Frostbite Cast Range",
+      "name": "special_bonus_unique_crystal_maiden_frostbite_castrange",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_crystal_maiden_glacial_guard_mana_multiplier": {
+      "hero": "npc_dota_hero_crystal_maiden",
+      "localized_name": "+20% Glacial Guard Mana Spent To Barrier",
+      "name": "special_bonus_unique_crystal_maiden_glacial_guard_mana_multiplier",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_1": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "+25% Multishot Damage",
+      "name": "special_bonus_unique_drow_ranger_1",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_2": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "+1 Multishot Arrow Per Wave",
+      "name": "special_bonus_unique_drow_ranger_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_3": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "+8% Marksmanship Chance",
+      "name": "special_bonus_unique_drow_ranger_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_6": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "-6s Multishot Cooldown",
+      "name": "special_bonus_unique_drow_ranger_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_7": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "-18% Frost Arrows Mana Cost",
+      "name": "special_bonus_unique_drow_ranger_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_8": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "+2 Multishot Waves",
+      "name": "special_bonus_unique_drow_ranger_8",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_drow_ranger_gust_selfmovespeed": {
+      "hero": "npc_dota_hero_drow_ranger",
+      "localized_name": "50% Gust Self Movement Speed",
+      "name": "special_bonus_unique_drow_ranger_gust_selfmovespeed",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_3": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "-1.0s Bladeform Stack Gain Interval",
+      "name": "special_bonus_unique_juggernaut_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_4": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "+15% Blade Dance Crit Damage",
+      "name": "special_bonus_unique_juggernaut_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_5": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "-12s Healing Ward Cooldown",
+      "name": "special_bonus_unique_juggernaut_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_blade_dance_lifesteal": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "+40% Blade Dance Lifesteal",
+      "name": "special_bonus_unique_juggernaut_blade_dance_lifesteal",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_blade_fury_cooldown": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "-3s Blade Fury Cooldown",
+      "name": "special_bonus_unique_juggernaut_blade_fury_cooldown",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_blade_fury_movespeed": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "45 Movement Speed During Blade Fury",
+      "name": "special_bonus_unique_juggernaut_blade_fury_movespeed",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_omnislash_cooldown": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "-15s Omnislash Cooldown",
+      "name": "special_bonus_unique_juggernaut_omnislash_cooldown",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_juggernaut_omnislash_duration": {
+      "hero": "npc_dota_hero_juggernaut",
+      "localized_name": "+1s Omnislash Duration",
+      "name": "special_bonus_unique_juggernaut_omnislash_duration",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_1": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "-3s Dragon Slave Cooldown",
+      "name": "special_bonus_unique_lina_1",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_2": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "+10/1% Fiery Soul Per Stack",
+      "name": "special_bonus_unique_lina_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_3": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "+110 Light Strike Array Damage",
+      "name": "special_bonus_unique_lina_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_4": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "+100 Light Strike Array Cast Range",
+      "name": "special_bonus_unique_lina_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_6": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "-20s Laguna Blade Cooldown",
+      "name": "special_bonus_unique_lina_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_7": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "+1s Slow Burn Duration",
+      "name": "special_bonus_unique_lina_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lina_crit_debuff": {
+      "hero": "npc_dota_hero_lina",
+      "localized_name": "150% Attack Crit On Targets Affected By Slow Burn",
+      "name": "special_bonus_unique_lina_crit_debuff",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_10": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "Earth Spike affects a 30 degree cone",
+      "name": "special_bonus_unique_lion_10",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_11": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "+45 Mana Drain Mana Per Second",
+      "name": "special_bonus_unique_lion_11",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_2": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "+600 Earth Spike cast range/travel distance",
+      "name": "special_bonus_unique_lion_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_4": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "+250 AoE Hex",
+      "name": "special_bonus_unique_lion_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_5": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "-2.0s Hex Cooldown",
+      "name": "special_bonus_unique_lion_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_6": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "+10% Mana Drain Slow",
+      "name": "special_bonus_unique_lion_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_lion_8": {
+      "hero": "npc_dota_hero_lion",
+      "localized_name": "+20 Finger of Death Damage Per Kill",
+      "name": "special_bonus_unique_lion_8",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_1": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "+5 Necromastery Max Souls",
+      "name": "special_bonus_unique_nevermore_1",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_3": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "+1/2% Presence Armor/Resist Reduction",
+      "name": "special_bonus_unique_nevermore_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_6": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "+0.5s Requiem Fear and Slow Duration",
+      "name": "special_bonus_unique_nevermore_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_7": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "+30 Shadowraze Stack Damage",
+      "name": "special_bonus_unique_nevermore_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_frenzy_castspeed": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Feast of Souls Grants +30% Cast Speed",
+      "name": "special_bonus_unique_nevermore_frenzy_castspeed",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_frenzy_heal_per_soul": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Feast of Souls Heals 25 HP Per Soul",
+      "name": "special_bonus_unique_nevermore_frenzy_heal_per_soul",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_frenzy_max_collection_count": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "+2 Feast of Souls Souls Collected Per Hero",
+      "name": "special_bonus_unique_nevermore_frenzy_max_collection_count",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_nevermore_raze_procsattacks": {
+      "hero": "npc_dota_hero_nevermore",
+      "localized_name": "Shadowraze Applies Attack Damage",
+      "name": "special_bonus_unique_nevermore_raze_procsattacks",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "Triple Strike Stifling Dagger",
+      "name": "special_bonus_unique_phantom_assassin",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_2": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+10% Coup de Grace chance",
+      "name": "special_bonus_unique_phantom_assassin_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_3": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+15% Immaterial Evasion",
+      "name": "special_bonus_unique_phantom_assassin_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_4": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+0.5s Phantom Strike Duration",
+      "name": "special_bonus_unique_phantom_assassin_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_5": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+20% Stifling Dagger Damage",
+      "name": "special_bonus_unique_phantom_assassin_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_6": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+200 Phantom Strike Cast Range",
+      "name": "special_bonus_unique_phantom_assassin_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_7": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "-2.5s Stifling Dagger Cooldown",
+      "name": "special_bonus_unique_phantom_assassin_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_phantom_assassin_strike_aspd": {
+      "hero": "npc_dota_hero_phantom_assassin",
+      "localized_name": "+60 Phantom Strike Attack Speed",
+      "name": "special_bonus_unique_phantom_assassin_strike_aspd",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_1": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+150 Assassinate Damage",
+      "name": "special_bonus_unique_sniper_1",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_2": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "-30s Shrapnel Charge Restore Time",
+      "name": "special_bonus_unique_sniper_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_3": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+50 Max Headshot Knockback Distance",
+      "name": "special_bonus_unique_sniper_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_4": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+2s Take Aim Duration",
+      "name": "special_bonus_unique_sniper_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_5": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+50 Take Aim Passive Attack Range",
+      "name": "special_bonus_unique_sniper_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_6": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+45 Attack Speed During Take Aim",
+      "name": "special_bonus_unique_sniper_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_headshot_damage": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+30 Headshot Damage",
+      "name": "special_bonus_unique_sniper_headshot_damage",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sniper_shrapnel_damage": {
+      "hero": "npc_dota_hero_sniper",
+      "localized_name": "+30% Shrapnel Damage",
+      "name": "special_bonus_unique_sniper_shrapnel_damage",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "-3s Spectral Dagger Cooldown",
+      "name": "special_bonus_unique_spectre",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_2": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+10 Desolate Damage",
+      "name": "special_bonus_unique_spectre_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_3": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+12% Spectral Dagger Slow/Bonus",
+      "name": "special_bonus_unique_spectre_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_4": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+12% All Spectre Illusion Damage",
+      "name": "special_bonus_unique_spectre_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_5": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+4% Dispersion",
+      "name": "special_bonus_unique_spectre_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_6": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+80 Spectral Dagger Damage",
+      "name": "special_bonus_unique_spectre_6",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_spectre_shadow_step_duration": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "+0.75s Shadow Step Duration",
+      "name": "special_bonus_unique_spectre_shadow_step_duration",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_2": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+50% God's Strength Damage",
+      "name": "special_bonus_unique_sven_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_3": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "-12s God's Strength Cooldown",
+      "name": "special_bonus_unique_sven_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_4": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+1s Storm Hammer Stun Duration",
+      "name": "special_bonus_unique_sven_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_5": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+3.5s Warcry Duration",
+      "name": "special_bonus_unique_sven_5",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_7": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+8 Warcry Armor",
+      "name": "special_bonus_unique_sven_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_8": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+25% Great Cleave Damage",
+      "name": "special_bonus_unique_sven_8",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_gods_strength_slow_resist": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "+20% God's Strength Slow Resistance",
+      "name": "special_bonus_unique_sven_gods_strength_slow_resist",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_sven_stormhammer_cooldown": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "-25% Storm Hammer Cooldown and Mana Cost",
+      "name": "special_bonus_unique_sven_stormhammer_cooldown",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+6 Fury Swipes Damage",
+      "name": "special_bonus_unique_ursa",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_2": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+300 Earthshock Radius",
+      "name": "special_bonus_unique_ursa_2",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_3": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Earthshock has 2 Charges",
+      "name": "special_bonus_unique_ursa_3",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_4": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+9s Fury Swipes Reset Time",
+      "name": "special_bonus_unique_ursa_4",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_7": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+3 Overpower Attacks",
+      "name": "special_bonus_unique_ursa_7",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_8": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+25% Enrage Status Resistance",
+      "name": "special_bonus_unique_ursa_8",
+      "patch_checked": "7.42a"
+    },
+    "special_bonus_unique_ursa_maul_health": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "+0.5% Maul Health As Damage",
+      "name": "special_bonus_unique_ursa_maul_health",
+      "patch_checked": "7.42a"
+    },
+    "spectre_desolate": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Desolate",
+      "name": "spectre_desolate",
+      "patch_checked": "7.42a"
+    },
+    "spectre_dispersion": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Dispersion",
+      "name": "spectre_dispersion",
+      "patch_checked": "7.42a"
+    },
+    "spectre_haunt": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Haunt",
+      "name": "spectre_haunt",
+      "patch_checked": "7.42a"
+    },
+    "spectre_reality": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Reality",
+      "name": "spectre_reality",
+      "patch_checked": "7.42a"
+    },
+    "spectre_shadow_step": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Shadow Step",
+      "name": "spectre_shadow_step",
+      "patch_checked": "7.42a"
+    },
+    "spectre_spectral_dagger": {
+      "hero": "npc_dota_hero_spectre",
+      "localized_name": "Spectral Dagger",
+      "name": "spectre_spectral_dagger",
+      "patch_checked": "7.42a"
+    },
+    "sven_gods_strength": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "God's Strength",
+      "name": "sven_gods_strength",
+      "patch_checked": "7.42a"
+    },
+    "sven_great_cleave": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "Great Cleave",
+      "name": "sven_great_cleave",
+      "patch_checked": "7.42a"
+    },
+    "sven_storm_bolt": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "Storm Hammer",
+      "name": "sven_storm_bolt",
+      "patch_checked": "7.42a"
+    },
+    "sven_warcry": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "Warcry",
+      "name": "sven_warcry",
+      "patch_checked": "7.42a"
+    },
+    "sven_wrath_of_god": {
+      "hero": "npc_dota_hero_sven",
+      "localized_name": "Wrath of God",
+      "name": "sven_wrath_of_god",
+      "patch_checked": "7.42a"
+    },
+    "ursa_earthshock": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Earthshock",
+      "name": "ursa_earthshock",
+      "patch_checked": "7.42a"
+    },
+    "ursa_enrage": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Enrage",
+      "name": "ursa_enrage",
+      "patch_checked": "7.42a"
+    },
+    "ursa_fury_swipes": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Fury Swipes",
+      "name": "ursa_fury_swipes",
+      "patch_checked": "7.42a"
+    },
+    "ursa_maul": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Maul",
+      "name": "ursa_maul",
+      "patch_checked": "7.42a"
+    },
+    "ursa_overpower": {
+      "hero": "npc_dota_hero_ursa",
+      "localized_name": "Overpower",
+      "name": "ursa_overpower",
+      "patch_checked": "7.42a"
+    }
+  },
+  "data_date": "2026-12-23",
+  "hero_tags": {
+    "npc_dota_hero_axe": {
+      "chain_stun": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "high_sustain": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      },
+      "key_passive": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "pierces_immunity": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_crystal_maiden": {
+      "chain_stun": {
+        "early": 2,
+        "late": 1,
+        "mid": 2
+      },
+      "magic_burst": {
+        "early": 2,
+        "late": 1,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_drow_ranger": {
+      "chain_stun": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 1,
+        "late": 3,
+        "mid": 2
+      },
+      "summons": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      }
+    },
+    "npc_dota_hero_juggernaut": {
+      "elusive": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 2,
+        "late": 3,
+        "mid": 2
+      },
+      "spell_immunity": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "summons": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      }
+    },
+    "npc_dota_hero_lina": {
+      "chain_stun": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "magic_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 3
+      },
+      "physical_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_lion": {
+      "chain_stun": {
+        "early": 3,
+        "late": 2,
+        "mid": 3
+      },
+      "magic_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_nevermore": {
+      "magic_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 2,
+        "late": 3,
+        "mid": 3
+      }
+    },
+    "npc_dota_hero_phantom_assassin": {
+      "elusive": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "evasion": {
+        "early": 0,
+        "late": 3,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 1,
+        "late": 3,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_sniper": {
+      "magic_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 1,
+        "late": 3,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_spectre": {
+      "elusive": {
+        "early": 1,
+        "late": 2,
+        "mid": 2
+      },
+      "high_sustain": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      },
+      "physical_burst": {
+        "early": 1,
+        "late": 3,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_sven": {
+      "chain_stun": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "high_sustain": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      },
+      "magic_burst": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "physical_burst": {
+        "early": 1,
+        "late": 3,
+        "mid": 2
+      }
+    },
+    "npc_dota_hero_ursa": {
+      "chain_stun": {
+        "early": 2,
+        "late": 2,
+        "mid": 2
+      },
+      "high_sustain": {
+        "early": 1,
+        "late": 1,
+        "mid": 1
+      },
+      "key_passive": {
+        "early": 2,
+        "late": 3,
+        "mid": 3
+      },
+      "physical_burst": {
+        "early": 2,
+        "late": 3,
+        "mid": 3
+      }
+    }
+  },
+  "heroes": {
+    "npc_dota_hero_axe": {
+      "attack_type": "Melee",
+      "id": 2,
+      "localized_name": "Axe",
+      "name": "npc_dota_hero_axe",
+      "patch_checked": "7.42a",
+      "primary_attr": "str",
+      "roles": [
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Carry"
+      ],
+      "slug": "axe"
+    },
+    "npc_dota_hero_crystal_maiden": {
+      "attack_type": "Ranged",
+      "id": 5,
+      "localized_name": "Crystal Maiden",
+      "name": "npc_dota_hero_crystal_maiden",
+      "patch_checked": "7.42a",
+      "primary_attr": "int",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker"
+      ],
+      "slug": "crystal_maiden"
+    },
+    "npc_dota_hero_drow_ranger": {
+      "attack_type": "Ranged",
+      "id": 6,
+      "localized_name": "Drow Ranger",
+      "name": "npc_dota_hero_drow_ranger",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Pusher"
+      ],
+      "slug": "drow_ranger"
+    },
+    "npc_dota_hero_juggernaut": {
+      "attack_type": "Melee",
+      "id": 8,
+      "localized_name": "Juggernaut",
+      "name": "npc_dota_hero_juggernaut",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Escape"
+      ],
+      "slug": "juggernaut"
+    },
+    "npc_dota_hero_lina": {
+      "attack_type": "Ranged",
+      "id": 25,
+      "localized_name": "Lina",
+      "name": "npc_dota_hero_lina",
+      "patch_checked": "7.42a",
+      "primary_attr": "int",
+      "roles": [
+        "Support",
+        "Carry",
+        "Nuker",
+        "Disabler"
+      ],
+      "slug": "lina"
+    },
+    "npc_dota_hero_lion": {
+      "attack_type": "Ranged",
+      "id": 26,
+      "localized_name": "Lion",
+      "name": "npc_dota_hero_lion",
+      "patch_checked": "7.42a",
+      "primary_attr": "int",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker",
+        "Initiator"
+      ],
+      "slug": "lion"
+    },
+    "npc_dota_hero_nevermore": {
+      "attack_type": "Ranged",
+      "id": 11,
+      "localized_name": "Shadow Fiend",
+      "name": "npc_dota_hero_nevermore",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Nuker"
+      ],
+      "slug": "nevermore"
+    },
+    "npc_dota_hero_phantom_assassin": {
+      "attack_type": "Melee",
+      "id": 44,
+      "localized_name": "Phantom Assassin",
+      "name": "npc_dota_hero_phantom_assassin",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Escape"
+      ],
+      "slug": "phantom_assassin"
+    },
+    "npc_dota_hero_sniper": {
+      "attack_type": "Ranged",
+      "id": 35,
+      "localized_name": "Sniper",
+      "name": "npc_dota_hero_sniper",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Nuker"
+      ],
+      "slug": "sniper"
+    },
+    "npc_dota_hero_spectre": {
+      "attack_type": "Melee",
+      "id": 67,
+      "localized_name": "Spectre",
+      "name": "npc_dota_hero_spectre",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Escape"
+      ],
+      "slug": "spectre"
+    },
+    "npc_dota_hero_sven": {
+      "attack_type": "Melee",
+      "id": 18,
+      "localized_name": "Sven",
+      "name": "npc_dota_hero_sven",
+      "patch_checked": "7.42a",
+      "primary_attr": "str",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "slug": "sven"
+    },
+    "npc_dota_hero_ursa": {
+      "attack_type": "Melee",
+      "id": 70,
+      "localized_name": "Ursa",
+      "name": "npc_dota_hero_ursa",
+      "patch_checked": "7.42a",
+      "primary_attr": "agi",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Disabler"
+      ],
+      "slug": "ursa"
+    }
+  },
+  "item_tags": {
+    "item_blink": [
+      "mobility"
+    ],
+    "item_invis_sword": [
+      "mobility"
+    ],
+    "item_maelstrom": [
+      "wave_clear"
+    ],
+    "item_monkey_king_bar": [
+      "accuracy"
+    ],
+    "item_power_treads": [
+      "mobility"
+    ]
+  },
+  "items": {
+    "item_belt_of_strength": {
+      "components": [],
+      "cost": 450,
+      "created": false,
+      "id": 17,
+      "key": "belt_of_strength",
+      "localized_name": "Belt of Strength",
+      "name": "item_belt_of_strength",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_blink": {
+      "components": [],
+      "cost": 2250,
+      "created": false,
+      "id": 1,
+      "key": "blink",
+      "localized_name": "Blink Dagger",
+      "name": "item_blink",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": [
+        "mobility"
+      ]
+    },
+    "item_blitz_knuckles": {
+      "components": [],
+      "cost": 1000,
+      "created": false,
+      "id": 485,
+      "key": "blitz_knuckles",
+      "localized_name": "Blitz Knuckles",
+      "name": "item_blitz_knuckles",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_boots": {
+      "components": [],
+      "cost": 500,
+      "created": false,
+      "id": 29,
+      "key": "boots",
+      "localized_name": "Boots of Speed",
+      "name": "item_boots",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_boots_of_elves": {
+      "components": [],
+      "cost": 450,
+      "created": false,
+      "id": 18,
+      "key": "boots_of_elves",
+      "localized_name": "Band of Elvenskin",
+      "name": "item_boots_of_elves",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_branches": {
+      "components": [],
+      "cost": 55,
+      "created": false,
+      "id": 16,
+      "key": "branches",
+      "localized_name": "Iron Branch",
+      "name": "item_branches",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_broadsword": {
+      "components": [],
+      "cost": 1000,
+      "created": false,
+      "id": 3,
+      "key": "broadsword",
+      "localized_name": "Broadsword",
+      "name": "item_broadsword",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_circlet": {
+      "components": [],
+      "cost": 155,
+      "created": false,
+      "id": 20,
+      "key": "circlet",
+      "localized_name": "Circlet",
+      "name": "item_circlet",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_claymore": {
+      "components": [],
+      "cost": 1350,
+      "created": false,
+      "id": 5,
+      "key": "claymore",
+      "localized_name": "Claymore",
+      "name": "item_claymore",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_demon_edge": {
+      "components": [],
+      "cost": 2200,
+      "created": false,
+      "id": 51,
+      "key": "demon_edge",
+      "localized_name": "Demon Edge",
+      "name": "item_demon_edge",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_flask": {
+      "components": [],
+      "cost": 100,
+      "created": false,
+      "id": 39,
+      "key": "flask",
+      "localized_name": "Healing Salve",
+      "name": "item_flask",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_gauntlets": {
+      "components": [],
+      "cost": 140,
+      "created": false,
+      "id": 13,
+      "key": "gauntlets",
+      "localized_name": "Gauntlets of Strength",
+      "name": "item_gauntlets",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_gloves": {
+      "components": [],
+      "cost": 450,
+      "created": false,
+      "id": 25,
+      "key": "gloves",
+      "localized_name": "Gloves of Haste",
+      "name": "item_gloves",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_invis_sword": {
+      "components": [
+        "claymore",
+        "blitz_knuckles",
+        "shadow_amulet"
+      ],
+      "cost": 3250,
+      "created": true,
+      "id": 152,
+      "key": "invis_sword",
+      "localized_name": "Shadow Blade",
+      "name": "item_invis_sword",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": [
+        "mobility"
+      ]
+    },
+    "item_maelstrom": {
+      "components": [
+        "mithril_hammer",
+        "gloves"
+      ],
+      "cost": 2950,
+      "created": true,
+      "id": 166,
+      "key": "maelstrom",
+      "localized_name": "Maelstrom",
+      "name": "item_maelstrom",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 900,
+      "shop": true,
+      "tags": [
+        "wave_clear"
+      ]
+    },
+    "item_magic_stick": {
+      "components": [],
+      "cost": 200,
+      "created": false,
+      "id": 34,
+      "key": "magic_stick",
+      "localized_name": "Magic Stick",
+      "name": "item_magic_stick",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_mantle": {
+      "components": [],
+      "cost": 140,
+      "created": false,
+      "id": 15,
+      "key": "mantle",
+      "localized_name": "Mantle of Intelligence",
+      "name": "item_mantle",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_mithril_hammer": {
+      "components": [],
+      "cost": 1600,
+      "created": false,
+      "id": 8,
+      "key": "mithril_hammer",
+      "localized_name": "Mithril Hammer",
+      "name": "item_mithril_hammer",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_monkey_king_bar": {
+      "components": [
+        "demon_edge",
+        "blitz_knuckles",
+        "quarterstaff"
+      ],
+      "cost": 5000,
+      "created": true,
+      "id": 135,
+      "key": "monkey_king_bar",
+      "localized_name": "Monkey King Bar",
+      "name": "item_monkey_king_bar",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 900,
+      "shop": true,
+      "tags": [
+        "accuracy"
+      ]
+    },
+    "item_power_treads": {
+      "components": [
+        "boots",
+        "gloves",
+        "belt_of_strength"
+      ],
+      "cost": 1400,
+      "created": true,
+      "id": 63,
+      "key": "power_treads",
+      "localized_name": "Power Treads",
+      "name": "item_power_treads",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": [
+        "mobility"
+      ]
+    },
+    "item_quarterstaff": {
+      "components": [],
+      "cost": 900,
+      "created": false,
+      "id": 10,
+      "key": "quarterstaff",
+      "localized_name": "Quarterstaff",
+      "name": "item_quarterstaff",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_quelling_blade": {
+      "components": [],
+      "cost": 100,
+      "created": false,
+      "id": 11,
+      "key": "quelling_blade",
+      "localized_name": "Quelling Blade",
+      "name": "item_quelling_blade",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_recipe_maelstrom": {
+      "components": [],
+      "cost": 900,
+      "created": false,
+      "id": 165,
+      "key": "recipe_maelstrom",
+      "localized_name": "Maelstrom Recipe",
+      "name": "item_recipe_maelstrom",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_recipe_monkey_king_bar": {
+      "components": [],
+      "cost": 900,
+      "created": false,
+      "id": 134,
+      "key": "recipe_monkey_king_bar",
+      "localized_name": "Monkey King Bar Recipe",
+      "name": "item_recipe_monkey_king_bar",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_recipe_wraith_band": {
+      "components": [],
+      "cost": 210,
+      "created": false,
+      "id": 74,
+      "key": "recipe_wraith_band",
+      "localized_name": "Wraith Band Recipe",
+      "name": "item_recipe_wraith_band",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_shadow_amulet": {
+      "components": [],
+      "cost": 900,
+      "created": false,
+      "id": 215,
+      "key": "shadow_amulet",
+      "localized_name": "Shadow Amulet",
+      "name": "item_shadow_amulet",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_slippers": {
+      "components": [],
+      "cost": 140,
+      "created": false,
+      "id": 14,
+      "key": "slippers",
+      "localized_name": "Slippers of Agility",
+      "name": "item_slippers",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_tango": {
+      "components": [],
+      "cost": 90,
+      "created": false,
+      "id": 44,
+      "key": "tango",
+      "localized_name": "Tango",
+      "name": "item_tango",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_tpscroll": {
+      "components": [],
+      "cost": 100,
+      "created": false,
+      "id": 46,
+      "key": "tpscroll",
+      "localized_name": "Town Portal Scroll",
+      "name": "item_tpscroll",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 0,
+      "shop": true,
+      "tags": []
+    },
+    "item_wraith_band": {
+      "components": [
+        "circlet",
+        "slippers"
+      ],
+      "cost": 505,
+      "created": true,
+      "id": 75,
+      "key": "wraith_band",
+      "localized_name": "Wraith Band",
+      "name": "item_wraith_band",
+      "neutral": false,
+      "patch_checked": "7.42a",
+      "recipe_cost": 210,
+      "shop": true,
+      "tags": []
+    }
+  },
+  "patch": "f-pack",
+  "removed_items": [
+    "angels_demise",
+    "helm_of_the_overlord",
+    "javelin"
+  ],
+  "schema": 1,
+  "timings": {
+    "bounty_first": 0,
+    "bounty_interval": 240,
+    "day_night_period": 300,
+    "glyph_between": 7,
+    "glyph_charges": 2,
+    "glyph_replenish": 360,
+    "lotus_interval": 180,
+    "neutral_tiers": [
+      0,
+      900,
+      1800,
+      3000
+    ],
+    "patch": "7.42a",
+    "patch_checked": "7.42a",
+    "power_first": 360,
+    "power_interval": 120,
+    "roshan_respawn_floor": 300,
+    "roshan_respawn_max": 660,
+    "roshan_respawn_min": 480,
+    "roshan_shorten_per_kill": 60,
+    "tormentor_first": 900,
+    "tormentor_respawn": 600,
+    "water_runes": [
+      120,
+      240
+    ],
+    "wisdom_interval": 420
+  }
+}

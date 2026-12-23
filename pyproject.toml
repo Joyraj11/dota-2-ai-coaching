@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dota2-coach-capture"
-version = "0.2.0"
-description = "Dota 2 AI coach: Phase 0 capture kit and Phase 1 core pipeline"
+version = "0.3.0"
+description = "Dota 2 AI coach: capture kit, pipeline, patch knowledge and dashboard"
 requires-python = ">=3.12"
 dependencies = [
   "PyYAML>=6.0.2,<7",
   "fastapi>=0.115,<1",
   "uvicorn>=0.32,<1",
+  "websockets>=13,<16",
 ]
 
 [project.optional-dependencies]
