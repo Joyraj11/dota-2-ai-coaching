@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "phase": "playing",
+  "coaching_enabled": true,
+  "spectating": false,
+  "stale": false,
+  "paused": false,
+  "hero_name": "npc_dota_hero_sven",
+  "hero_level": 5,
+  "gold": 600,
+  "clock_time": 60,
+  "ancient_health": null,
+  "ancient_health_known": false,
+  "entered_heroes": {},
+  "unknowns": ["ancient_health", "lineup", "game_mode", "role"]
+}

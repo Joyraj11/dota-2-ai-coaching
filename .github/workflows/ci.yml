@@ -30,7 +30,7 @@ jobs:
       - run: python -m pip install -e ".[dev,bench]"
       - run: ruff check .
       - run: ruff format --check .
-      - run: python -m pytest
+      - run: python tools/test.py --through 1
 
   windows-scripts:
     runs-on: windows-latest

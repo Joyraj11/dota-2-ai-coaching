@@ -4,25 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dota2-coach-capture"
-version = "0.1.0"
-description = "Phase 0 capture kit for a Dota 2 AI coach: records filtered GSI data from demo and bot games"
+version = "0.2.0"
+description = "Dota 2 AI coach: Phase 0 capture kit and Phase 1 core pipeline"
 requires-python = ">=3.12"
-dependencies = ["PyYAML>=6.0.2,<7"]
+dependencies = [
+  "PyYAML>=6.0.2,<7",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.32,<1",
+]
 
 [project.optional-dependencies]
 bench = [
   "windows-capture>=2.0.1,<3; sys_platform == 'win32'",
   "dxcam>=0.3.0,<0.4; sys_platform == 'win32'",
 ]
-dev = ["pytest>=8.3,<10", "ruff>=0.8,<1"]
+dev = ["pytest>=8.3,<10", "ruff>=0.8,<1", "httpx>=0.27,<1"]
 
-[tool.setuptools]
-package-dir = { "" = "tools" }
-packages = ["capture_kit"]
+[tool.setuptools.packages.find]
+where = [".", "tools"]
+include = ["core*", "capture_kit*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tools", "tests"]
+pythonpath = [".", "tools", "tests"]
 
 [tool.ruff]
 line-length = 100
@@ -34,3 +38,4 @@ ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S"]
+"tools/test.py" = ["S"]

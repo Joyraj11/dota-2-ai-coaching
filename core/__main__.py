@@ -1,0 +1,34 @@
+"""Run the Phase 1 pipeline beside Dota. No dashboard."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+
+import uvicorn
+from capture_kit.gsi_config import DEFAULT_PORT, kit_home, load_settings
+
+from core.api.app import ADDRESS, create_app
+from core.pipeline import Pipeline
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Dota 2 AI coach core pipeline")
+    parser.add_argument("--port", type=int, default=None)
+    parser.add_argument("--recordings", type=Path, default=None)
+    args = parser.parse_args()
+    settings = load_settings()
+    token = settings.token if settings else os.environ.get("DOTA_COACH_TOKEN", "")
+    port = args.port or (settings.port if settings else DEFAULT_PORT)
+    if not token:
+        raise SystemExit("No GSI token. Run capture setup first, or set DOTA_COACH_TOKEN.")
+    folder = args.recordings or (kit_home() / "recordings")
+    pipeline = Pipeline(folder, token=token)
+    app = create_app(pipeline, token, host=ADDRESS, port=port)
+    uvicorn.run(app, host=ADDRESS, port=port, log_level="warning")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
