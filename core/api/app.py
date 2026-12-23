@@ -243,6 +243,14 @@ def create_app(
                 heroes = dict(heroes)
                 heroes[locked] = state["hero_name"]
                 facts["heroes"] = heroes
+        if facts.get("role") in {1, 2, 3, 4, 5, "1", "2", "3", "4", "5"}:
+            state = pipeline.snapshot()
+            team = state.get("team")
+            slot = state.get("team_slot")
+            if team in {"radiant", "dire"} and isinstance(slot, int) and 0 <= slot <= 4:
+                roles = dict(facts.get("roles") or {})
+                roles[f"{team}_{slot + 1}"] = int(facts["role"])
+                facts["roles"] = roles
         pipeline.enter(facts)
         payload = current_payload()
         await _broadcast(app, payload)

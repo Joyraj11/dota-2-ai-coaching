@@ -50,6 +50,10 @@ header h1 {
   border-color: #9c6644;
 }
 
+.panel.setup {
+  border-color: #e9c46a;
+}
+
 .panel.down {
   border-color: #9b2226;
 }

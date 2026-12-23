@@ -313,10 +313,28 @@
   },
   {
     "id": "g40",
-    "title": "No role entered uses a guessed role and says so",
+    "title": "No role entered leaves the player's role unknown",
     "role": 5,
-    "acceptable": ["glimmer_cape", "force_staff", "dust", "pavise", "ghost", "magic_wand"],
+    "acceptable": [
+      "glimmer_cape",
+      "force_staff",
+      "dust",
+      "pavise",
+      "ghost",
+      "magic_wand",
+      "bottle",
+      "blink",
+      "black_king_bar"
+    ],
     "forbidden": ["javelin", "bfury"],
-    "reason": "A guessed role is assumed."
+    "reason": "The player's own role is never guessed."
+  },
+  {
+    "id": "g41",
+    "title": "Position 2 Earthshaker at 6 minutes with mid gold",
+    "role": 2,
+    "acceptable": ["bottle", "blink", "power_treads", "magic_wand", "null_talisman"],
+    "forbidden": ["glimmer_cape", "dust", "pavise", "ghost", "force_staff"],
+    "reason": "A mid Earthshaker buys tempo items, not hard-support saves."
   }
 ]
