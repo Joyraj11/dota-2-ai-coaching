@@ -29,7 +29,7 @@ You can stop after any step and go on another day. Do step 7 in one sitting, so 
 
 This is a shorter Phase 0 than the plan describes. [Decision 0003](decisions/0003-shorter-phase-0.md) lists what was relaxed and what that leaves unproven.
 
-**Already done on the first PC:** steps 1 to 4 and games 1 and 2. Go on with the Ursa game in step 5.
+**Already done on the first PC:** steps 1 to 5. Go on with step 6.
 
 ---
 
@@ -137,7 +137,7 @@ About 10 minutes each. Together they cover three heroes, three roles and both si
 |---|---|---|---|---|---|
 | 1 | Juggernaut | 1 | Dire | none | yes |
 | 2 | Sniper | 2 | Radiant | Sell and drop an item | yes |
-| 3 | Ursa | 3 | either | Respawn without buyback, Roshan | |
+| 3 | Ursa | 3 | either | Respawn without buyback, Roshan | yes |
 
 **For every game:** before you start the lobby game, run this with the position from the table. Play about 10 minutes, press Alt+Tab, then Ctrl+C.
 

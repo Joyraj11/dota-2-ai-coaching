@@ -21,6 +21,7 @@ Phase: 0          Date:             Dota patch:        App commit:
 | P0-A6 | Every enemy field is classified in `policy.yaml` | Step 8, then with the developer | | |
 | P0-A7 | Frame-rate loss is under 3% with GSI off, 0.5 and 0.1 compared | Step 7 | **Relaxed** to off and 0.1 | Under 3% at 0.1: yes / no. If no, 0.5 was measured: |
 | P0-A8 | WGC or DXcam chosen, with numbers | - | **Postponed** to Phase 8 | Not measured |
+| - | Icon matching on the user's own screenshots (plan section 10, step 6) | - | **Postponed** to Phase 8 | Not tested |
 | P0-B | All recordings open, have a continuous clock and hold no Steam ID | Step 8 | | |
 
 ## Launch option
@@ -39,7 +40,7 @@ All in Borderless Window.
 | GSI 0.5, recorder on (only if 0.1 loses 3% or more) | | |
 
 - Chosen GSI rate:
-- Exclusive Fullscreen: not measured. Compare it before an overlay is built.
+- Exclusive Fullscreen: not measured. **It must be compared with Borderless Window before an overlay is built.**
 
 ## Decisions only you can make
 

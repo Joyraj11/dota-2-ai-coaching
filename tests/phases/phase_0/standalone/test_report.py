@@ -80,6 +80,7 @@ def test_relaxed_tests_are_named_and_not_counted_as_passed(tmp_path, clock):
     assert "moment" not in checklist
     assert "None of them is a pass of the original test" in relaxed
     assert all(f"| {test} |" in relaxed for test in ("P0-A3", "P0-A7", "P0-A8"))
+    assert "| Icon matching (no number) |" in relaxed
 
     answer(load_recording(path), "n", "4", "n")
     text, _ = build_report([load_recording(path)], load_policy())

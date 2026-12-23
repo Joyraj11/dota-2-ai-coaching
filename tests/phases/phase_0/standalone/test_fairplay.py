@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from capture_kit.fairplay import HIDDEN, FairPlayFilter
-from capture_kit.policy import DEFAULT_POLICY, PolicyError, load_policy
+from capture_kit.policy import DEFAULT_POLICY, RED, PolicyError, load_policy
 from synthetic import PLAYER_NAME, SECRETS, STEAM_ID, buildings, marker, message, spectator_message
 
 POLICY = load_policy()
@@ -66,6 +66,23 @@ def test_red_fields_leave_only_path_and_type():
     assert ("buildings.{enemy}.dota_badguys_tower#_top.health", "integer") in result.fields
     assert "canary-value" not in everything(result)
     assert set(result.data["buildings"]) == {"radiant"}
+
+
+def test_roshan_and_aegis_events_do_not_store_which_player_it_was():
+    payload = message()
+    payload["events"] = [
+        {"game_time": 613, "event_type": "roshan_killed", "killed_by_team": "radiant",
+         "killer_player_id": 7},
+        {"game_time": 613, "event_type": "aegis_picked_up", "player_id": 7, "snatched": False},
+    ]  # fmt: skip
+    result = apply(payload)
+    assert result.data["events"] == [
+        {"game_time": 613, "event_type": "roshan_killed", "killed_by_team": "radiant"},
+        {"game_time": 613, "event_type": "aegis_picked_up", "snatched": False},
+    ]
+    for path in ("events[roshan_killed].killer_player_id", "events[aegis_picked_up].player_id"):
+        assert (path, "integer") in result.fields
+        assert POLICY.classify(path)[0] == RED
 
 
 def test_buildings_are_dropped_when_own_team_is_unknown():

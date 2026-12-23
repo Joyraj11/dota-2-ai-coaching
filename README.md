@@ -22,13 +22,14 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 
 ## Tested so far
 
-Automated tests use synthetic GSI messages. Three real recordings exist, and none holds a Steam ID, name or match ID:
+Automated tests use synthetic GSI messages. Four real recordings exist, and none holds a Steam ID, name or match ID:
 
 - a hero demo with Juggernaut;
 - a bot game with Juggernaut, position 1, Dire;
-- a bot game with Sniper, position 2, Radiant.
+- a bot game with Sniper, position 2, Radiant;
+- a bot game with Ursa, position 3, Radiant, with a respawn without buyback, Roshan and the Aegis.
 
-One screenshot from each bot game was compared with its recording, and both match. **Not done yet:** the third bot game, a respawn without buyback, Roshan, proof that the feed turns off, and the frame-rate test. Whether enemy positions are sent only while visible is not proven. The user approved a [shorter Phase 0](docs/decisions/0003-shorter-phase-0.md) than the plan describes.
+One screenshot from each of the first two bot games was compared with its recording, and both match. **Not done yet:** proof that the feed turns off, and the frame-rate test. Whether enemy positions are sent only while visible is not proven. The user approved a [shorter Phase 0](docs/decisions/0003-shorter-phase-0.md) than the plan describes.
 
 ## Development
 
