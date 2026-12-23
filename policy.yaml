@@ -1,7 +1,7 @@
 # Fair-play policy for every GSI field and feature.
 #
-# PROVISIONAL. Written from public notes about GSI, before any real recording
-# existed. Update it from the "Unclassified fields" part of the Phase 0 report.
+# PROVISIONAL. Written from public notes about GSI and checked against one real
+# recording, a hero demo. Bot games are still missing. Update it from the "Unclassified fields" part of the Phase 0 report.
 #
 # How a field path is written
 #   "#"        stands for any number: items.slot#.name covers slot0, slot1, ...
@@ -63,6 +63,7 @@ fields:
       gold_from_creep_kills: int
       gold_from_income: int
       gold_from_shared: int
+      gold_from_summon_kills: int
       gpm: int
       xpm: int
     player.kill_list:

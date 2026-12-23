@@ -22,7 +22,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 
 ## Tested so far
 
-Automated tests use synthetic GSI messages, written from public notes. The player has made a first hero demo recording with a real Dota client. It showed that messages arrive, and that the kit did not display level, ability, death and buyback changes. **That recording has not been examined yet, so which fields Dota really sends is still open.** The real field list, the paused-moment checks, frame rates and capture times come from running the guide.
+Automated tests use synthetic GSI messages, written from public notes. One real recording exists so far: a hero demo with Juggernaut, two and a half minutes long. It holds no Steam ID, name or match ID, and it shows level-ups, abilities levelled, lost health, a death and a buyback. It has no respawn without a buyback, no change of gold when buying or selling, and no paused moment. **No bot game, frame-rate test or gaming-PC capture test has been done yet.** The real field list, the paused-moment checks, frame rates and capture times come from running the guide.
 
 ## Development
 

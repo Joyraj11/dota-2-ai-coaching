@@ -13,8 +13,8 @@ Phase: 0          Date:             Dota patch:        App commit:
 | P0-A1 | Messages arrive within 10 seconds | Step 3 | | |
 | P0-A2 | With the config file removed and Dota restarted, nothing arrives | Step 4 | | |
 | P0-A3 | 20 paused moments match the screen | Step 6 | | |
-| P0-A4 | Buy, sell, move, combine and drop can be told apart | Step 3 | | |
-| P0-A4b | Level, ability, lost health, death, respawn and buyback are listed | Step 3 | | |
+| P0-A4 | Buy, sell, move, combine and drop can be told apart | Step 3, then game 1 of step 5 | | |
+| P0-A4b | Level, ability, lost health, death, respawn and buyback are listed | Step 3, respawn in game 1 of step 5 | | |
 | P0-A5 | Every signal is confirmed, absent or unreliable | Step 7 | | |
 | P0-A6 | Every enemy field is classified in `policy.yaml` | Step 7, then with the developer | | |
 | P0-A7 | Frame-rate loss is under 3% with the chosen GSI rate | Step 8 | | |

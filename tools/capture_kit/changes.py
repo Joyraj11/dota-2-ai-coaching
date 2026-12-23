@@ -18,8 +18,12 @@ ITEMS, OTHER = "items", "other"
 
 # Hits closer together than this become one line.
 QUIET_SECONDS = 3.0
+# A long fight is shown in parts, so that the live window does not stay silent.
+LONGEST_LOSS = 5.0
 # A respawn timer may be this far off when the hero returns normally.
-TIMER_SLACK = 2.0
+TIMER_SLACK = 1.5
+# Income between two messages hides a little of the price that was paid.
+PRICE_SEEN = 0.9
 
 
 @dataclass(frozen=True)
@@ -35,6 +39,7 @@ class Change:
 
 @dataclass
 class _HealthLoss:
+    since: float
     t: float
     clock: int | None
     lost: int = 0
@@ -64,7 +69,8 @@ class HeroChanges:
         def say(kind: str, text: str) -> None:
             found.append(Change(t, clock, kind, text))
 
-        if self._loss and t - self._loss.t > QUIET_SECONDS:
+        loss = self._loss
+        if loss and (t - loss.t > QUIET_SECONDS or t - loss.since >= LONGEST_LOSS):
             found += self.finish()
         name = hero.get("name")
         if name and name != self._known.get("name"):
@@ -150,7 +156,7 @@ class HeroChanges:
         # Dropping an item can lower both numbers without any damage.
         if old is None or health >= old or (most or 0) < (most_before or 0):
             return
-        self._loss = self._loss or _HealthLoss(t, clock)
+        self._loss = self._loss or _HealthLoss(t, t, clock)
         self._loss.t, self._loss.clock = t, clock
         self._loss.lost += old - health
         self._loss.left, self._loss.of = health, most
@@ -190,7 +196,10 @@ class HeroChanges:
         if was_alive is False and self._died:
             self._died = False
             early = timer > TIMER_SLACK
-            paid = None not in (gold_before, gold, cost) and gold_before - gold >= cost > 0
+            paid = (
+                None not in (gold_before, gold, cost)
+                and gold_before - gold >= cost * PRICE_SEEN > 0
+            )
             if self._bought_back_at is not None:
                 say(RESPAWN, "alive again after the buyback")
             elif early and paid:

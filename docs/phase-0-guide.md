@@ -92,21 +92,22 @@ The config file is what turns the feed on. You do **not** need the launch option
 It looks like this:
 
 ```text
-   0:41  hero level 1 -> 2
-   0:46  ability juggernaut_blade_fury: level 0 -> 1
-   1:10  lost 240 health, 380 of 620 left
-   1:32  died, respawn in 12 s
-   1:44  respawned
-   2:20  bought back, gold 900 -> 650, next buyback in 480 s
+   0:47  hero level 1 -> 2
+   0:48  ability juggernaut_blade_fury: level 0 -> 1
+   1:41  lost 59 health, 331 of 740 left
+   2:24  died, respawn in 3 s
+   2:25  bought back, gold 97451 -> 89606, next buyback in 628 s
+   2:25  alive again after the buyback
 ```
 
 Under the list, `Where these come from` says for each field whether Dota sent it. **If something you did is missing, send back this whole output**, together with the recording and its `.fields.json` file from the folder that `.\capture status` shows.
 
-- Lost health is everything that lowered your health, including your own abilities. Hits close together become one line, which appears about 3 seconds after the last hit.
-- In the hero demo, a buyback may be free or have no cooldown. The list then says `alive again ... early` instead of `bought back`.
+- Lost health is everything that lowered your health, including your own abilities. Hits close together become one line. In a long fight you get a line about every 5 seconds.
+- If the demo brings you back early without a price or a cooldown, the list says `alive again ... early` instead of `bought back`.
+- In the hero demo your gold stays at 99999 when you buy or sell. Only a death or a buyback lowers it. GPM is therefore meaningless there.
 - `.\capture items` shows only the item changes.
 
-**P0-A4 passes** if each thing you did is in the list and looks different from the others. A purchase lowers gold, a sale raises it, a move changes two slots, a combination empties several slots and fills one, and a drop empties a slot with no change in gold.
+**The first half of P0-A4 passes** if each thing you did is in the list. A purchase fills a slot, a move changes two slots, and a combination empties several slots and fills one. A sale and a drop look the same in the demo, because the gold does not change. Game 1 of step 5 settles that.
 
 ## Step 4. Prove that you can turn it off
 
@@ -136,7 +137,7 @@ These games are mostly on carry heroes, because position 1 is what you play most
 
 | Game | Hero | Position | Side | Special task |
 |---|---|---|---|---|
-| 1 | Juggernaut | 1 | Radiant | Play it to the end |
+| 1 | Juggernaut | 1 | Radiant | Gold and respawn check, see below. Play it to the end |
 | 2 | Phantom Assassin | 1 | Dire | Roshan must die |
 | 3 | Sniper | 2 | Radiant | Minimap investigation, see below |
 | 4 | Crystal Maiden | 5 | Dire | Buy and place wards |
@@ -168,6 +169,16 @@ Play each game for at least 20 minutes. More is better.
 5. Press Alt+Tab, then Ctrl+C.
 
 Start the recording again for each game, because it stores the position you typed.
+
+**Game 1, the gold and respawn check.** The hero demo cannot show these, because its gold does not change. Do them when it is quiet, about 5 seconds apart, and note the game clock of each:
+
+1. Buy a cheap item. Gold must fall.
+2. Sell an item. Gold must rise.
+3. Drop an item on the ground, then pick it up. Gold must not jump.
+4. Put an item in the stash.
+5. The first time you die, do **not** buy back. The list must say `died` and later `respawned`.
+
+Look at the list with `.\capture changes` afterwards. **P0-A4 passes** if a sale and a drop look different.
 
 **Game 3, the minimap investigation.** This checks whether Dota sends enemy positions that you cannot see. Use it in this bot game only.
 

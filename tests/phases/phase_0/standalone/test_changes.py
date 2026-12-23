@@ -41,8 +41,9 @@ class Demo:
             ability["level"] = (levels or {}).get(ability["name"], ability["level"])
         return self
 
-    def die(self, seconds, **more):
-        return self.then(hero={"health": 0, "alive": False, "respawn_seconds": seconds}, **more)
+    def die(self, seconds, cost=250, **more):
+        hero = {"health": 0, "alive": False, "respawn_seconds": seconds, "buyback_cost": cost}
+        return self.then(hero=hero, **more)
 
     def back(self, **more):
         hero = {"health": 620, "alive": True, "respawn_seconds": 0} | more.pop("hero", {})
@@ -145,6 +146,48 @@ def test_abilities_are_followed_by_name_when_they_change_place(listed):
     abilities = demo.messages[-1]["abilities"]
     abilities["ability0"], abilities["ability1"] = abilities["ability1"], abilities["ability0"]
     assert listed(demo.messages) == [EXPECTED[0], f"0:01  ability {FURY}: level 0 -> 1"]
+
+
+def test_long_fight_is_shown_in_parts_while_it_goes_on(listed):
+    demo = Demo()
+    for health in range(600, 440, -20):
+        demo.then(hero={"health": health})
+    assert listed(demo.messages)[1:] == [
+        "0:05  lost 100 health, 520 of 620 left",
+        "0:08  lost 60 health, 460 of 620 left",
+    ]
+
+
+def test_price_is_recognised_although_income_hides_a_part_of_it(listed):
+    lines = listed(Demo().die(12).back(player={"gold": 354}).messages)
+    assert "0:02  bought back (judged by the price of 250), gold 600 -> 354" in lines
+
+
+def test_shape_of_the_first_real_hero_demo(tmp_path, clock):
+    """Written by hand after the real one: no hero yet, 99999 gold, a huge GPM."""
+    demo = Demo().then(player={"gold": 99999, "gpm": 12_000_000})
+    demo.then(player={"gpm": 3_700_000}).then(wait=40)
+    demo.messages[0]["map"] |= {
+        "clock_time": -59,
+        "game_state": "DOTA_GAMERULES_STATE_HERO_SELECTION",
+    }
+    demo.messages[0]["hero"] = {"id": 0}
+    del demo.messages[0]["abilities"], demo.messages[0]["items"]
+    for payload in demo.messages:
+        payload["player"]["gold_from_summon_kills"] = 0
+    demo.die(3, player={"gold": 97451}, cost=7847)
+    demo.back(player={"gold": 89606}, hero={"buyback_cooldown": 628, "buyback_cost": 7243})
+    recording = load_recording(record_game(tmp_path, clock, demo.messages, kind="demo"))
+    assert [change.line().strip() for change in hero_changes(recording.own())] == [
+        "0:01  playing juggernaut, level 1",
+        "0:43  lost 620 health, 0 of 620 left",
+        "0:43  died, respawn in 3 s",
+        "0:44  bought back, gold 97451 -> 89606, next buyback in 628 s",
+        "0:44  alive again after the buyback",
+    ]
+    text, _ = build_report([recording], load_policy())
+    assert "GPM, XPM, K/D/A | confirmed | not done | in all 1 recordings; a few values" in text
+    assert "no unclassified field: 0 open" in text
 
 
 def test_talent_and_attribute_bonus(listed):

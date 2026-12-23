@@ -147,8 +147,10 @@ def own_row(signal: OwnSignal, evidence: Evidence) -> Row:
         for path, low in worst.items()
         if low < ENOUGH
     ]
-    if refused:
-        faults.append(f"unexpected type refused: {_some(refused)}")
+    # Several slots share a "#" path, so its share cannot show that one is missing.
+    rare = [p for p in refused if "#" not in p and worst[p] >= ENOUGH]
+    if serious := [p for p in refused if p not in rare]:
+        faults.append(f"unexpected type or size refused: {_some(serious)}")
     if "clock" in signal.compared:
         faults += [
             f"{r.name}: {problem}" for r in evidence.recordings for problem in clock_problems(r)[:2]
@@ -156,7 +158,10 @@ def own_row(signal: OwnSignal, evidence: Evidence) -> Row:
     faults += [f"differs from the screen: {w}" for w in wrong]
     if faults:
         return Row(signal.name, UNRELIABLE, "; ".join(faults), screen)
-    return Row(signal.name, CONFIRMED, f"in all {len(evidence.recordings)} recordings", screen)
+    detail = f"in all {len(evidence.recordings)} recordings"
+    if rare:
+        detail += f"; a few values were refused: {_some(rare)}"
+    return Row(signal.name, CONFIRMED, detail, screen)
 
 
 def _sent_row(
@@ -476,8 +481,9 @@ def _field_sections(tiers: dict[str, dict[str, set[str]]], evidence: Evidence) -
         "",
         "## Refused values",
         "",
-        "The policy allows these fields, but a value did not have the expected type, so it "
-        "was not stored. Correct the type in `policy.yaml` if the field is harmless.",
+        "The policy allows these fields, but at least one value had another type or was above "
+        "9,999,999, so it was not stored. That limit keeps out account numbers. GPM can pass it "
+        "in the first seconds of a hero demo, because the demo starts with 99,999 gold.",
         "",
         ", ".join(f"`{p}`" for p in refused) or "None.",
     ]

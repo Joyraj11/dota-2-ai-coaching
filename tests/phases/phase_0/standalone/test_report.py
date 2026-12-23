@@ -95,7 +95,7 @@ def test_missing_and_partial_signals(tmp_path, clock):
     gold = table["Your gold, last hits, denies, GPM, XPM, K/D/A"]
     assert gold.status == "unreliable"
     assert "player.gold in only 5" in gold.detail
-    assert "unexpected type" in table["Your status effects"].detail
+    assert "unexpected type or size" in table["Your status effects"].detail
 
 
 def test_mismatch_with_the_screen_makes_a_signal_unreliable(tmp_path, clock):
