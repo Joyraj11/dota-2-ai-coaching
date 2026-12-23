@@ -141,13 +141,11 @@ def recommend(
         own_slot=own_slot,
         own_role=data.get("entered_role") if role_override is None else role_override,
     )
-    role_info = assigned.get(own_slot) if own_slot else None
-    role = role_override or (role_info or {}).get("role") or data.get("entered_role")
+    # Own role is the player's Role choice. Never fall back to a hero guess.
+    role = role_override or data.get("entered_role")
     if role not in {1, 2, 3, 4, 5}:
         role = None
         unknowns.append("Your role is unknown")
-    elif role_info and role_info.get("kind") == ASSUMED and data.get("entered_role") is None:
-        unknowns.append("Your role is a guess, not confirmed")
 
     if not heroes:
         unknowns.append("Enemy lineup is unknown")
@@ -305,9 +303,7 @@ def recommend(
         "rules_version": RULES_VERSION,
         "expires_at_game_time": expires,
         "role": role,
-        "role_kind": (role_info or {}).get("kind")
-        if role_info
-        else (ENTERED if data.get("entered_role") else ASSUMED),
+        "role_kind": ENTERED if role in {1, 2, 3, 4, 5} else None,
         "roles": assigned,
         "vetoed": vetoed,
         "blueprint_stub": bool(plan.get("stub")),
@@ -857,6 +853,11 @@ def _score_item(
         and item["key"] in {"dust", "ward_sentry", "gem"}
     ):
         score += 0.45
+    if role == 2 and 300 <= clock <= 720:
+        if item["key"] == "bottle" and "bottle" not in owned and "item_bottle" not in owned:
+            score += 0.4
+        if item["key"] in {"magic_wand", "null_talisman"}:
+            score -= 0.1
     if role == 3 and not has_blink and clock >= 480:
         if item["key"] == "blink":
             score += 0.35

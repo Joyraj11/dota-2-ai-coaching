@@ -211,6 +211,18 @@ def test_p3_a8_same_input_100_times_is_identical(pack):
 def test_p3_a_guessed_roles_are_assumed_corrections_are_entered(pack):
     guessed = assign_roles(lineup(), pack)
     assert all(row["kind"] == "assumed" for row in guessed.values())
+    own = assign_roles(
+        lineup(),
+        pack,
+        own_slot="radiant_1",
+        own_role=2,
+    )
+    assert own["radiant_1"]["role"] == 2
+    assert own["radiant_1"]["kind"] == "entered"
+    assert own["radiant_1"]["guess"] is False
+    teammate_roles = [own[f"radiant_{i}"]["role"] for i in range(2, 6)]
+    assert 2 not in teammate_roles
+    assert len(set(teammate_roles)) == 4
     corrected = assign_roles(
         lineup(),
         pack,

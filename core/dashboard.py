@@ -72,6 +72,7 @@ def dashboard_payload(
     needs_confirm = data.get("phase") in {"draft", "confirm"} or not data.get("entered_heroes")
     if needs_confirm and view == "normal":
         view = "confirm"
+    lineup_saved = bool(data.get("entered_heroes"))
     return {
         "schema": DASHBOARD_SCHEMA,
         "view": view,
@@ -88,6 +89,10 @@ def dashboard_payload(
         "blueprint": blueprint,
         "recommendation": recommendation,
         "enemy_items": enemies,
+        "lineup_saved": lineup_saved,
+        "setup_needed": (not lineup_saved)
+        or data.get("entered_role") is None
+        or data.get("entered_mode") is None,
         # Overlay later reads this object. No overlay is built in Phase 3.
         "overlay_ready": {
             "clock": resolved.get("clock_text"),
@@ -192,9 +197,17 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
                 else ("unknown" if isinstance(found, UnknownRecord) else found["localized_name"]),
                 "unknown": bool(raw) and isinstance(found, UnknownRecord),
                 "locked": slot == locked and bool(own_hero),
-                "role": role_row.get("role"),
-                "role_kind": role_row.get("kind"),
-                "role_guess": bool(role_row.get("guess")),
+                "role": (
+                    state.get("entered_role")
+                    if slot == locked and state.get("entered_role") in {1, 2, 3, 4, 5}
+                    else role_row.get("role")
+                ),
+                "role_kind": (
+                    "entered"
+                    if slot == locked and state.get("entered_role") in {1, 2, 3, 4, 5}
+                    else role_row.get("kind")
+                ),
+                "role_guess": False if slot == locked else bool(role_row.get("guess")),
             }
         )
     heroes = [
@@ -221,7 +234,8 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
         "roles": assigned,
         "note": (
             "The draft block is empty, so heroes are entered by hand. "
-            "Roles start as guesses. Correct any that are wrong."
+            "Your role is the Role choice above. Other heroes start as guesses. "
+            "Correct any that are wrong."
         ),
     }
 

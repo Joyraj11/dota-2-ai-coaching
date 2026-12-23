@@ -35,6 +35,8 @@ export type DashboardPayload = {
   };
   patch: { version: string; outdated: boolean };
   overlay_ready: Record<string, unknown>;
+  lineup_saved?: boolean;
+  setup_needed?: boolean;
   recommendation?: {
     headline?: string;
     strength?: string;

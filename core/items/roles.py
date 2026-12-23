@@ -119,16 +119,37 @@ def assign_roles(
     own_slot: str | None = None,
     own_role: int | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Guess a unique role per team. Entered roles stay entered; the rest are assumed."""
+    """Guess a unique role per team. Entered roles stay entered; the rest are assumed.
+
+    The player's own role is never guessed. It comes only from the Role choice.
+    """
     entered = dict(entered_roles or {})
+    # The Role choice always wins for the player's own slot. A stored guess cannot override it.
     if own_slot and own_role in {1, 2, 3, 4, 5}:
-        entered.setdefault(own_slot, int(own_role))
+        entered[own_slot] = int(own_role)
     result: dict[str, dict[str, Any]] = {}
     for side in ("radiant", "dire"):
         side_slots = [slot for slot in SLOTS if slot.startswith(side)]
         taken: set[int] = set()
         pending: list[str] = []
         for slot in side_slots:
+            if slot == own_slot:
+                if own_role in {1, 2, 3, 4, 5}:
+                    result[slot] = {
+                        "role": int(own_role),
+                        "kind": ENTERED,
+                        "source": "role_choice",
+                        "guess": False,
+                    }
+                    taken.add(int(own_role))
+                else:
+                    result[slot] = {
+                        "role": None,
+                        "kind": ASSUMED,
+                        "source": "role_choice",
+                        "guess": False,
+                    }
+                continue
             if slot in entered and entered[slot] in {1, 2, 3, 4, 5}:
                 result[slot] = {
                     "role": int(entered[slot]),

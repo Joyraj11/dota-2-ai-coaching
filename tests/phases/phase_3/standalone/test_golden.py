@@ -388,11 +388,21 @@ def scenario_state(case_id: str) -> dict:
         data["entered_role"] = None
         data["entered_roles"] = {}
         return data
+    if case_id == "g41":
+        return state(
+            hero_name="npc_dota_hero_earthshaker",
+            team_slot=0,
+            entered_role=2,
+            gold=1296,
+            gpm=420,
+            clock_time=366,
+            items=empty_items("boots"),
+        )
     return state()
 
 
 def test_golden_file_has_40_scenarios():
-    assert len(GOLD) == 40
+    assert len(GOLD) >= 40
     roles_seen = {row["role"] for row in GOLD if row["role"]}
     assert roles_seen >= {1, 2, 3, 4, 5}
     for role in range(1, 6):
@@ -496,9 +506,16 @@ def test_p3_a9_golden_scenarios(pack):
                 failures.append("g31 did not mark the entered item")
         if case_id == "g32" and rec["roles"]["dire_2"]["kind"] != "assumed":
             failures.append("g32 treated a guessed role as entered")
-        guessed_marked = "guess" in " ".join(rec["unknowns"]).lower()
-        if case_id == "g40" and not guessed_marked and rec.get("role_kind") != "assumed":
-            failures.append("g40 did not mark the guessed role")
+        if case_id == "g40" and rec.get("role") is not None:
+            failures.append("g40 guessed the player's own role")
+        if case_id == "g40" and "Your role is unknown" not in rec["unknowns"]:
+            failures.append("g40 did not say the role is unknown")
+        if case_id == "g41":
+            why = " ".join(row["text"] for row in rec["why"])
+            if "position 5" in why.lower():
+                failures.append("g41 advised as position 5")
+            if rec.get("role") != 2:
+                failures.append(f"g41 used role {rec.get('role')}")
         if rec["strength"] not in {"strong", "moderate", "close call"}:
             failures.append(f"{case_id} bad strength {rec['strength']}")
         _ = roles

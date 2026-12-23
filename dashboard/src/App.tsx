@@ -112,6 +112,16 @@ export function App() {
         </section>
       )}
 
+      {payload?.setup_needed && (
+        <section className="panel setup" data-testid="setup-needed">
+          <h2>Lineup not saved</h2>
+          <p>
+            Save the lineup, role and mode on the confirm screen. Until then, item
+            advice cannot see the enemy heroes and stays weak.
+          </p>
+        </section>
+      )}
+
       <section className="panel live" data-testid="live-state">
         <h2>Live state</h2>
         <dl>
@@ -327,12 +337,32 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
         if (slot.value) next[slot.slot] = slot.value;
         if (slot.role) nextRoles[slot.slot] = String(slot.role);
       }
+      if (confirm.own_slot && confirm.role) {
+        nextRoles[confirm.own_slot] = String(confirm.role);
+      }
       setHeroes(next);
       setRoles(nextRoles);
-    } else if (confirm.own_slot && confirm.own_hero) {
-      setHeroes((current) => ({ ...current, [confirm.own_slot as string]: confirm.own_hero as string }));
+    } else {
+      if (confirm.own_slot && confirm.own_hero) {
+        setHeroes((current) => ({
+          ...current,
+          [confirm.own_slot as string]: confirm.own_hero as string,
+        }));
+      }
+      if (confirm.own_slot) {
+        setRoles((current) => ({ ...current, [confirm.own_slot as string]: role }));
+      }
     }
-  }, [confirm]);
+  }, [confirm, role]);
+
+  useEffect(() => {
+    if (!confirm || confirm.role) return;
+    void fetch("/api/match/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schema: 1, role: Number(role) }),
+    });
+  }, [confirm?.role, role]);
 
   const options = useMemo(() => confirm?.heroes || [], [confirm]);
 
@@ -405,6 +435,11 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
                   [confirm.own_slot as string]: event.target.value,
                 }));
               }
+              void fetch("/api/match/setup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ schema: 1, role: Number(event.target.value) }),
+              });
             }}
           >
             {[1, 2, 3, 4, 5].map((value) => (
@@ -441,8 +476,17 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
               }
               locked={Boolean(slot.locked)}
               heroes={options}
-              role={roles[slot.slot] || (slot.role ? String(slot.role) : "")}
-              roleGuess={!corrected[slot.slot] && Boolean(slot.role_guess ?? true)}
+              role={
+                slot.locked
+                  ? role
+                  : roles[slot.slot] || (slot.role ? String(slot.role) : "")
+              }
+              roleGuess={
+                slot.locked
+                  ? false
+                  : !corrected[slot.slot] && Boolean(slot.role_guess ?? true)
+              }
+              roleLocked={Boolean(slot.locked)}
               onChange={(value) => {
                 dirty.current = true;
                 setHeroes((current) => ({ ...current, [slot.slot]: value }));
@@ -476,6 +520,7 @@ function HeroField({
   heroes,
   role,
   roleGuess,
+  roleLocked,
   onChange,
   onRole,
 }: {
@@ -485,6 +530,7 @@ function HeroField({
   heroes: { name: string; localized_name: string; typical_role?: number }[];
   role: string;
   roleGuess: boolean;
+  roleLocked?: boolean;
   onChange: (value: string) => void;
   onRole: (value: string) => void;
 }) {
@@ -525,6 +571,7 @@ function HeroField({
       <select
         data-testid={`role-${slot}`}
         value={role}
+        disabled={Boolean(roleLocked)}
         onChange={(event) => onRole(event.target.value)}
       >
         <option value="">Role unknown</option>
@@ -535,6 +582,11 @@ function HeroField({
           </option>
         ))}
       </select>
+      {roleLocked && role && (
+        <span className="guess" data-testid={`role-own-${slot}`}>
+          Your Role choice
+        </span>
+      )}
       {roleGuess && role && (
         <span className="guess" data-testid={`role-guess-${slot}`}>
           Guessed role, not confirmed

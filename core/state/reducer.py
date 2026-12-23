@@ -121,7 +121,11 @@ def _entered(
                 )
             )
         own = _own_slot_key(state)
-        if own and own in state.entered_roles:
+        # The Role choice wins. A roles map must not replace it with another slot's value
+        # unless that map is correcting the player's own slot to the same choice.
+        if own and state.entered_role in {1, 2, 3, 4, 5}:
+            state.entered_roles[own] = state.entered_role
+        elif own and own in state.entered_roles:
             state.entered_role = state.entered_roles[own]
     if "item" in incoming and isinstance(incoming["item"], dict):
         entry = dict(incoming["item"])
@@ -134,6 +138,7 @@ def _entered(
             state.entered_items.append(entry)
             events.append(_event(state, "item_entered", clock, entry))
     _refresh_phase(state, clock, events, started=False)
+    _note_unknowns(state)
     return state, events
 
 
