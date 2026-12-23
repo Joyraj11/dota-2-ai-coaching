@@ -6,6 +6,17 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
+from capture_kit.changes import (
+    ABILITY,
+    BUYBACK,
+    DEATH,
+    HEALTH,
+    ITEMS,
+    LEVEL,
+    RESPAWN,
+    hero_changes,
+    source_status,
+)
 from capture_kit.moments import COMPARED, ENEMY_MARKERS, minimap_heroes, paused_moments
 from capture_kit.policy import AMBER, GREEN, PRIVATE, RED, UNCLASSIFIED, Policy
 from capture_kit.recordings import (
@@ -15,6 +26,7 @@ from capture_kit.recordings import (
     identity_problems,
     message_interval,
 )
+from capture_kit.snapshot import get
 
 CONFIRMED, ABSENT, UNRELIABLE = "confirmed", "absent", "unreliable"
 NOT_TESTED = "NOT TESTED"
@@ -22,6 +34,7 @@ NOT_TESTED = "NOT TESTED"
 # A field may be missing for a moment, for example while the hero spawns.
 ENOUGH = 0.95
 NEEDED_MOMENTS = 20
+MOST_LINES = 150
 
 
 @dataclass
@@ -92,6 +105,7 @@ OWN_SIGNALS = (
     OwnSignal("Your items", ("items.slot#.name",), ("items",)),
     OwnSignal("Your stash", ("items.stash#.name",)),
     OwnSignal("Your TP scroll slot", ("items.teleport#.name",)),
+    OwnSignal("Your death and respawn timer", ("hero.alive", "hero.respawn_seconds")),
     OwnSignal("Your buyback cost and cooldown", ("hero.buyback_cost", "hero.buyback_cooldown")),
     OwnSignal(
         "Your team's buildings", ("buildings.{own}.*.health", "buildings.{own}.*.max_health")
@@ -133,8 +147,10 @@ def own_row(signal: OwnSignal, evidence: Evidence) -> Row:
         for path, low in worst.items()
         if low < ENOUGH
     ]
-    if refused:
-        faults.append(f"unexpected type refused: {_some(refused)}")
+    # Several slots share a "#" path, so its share cannot show that one is missing.
+    rare = [p for p in refused if "#" not in p and worst[p] >= ENOUGH]
+    if serious := [p for p in refused if p not in rare]:
+        faults.append(f"unexpected type or size refused: {_some(serious)}")
     if "clock" in signal.compared:
         faults += [
             f"{r.name}: {problem}" for r in evidence.recordings for problem in clock_problems(r)[:2]
@@ -142,7 +158,10 @@ def own_row(signal: OwnSignal, evidence: Evidence) -> Row:
     faults += [f"differs from the screen: {w}" for w in wrong]
     if faults:
         return Row(signal.name, UNRELIABLE, "; ".join(faults), screen)
-    return Row(signal.name, CONFIRMED, f"in all {len(evidence.recordings)} recordings", screen)
+    detail = f"in all {len(evidence.recordings)} recordings"
+    if rare:
+        detail += f"; a few values were refused: {_some(rare)}"
+    return Row(signal.name, CONFIRMED, detail, screen)
 
 
 def _sent_row(
@@ -353,6 +372,7 @@ def build_report(
     )  # fmt: skip
     out += [f"\nCould not be opened: {name}" for name in unreadable or []]
 
+    out += _hero_sections([r for r in recordings if r.own()])
     out += _field_sections(tiers, evidence)
     return "\n".join(out) + "\n", complete
 
@@ -365,6 +385,9 @@ def _recording_line(r: LoadedRecording, problems: list[str], policy: Policy) -> 
         notes.append("cut short, read up to the last saved point")
     if r.was_spectating:
         notes.append("spectating, not used as evidence")
+    if r.own() and not r.live():
+        states = {str(get(s, "map", "game_state")) for s in r.own()}
+        notes.append(f"NOT USED AS EVIDENCE: the game state was only {', '.join(sorted(states))}")
     if r.minimap:
         notes.append("minimap investigation")
     if r.header.get("policy") != policy.fingerprint:
@@ -387,6 +410,48 @@ def _recording_line(r: LoadedRecording, problems: list[str], policy: Policy) -> 
         "none found" if not problems else "**" + "; ".join(problems) + "**",
         "; ".join(notes) or "-",
     )
+
+
+def _hero_sections(recordings: list[LoadedRecording]) -> list[str]:
+    """Own-hero changes, and whether Dota sent the fields they are read from."""
+    out = ["", "## What happened to your hero", ""]
+    if not recordings:
+        return [*out, "No recording of your own hero."]
+    kinds = (LEVEL, ABILITY, HEALTH, DEATH, RESPAWN, BUYBACK, ITEMS)
+    found = [(r, hero_changes(r.own())) for r in recordings]
+    out += table(
+        ("Recording", "Level", "Abilities", "Health lost", "Deaths", "Alive again", "Buybacks",
+         "Items"),
+        ([r.name, *(sum(c.kind == kind for c in changes) for kind in kinds)]
+         for r, changes in found),
+    )  # fmt: skip
+    out += [
+        "",
+        "Hits close together count as one. Anything that happens and is undone between two "
+        "messages is not seen.",
+        "",
+        "### Fields behind these changes",
+        "",
+        "*Sent and saved* with no change listed means that the value stayed the same in the "
+        "recording. If a field was not sent, the kit cannot show the change.",
+        "",
+    ]
+    out += table(
+        ("Recording", "Change", "Field", "What happened to it"),
+        (
+            (r.name, what, f"`{path}`", status)
+            for r in recordings
+            if r.fields_found
+            for what, path, status in source_status(r.playing, r.refused)
+        ),
+    )
+    for r, changes in found:
+        out += ["", f"### {r.name}", "", "```text"]
+        out += [c.line() for c in changes[:MOST_LINES]] or ["no changes"]
+        out.append("```")
+        if len(changes) > MOST_LINES:
+            out.append(f"{len(changes) - MOST_LINES} more: `.\\capture changes {r.name}`")
+    return out
 
 
 def _field_sections(tiers: dict[str, dict[str, set[str]]], evidence: Evidence) -> list[str]:
@@ -416,8 +481,9 @@ def _field_sections(tiers: dict[str, dict[str, set[str]]], evidence: Evidence) -
         "",
         "## Refused values",
         "",
-        "The policy allows these fields, but a value did not have the expected type, so it "
-        "was not stored. Correct the type in `policy.yaml` if the field is harmless.",
+        "The policy allows these fields, but at least one value had another type or was above "
+        "9,999,999, so it was not stored. That limit keeps out account numbers. GPM can pass it "
+        "in the first seconds of a hero demo, because the demo starts with 99,999 gold.",
         "",
         ", ".join(f"`{p}`" for p in refused) or "None.",
     ]

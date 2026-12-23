@@ -7,7 +7,7 @@ This guide takes you from nothing to a finished Phase 0 report. You need one Win
 - **Hero demo and bot games only.** Do not record or measure games against people.
 - **There is a ban risk, and nobody except Valve can rule it out.** GSI is Valve's own feature and the game sends the data itself. But Valve has published no statement that allows coaching apps, and it has warned about programs that read data from the Dota client. Do not go on if you do not accept that.
 - **This kit gives no advice.** It only records and measures.
-- **It has never run beside a real Dota client.** It was tested with made-up messages. If something here does not match what you see, stop and report it. That is a useful result.
+- **It has hardly been used with a real Dota client.** Nearly all tests use made-up messages. If something here does not match what you see, stop and report it. That is a useful result.
 
 What the kit touches: it adds one config file to Dota's folder, after asking you. It never opens the Dota process, never sends key presses or clicks, and never saves a picture. Your Steam ID, your name and the match ID are not written to disk.
 
@@ -54,13 +54,9 @@ All commands below are typed in this window.
 ```
 
 3. It shows the folder it found and the file it wants to write. Type `y` to agree. If it cannot find Dota, it tells you what to do.
-4. In Steam, right-click **Dota 2 > Properties > General**. In **Launch Options**, add:
+4. Start Dota. In **Settings > Video**, set the display mode to **Borderless Window**.
 
-```text
--gamestateintegration
-```
-
-5. Start Dota. In **Settings > Video**, set the display mode to **Borderless Window**.
+The config file is what turns the feed on. You do **not** need the launch option `-gamestateintegration`. Many instructions ask for it, but the first real test worked without it. If you have already added it, you can leave it or remove it. Just do not change it between the frame-rate runs of step 8.
 
 ## Step 3. Hero demo
 
@@ -80,22 +76,60 @@ All commands below are typed in this window.
    5. Drop one item on the ground.
    6. Pick it up again.
    7. Put one item in the stash.
-5. Use abilities, take some damage, gain a level, and kill a few creeps.
+5. Now do these, again about 5 seconds apart:
+   1. Gain a level.
+   2. Put the point into an ability.
+   3. Take some damage and survive.
+   4. Die, and wait until you respawn.
+   5. Gain gold, die again, and buy back.
 6. Leave the demo. Press Alt+Tab and then **Ctrl+C** in PowerShell. If Windows asks `Terminate batch job (Y/N)?`, either answer is fine. The recording is already saved.
-7. Check the item changes:
+7. Look at the list of changes. The same lines appeared in the window while you played:
 
 ```powershell
-.\capture items
+.\capture changes
 ```
 
-**P0-A4 passes** if each thing you did is in the list and looks different from the others. A purchase lowers gold, a sale raises it, a move changes two slots, a combination empties several slots and fills one, and a drop empties a slot with no change in gold.
+It looks like this:
 
-## Step 4. Prove that the launch option matters
+```text
+   0:47  hero level 1 -> 2
+   0:48  ability juggernaut_blade_fury: level 0 -> 1
+   1:41  lost 59 health, 331 of 740 left
+   2:24  died, respawn in 3 s
+   2:25  bought back, gold 97451 -> 89606, next buyback in 628 s
+   2:25  alive again after the buyback
+```
 
-1. Close Dota and remove `-gamestateintegration` from the launch options.
-2. Run `.\capture record --kind demo`, start Dota, and enter a hero demo for one minute.
-3. Press Alt+Tab, then Ctrl+C. **P0-A2 passes** if it says `Dota sent nothing`.
-4. Close Dota and put `-gamestateintegration` back.
+Under the list, `Where these come from` says for each field whether Dota sent it. **If something you did is missing, send back this whole output**, together with the recording and its `.fields.json` file from the folder that `.\capture status` shows.
+
+- Lost health is everything that lowered your health, including your own abilities. Hits close together become one line. In a long fight you get a line about every 5 seconds.
+- If the demo brings you back early without a price or a cooldown, the list says `alive again ... early` instead of `bought back`.
+- In the hero demo your gold stays at 99999 when you buy or sell. Only a death or a buyback lowers it. GPM is therefore meaningless there.
+- `.\capture items` shows only the item changes.
+
+**The first half of P0-A4 passes** if each thing you did is in the list. A purchase fills a slot, a move changes two slots, and a combination empties several slots and fills one. A sale and a drop look the same in the demo, because the gold does not change. Game 1 of step 5 settles that.
+
+## Step 4. Prove that you can turn it off
+
+Removing the config file **and restarting Dota** turns the feed off. Removing the launch option does not. Step 8 depends on this, so check it once.
+
+1. Close Dota completely. In Task Manager, `dota2.exe` must be gone.
+2. Remove the config file and start listening:
+
+```powershell
+.\capture setup --remove
+.\capture verify-off
+```
+
+If you use another port than 47630, add `--port` and the number to the second command.
+
+3. Start Dota and play a hero demo for at least one minute.
+4. Press Alt+Tab, then Ctrl+C. **P0-A2 passes** if it says `No messages`. If it says `FAILED`, Dota was still running with the old config file. Close it completely and repeat.
+5. Close Dota, run `.\capture setup` again, and start Dota.
+
+`verify-off` saves nothing and does not look inside a message.
+
+**Did it really work without the launch option?** Dota reads its launch options only when it starts. If you removed the option while Dota was running, it was still active. To see what the running Dota was started with, open **Task Manager > Details**, right-click a column heading, choose **Select columns** and tick **Command line**. Look at `dota2.exe`. If `-gamestateintegration` is not there and `.\capture record` still receives messages, the option is not needed on your PC. Please report what you see.
 
 ## Step 5. Four bot games
 
@@ -103,7 +137,7 @@ These games are mostly on carry heroes, because position 1 is what you play most
 
 | Game | Hero | Position | Side | Special task |
 |---|---|---|---|---|
-| 1 | Juggernaut | 1 | Radiant | Play it to the end |
+| 1 | Juggernaut | 1 | Radiant | Gold and respawn check, see below. Play it to the end |
 | 2 | Phantom Assassin | 1 | Dire | Roshan must die |
 | 3 | Sniper | 2 | Radiant | Minimap investigation, see below |
 | 4 | Crystal Maiden | 5 | Dire | Buy and place wards |
@@ -135,6 +169,16 @@ Play each game for at least 20 minutes. More is better.
 5. Press Alt+Tab, then Ctrl+C.
 
 Start the recording again for each game, because it stores the position you typed.
+
+**Game 1, the gold and respawn check.** The hero demo cannot show these, because its gold does not change. Do them when it is quiet, about 5 seconds apart, and note the game clock of each:
+
+1. Buy a cheap item. Gold must fall.
+2. Sell an item. Gold must rise.
+3. Drop an item on the ground, then pick it up. Gold must not jump.
+4. Put an item in the stash.
+5. The first time you die, do **not** buy back. The list must say `died` and later `respawned`.
+
+Look at the list with `.\capture changes` afterwards. **P0-A4 passes** if a sale and a drop look different.
 
 **Game 3, the minimap investigation.** This checks whether Dota sends enemy positions that you cannot see. Use it in this bot game only.
 
@@ -201,7 +245,7 @@ Use the same scene for every run: hero demo with Juggernaut, five enemy heroes s
 
 ### The five conditions
 
-| Name | Display mode | Launch option | GSI rate | `capture record` running |
+| Name | Display mode | GSI config file | GSI rate | `capture record` running |
 |---|---|---|---|---|
 | `fullscreen-gsi-off` | Exclusive Fullscreen | removed | - | no |
 | `borderless-gsi-off` | Borderless Window | removed | - | no |
@@ -211,7 +255,12 @@ Use the same scene for every run: hero demo with Juggernaut, five enemy heroes s
 
 `borderless-gsi-off` is the baseline. All others are compared with it.
 
-To change the GSI rate, close Dota and run `.\capture setup --rate 0.1` or `.\capture setup --rate 0.5`. A change of the rate or the launch option needs a restart of Dota. A change of the display mode does not.
+**To turn GSI off:** close Dota, run `.\capture setup --remove`, and start Dota again.
+**To turn it on or change the rate:** close Dota, run `.\capture setup --rate 0.5` or `.\capture setup --rate 0.1`, and start Dota again.
+
+Before every run, `.\capture status` must say `Not set up` for a `gsi-off` condition, and `in place` with the right rate for the others. A change of the display mode needs no restart. Leave the launch options alone until all runs are done.
+
+**If you already measured `gsi-off` by removing only the launch option, delete those files and measure again.** Dota was probably still sending.
 
 ### One run
 
@@ -253,7 +302,7 @@ How to read it:
 
 The coach does not read the screen now, and it may never do so. This only finds out which method would cost less on your PC.
 
-1. Remove the launch option, start Dota in **Borderless Window**, and start the same demo scene.
+1. Turn GSI off as in step 8, start Dota in **Borderless Window**, and start the same demo scene.
 2. In the normal window, run:
 
 ```powershell
@@ -264,7 +313,7 @@ The coach does not read the screen now, and it may never do so. This only finds 
 
 The result has these numbers for each method: `frame_age_ms` is the time from Windows showing a frame to the small crop being ready (target: under 20), and `cpu_percent_of_one_core` is the CPU use of the capture program. It copies a small part of each frame and throws it away.
 
-**Frame-rate loss.** Create the folder `C:\fps-capture`, and copy PresentMon there. Measure three conditions in three rounds, as in step 8, all in Borderless Window with the launch option removed:
+**Frame-rate loss.** Create the folder `C:\fps-capture`, and copy PresentMon there. Measure three conditions in three rounds, as in step 8, all in Borderless Window with GSI off:
 
 | Name | Also running in the normal window |
 |---|---|
@@ -282,7 +331,7 @@ Start PresentMon first, then the benchmark, then return to Dota, all within the 
 
 ## Step 10. Clean up and hand over
 
-1. Remove the GSI file, and remove `-gamestateintegration` from the launch options:
+1. Close Dota and remove the GSI file. If you added `-gamestateintegration` to the launch options, you can remove that too:
 
 ```powershell
 .\capture setup --remove
@@ -303,7 +352,9 @@ Keep the recordings and the screenshots. They become the test data for all later
 
 | What you see | What to do |
 |---|---|
-| `Dota sent nothing` | Check the spelling of `-gamestateintegration`. Restart Dota completely. Run `.\capture status` and check that the config is `in place` |
+| `Dota sent nothing` | Run `.\capture status` and check that the config is `in place`. Restart Dota completely. If still nothing arrives, add `-gamestateintegration` in Steam under **Dota 2 > Properties > General > Launch Options**, restart Dota, and report that you needed it |
+| Something you did is missing from the list of changes | Run `.\capture changes` and send back the output, the recording and its `.fields.json` file |
+| The window stops showing new lines | You clicked into it, which freezes the text. Press Enter. The recording itself goes on |
 | `wrong token` | Restart Dota. It still uses an older config file |
 | `Refused a request` followed by a reason | If Dota data still arrives, ignore it: another program tried. If nothing else arrives, send back the exact text |
 | `Port 47630 is in use` | Another capture window is open. If there is none, run `.\capture setup --port 47631` and restart Dota |

@@ -1,4 +1,4 @@
-"""Paused moments and item changes, for comparing a recording with the screen."""
+"""Paused moments, for comparing a recording with the screen."""
 
 from __future__ import annotations
 
@@ -6,10 +6,9 @@ import json
 from collections.abc import Callable
 from typing import Any
 
-from capture_kit.recorder import format_clock
-from capture_kit.recordings import LoadedRecording, get, side_files
+from capture_kit.recordings import LoadedRecording, side_files
+from capture_kit.snapshot import format_clock, get, held_items, short
 
-ITEM_SLOTS = ("slot", "stash", "teleport", "neutral", "preserved_neutral")
 COMPARED = ("clock", "hero", "level", "health", "mana", "gold", "last hits", "K/D/A", "items")
 ENEMY_MARKERS = "enemy markers"
 TEAM_NUMBERS = {"radiant": 2, "dire": 3}
@@ -27,22 +26,6 @@ def paused_moments(recording: LoadedRecording) -> list[dict[str, Any]]:
     if previous is not None:
         moments.append(previous)
     return moments
-
-
-def short(name: object, prefix: str) -> str:
-    return "unknown" if name is None else str(name).removeprefix(prefix)
-
-
-def held_items(snapshot: dict[str, Any]) -> dict[str, str]:
-    """Slot -> item, with charges, for every slot that is not empty."""
-    held = {}
-    for slot, item in (get(snapshot, "items") or {}).items():
-        name = item.get("name")
-        if not slot.startswith(ITEM_SLOTS) or name in (None, "empty"):
-            continue
-        charges = item.get("charges")
-        held[slot] = short(name, "item_") + (f" ({charges})" if charges else "")
-    return held
 
 
 def describe(snapshot: dict[str, Any]) -> dict[str, str]:
@@ -86,32 +69,6 @@ def minimap_heroes(snapshot: dict[str, Any]) -> tuple[set[str], set[str]]:
         else:
             allies.add(short(name, "npc_dota_hero_"))
     return allies, enemies
-
-
-def _without_charges(item: str | None) -> str | None:
-    return item and item.split(" (")[0]
-
-
-def item_changes(recording: LoadedRecording) -> list[str]:
-    """Slots whose item changed. Charges alone would bury these in noise."""
-    lines = []
-    before: dict[str, Any] | None = None
-    for snapshot in recording.live():
-        if get(snapshot, "items") is None:
-            continue
-        if before is not None:
-            old, new = held_items(before), held_items(snapshot)
-            changed = [
-                f"{slot}: {old.get(slot, 'empty')} -> {new.get(slot, 'empty')}"
-                for slot in sorted(old.keys() | new.keys())
-                if _without_charges(old.get(slot)) != _without_charges(new.get(slot))
-            ]
-            if changed:
-                gold = [get(s, "player", "gold") for s in (before, snapshot)]
-                clock = format_clock(get(snapshot, "map", "clock_time"))
-                lines.append(f"{clock:>7}  gold {gold[0]} -> {gold[1]}  " + "; ".join(changed))
-        before = snapshot
-    return lines
 
 
 def run_check(

@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Any
 
 from capture_kit.fairplay import fold
-from capture_kit.recorder import SCHEMA, STEAM_ID, format_clock
+from capture_kit.recorder import SCHEMA, STEAM_ID
+from capture_kit.snapshot import format_clock, get
 
 SUFFIX = ".jsonl.gz"
 LIVE_STATES = ("DOTA_GAMERULES_STATE_PRE_GAME", "DOTA_GAMERULES_STATE_GAME_IN_PROGRESS")
@@ -67,19 +68,14 @@ class LoadedRecording:
             if not s.get("spectating") and get(s, "map", "game_state") in LIVE_STATES
         ]
 
+    def own(self) -> list[dict[str, Any]]:
+        """Every snapshot of the player's own hero, whatever the game state."""
+        return [s for s in self.snapshots if not s.get("spectating")]
+
     def seen_values(self, block: str, key: str) -> list[Any]:
         """Each different value, in order of first appearance."""
         values = (get(s, block, key) for s in self.live())
         return list(dict.fromkeys(v for v in values if v is not None))
-
-
-def get(snapshot: dict[str, Any], *keys: str) -> Any:
-    node: Any = snapshot["game"]
-    for key in keys:
-        if not isinstance(node, dict):
-            return None
-        node = node.get(key)
-    return node
 
 
 def side_files(path: Path) -> tuple[Path, Path]:

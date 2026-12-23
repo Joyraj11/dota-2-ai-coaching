@@ -3,24 +3,29 @@
 from __future__ import annotations
 
 import argparse
+import queue
 import sys
+import threading
+import time
 from datetime import datetime
 from pathlib import Path
 
 from capture_kit import __version__
+from capture_kit.changes import ITEMS, hero_changes, source_status
 from capture_kit.fairplay import FairPlayFilter
 from capture_kit.frames import FramesError, compare
 from capture_kit.gsi_config import (
     DEFAULT_PORT,
     RATES,
     SetupError,
+    config_files,
     find_dota,
     kit_home,
     load_settings,
     remove,
     set_up,
 )
-from capture_kit.moments import describe, item_changes, paused_moments, run_check
+from capture_kit.moments import describe, paused_moments, run_check
 from capture_kit.policy import PolicyError, load_policy
 from capture_kit.recorder import MatchRecorder
 from capture_kit.recordings import (
@@ -30,7 +35,9 @@ from capture_kit.recordings import (
     load_recording,
 )
 from capture_kit.report import build_report, print_summary
-from capture_kit.server import CaptureServer
+from capture_kit.server import CaptureServer, LocalServer, SilenceServer
+
+SHORTEST_SILENCE = 90
 
 
 def recordings_folder() -> Path:
@@ -87,18 +94,18 @@ def command_record(args: argparse.Namespace) -> int:
         "policy": policy.fingerprint,
         "policy_status": policy.status,
     }
-    recorder = MatchRecorder(recordings_folder(), session)
+    window = LiveWindow()
+    recorder = MatchRecorder(recordings_folder(), session, window.say)
     try:
         server = CaptureServer(
             settings.port,
             settings.token,
             FairPlayFilter(policy, investigate_minimap=args.investigate_minimap),
             recorder,
+            window.say,
         )
     except OSError as error:
-        raise SetupError(
-            f"Port {settings.port} is in use. Is another capture window open? ({error})"
-        ) from error
+        raise _port_in_use(settings.port, error) from error
 
     print("For hero demo and bot games only. Do not record games against people.")
     if settings.minimap and not args.investigate_minimap:
@@ -109,14 +116,79 @@ def command_record(args: argparse.Namespace) -> int:
     if args.investigate_minimap:
         print("MINIMAP INVESTIGATION IS ON: marker positions will be stored.")
     print("Waiting for Dota. Press Ctrl+C in this window to stop.")
+    print("Changes to your own hero appear below.")
+    try:
+        _serve_until_ctrl_c(server)
+    finally:
+        recorder.close()
+        window.close()
+    _print_counts(server, recorder)
+    return 0
+
+
+class LiveWindow:
+    """Prints from its own thread.
+
+    Clicking into a PowerShell window freezes its output until a key is pressed.
+    That must not hold up the recording.
+    """
+
+    def __init__(self) -> None:
+        self._lines: queue.SimpleQueue[str | None] = queue.SimpleQueue()
+        self._thread = threading.Thread(target=self._print, daemon=True)
+        self._thread.start()
+
+    def say(self, line: str) -> None:
+        self._lines.put(line)
+
+    def _print(self) -> None:
+        while (line := self._lines.get()) is not None:
+            print(line, flush=True)
+
+    def close(self) -> None:
+        self._lines.put(None)
+        self._thread.join()
+
+
+def _serve_until_ctrl_c(server: LocalServer) -> None:
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:
         print()
     finally:
         server.server_close()
-        recorder.close()
-    _print_counts(server, recorder)
+
+
+def _port_in_use(port: int, error: OSError) -> SetupError:
+    return SetupError(f"Port {port} is in use. Is another capture window open? ({error})")
+
+
+def command_verify_off(args: argparse.Namespace) -> int:
+    if left := config_files():
+        listed = "\n".join(f"  {path}" for path in left)
+        raise SetupError(
+            f"The config file is still there. Run  .\\capture setup --remove\n{listed}"
+        )
+    try:
+        server = SilenceServer(args.port)
+    except OSError as error:
+        raise _port_in_use(args.port, error) from error
+    print("The config file is gone. Listening for messages that should NOT come.")
+    print("Restart Dota, play a hero demo for one minute, then press Ctrl+C here.")
+    started = time.monotonic()
+    _serve_until_ctrl_c(server)
+    seconds = time.monotonic() - started
+    if count := server.counts["still sending"]:
+        print(f"FAILED: {count} messages arrived.")
+        print("If Dota was still open from before the removal, close it and run this again.")
+        return 1
+    if seconds < SHORTEST_SILENCE:
+        print(f"TOO SHORT: {seconds:.0f} s is not enough to start Dota and play a demo.")
+        return 1
+    print(
+        f"No messages in {seconds:.0f} s. This passes if Dota was restarted after the removal\n"
+        "and you were in a hero demo for at least one minute."
+    )
     return 0
 
 
@@ -125,7 +197,8 @@ def _print_counts(server: CaptureServer, recorder: MatchRecorder) -> None:
         print(f"  {what}: {count}")
     if not server.counts["accepted"]:
         print(
-            "Dota sent nothing. Check the launch option  -gamestateintegration  and restart Dota."
+            "Dota sent nothing. Restart Dota, because it reads the config file only when it "
+            "starts.\nIf that does not help, add  -gamestateintegration  to its launch options."
         )
     elif not recorder.finished:
         print("Messages arrived, but no match was running, so nothing was saved.")
@@ -185,7 +258,22 @@ def command_check(args: argparse.Namespace) -> int:
 def command_items(args: argparse.Namespace) -> int:
     for recording in _load_or_stop(args.recordings):
         print(f"\n{recording.name}")
-        print("\n".join(item_changes(recording)) or "  no item changes")
+        changes = [c for c in hero_changes(recording.own()) if c.kind == ITEMS]
+        print("\n".join(c.line() for c in changes) or "  no item changes")
+    return 0
+
+
+def command_changes(args: argparse.Namespace) -> int:
+    for recording in _load_or_stop(args.recordings):
+        print(f"\n{recording.name}")
+        lines = [c.line() for c in hero_changes(recording.own())]
+        print("\n".join(lines) or "  no changes to your hero")
+        print("\n  Where these come from:")
+        if not recording.fields_found:
+            print("  the .fields.json file is missing, so this cannot be shown")
+            continue
+        for what, path, status in source_status(recording.playing, recording.refused):
+            print(f"  {what:<18}{path:<28}{status}")
     return 0
 
 
@@ -259,7 +347,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name, run, text in (
         ("check", command_check, "compare paused moments with your screenshots"),
-        ("items", command_items, "list item changes"),
+        ("changes", command_changes, "list what happened to your hero"),
+        ("items", command_items, "list item changes only"),
         ("report", command_report, "write the Phase 0 report"),
     ):
         command = commands.add_parser(name, help=text)
@@ -274,6 +363,10 @@ def build_parser() -> argparse.ArgumentParser:
                 action="store_true",
                 help="also search the recordings for your own name and Steam ID",
             )
+
+    verify = commands.add_parser("verify-off", help="prove that Dota stopped sending")
+    verify.add_argument("--port", type=int, default=DEFAULT_PORT)
+    verify.set_defaults(run=command_verify_off)
 
     frames = commands.add_parser("frames", help="compare PresentMon frame-time files")
     frames.add_argument("folder")

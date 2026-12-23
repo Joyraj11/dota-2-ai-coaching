@@ -202,9 +202,9 @@ def set_up(
     except OSError as error:
         raise SetupError(f"Could not write {target}: {error}") from error
     say(
-        "Done. Two things are left for you:\n"
-        "  1. In Steam, add  -gamestateintegration  to Dota's launch options.\n"
-        "  2. Restart Dota. It reads the config file only when it starts."
+        "Done. Now restart Dota. It reads this file only when it starts.\n"
+        "The file is what turns the feed on. To turn it off, use  .\\capture setup --remove\n"
+        "and restart Dota."
     )
     return True
 
@@ -226,16 +226,27 @@ def remove(dota: Path | None = None, *, ask: Ask = input, say: Say = print) -> b
         say("Nothing was changed.")
         return False
     target.unlink()
+    port = settings.port if settings else DEFAULT_PORT
+    other_port = f" --port {port}" if port != DEFAULT_PORT else ""
     created = settings and settings.created_folder and settings.config_path == str(target)
     # Another GSI tool may use the folder now, so only an empty one goes.
     if created and not any(target.parent.iterdir()):
         target.parent.rmdir()
     (kit_home() / "settings.json").unlink(missing_ok=True)
     say(
-        "Removed. Also delete  -gamestateintegration  from Dota's launch options.\n"
+        "Removed. RESTART DOTA NOW: a running Dota keeps sending until it is closed.\n"
+        f"Then prove that it stopped:  .\\capture verify-off{other_port}\n"
         f"Your recordings are kept in {kit_home() / 'recordings'}."
     )
     return True
+
+
+def config_files() -> list[Path]:
+    """Every config file of this kit that Dota could still read."""
+    settings = load_settings()
+    places = [Path(settings.config_path)] if settings else []
+    places += [dota / CONFIG_FOLDER / CONFIG_NAME for dota in find_dota()]
+    return [path for path in dict.fromkeys(places) if path.is_file()]
 
 
 def _refuse_foreign_file(target: Path) -> None:

@@ -18,7 +18,9 @@ from pathlib import Path
 from typing import Any
 
 from capture_kit import __version__
+from capture_kit.changes import Change, HeroChanges
 from capture_kit.fairplay import Filtered
+from capture_kit.snapshot import format_clock
 
 SCHEMA = 1
 FLUSH_EVERY = 10
@@ -49,7 +51,7 @@ class Recording:
         self._write({"type": "header", "schema": SCHEMA, "kit": __version__, **session})
         self._file.flush()
 
-    def add(self, filtered: Filtered) -> None:
+    def add(self, filtered: Filtered) -> dict[str, Any]:
         record: dict[str, Any] = {
             "type": "snapshot",
             "n": self.snapshots + 1,
@@ -63,6 +65,7 @@ class Recording:
         if self.snapshots % FLUSH_EVERY == 0:
             self._file.flush()
         self._note_fields(filtered)
+        return record
 
     def _write(self, record: dict[str, Any]) -> None:
         line = json.dumps(record, separators=(",", ":"))
@@ -128,6 +131,7 @@ class MatchRecorder:
         self._match: tuple[str, object] | None = None
         self._last_game_time: int | None = None
         self._paused = False
+        self._changes = HeroChanges()
         self._closed = False
         self._lock = threading.Lock()
 
@@ -150,12 +154,18 @@ class MatchRecorder:
             if self.current is None:
                 self.current = Recording(self.folder, self.session)
                 self._last_game_time = None
+                self._changes = HeroChanges()
                 self.say(f"Recording started: {self.current.path.name}")
             self._match = match
             if game_time is not None:
                 self._last_game_time = game_time
-            self.current.add(filtered)
+            record = self.current.add(filtered)
+            self._show(self._changes.update(record))
             self._report_pause(game_map)
+
+    def _show(self, changes: list[Change]) -> None:
+        for change in changes:
+            self.say(change.line())
 
     def _report_pause(self, game_map: dict[str, Any]) -> None:
         paused = game_map.get("paused") is True
@@ -166,6 +176,7 @@ class MatchRecorder:
     def _finish(self, reason: str) -> None:
         if self.current is None:
             return
+        self._show(self._changes.finish())
         self.current.close(reason)
         self.finished.append(self.current.path)
         self.say(f"Recording saved: {self.current.path} ({self.current.snapshots} snapshots)")
@@ -175,10 +186,3 @@ class MatchRecorder:
         with self._lock:
             self._closed = True
             self._finish("capture stopped")
-
-
-def format_clock(seconds: object) -> str:
-    if not isinstance(seconds, int):
-        return "unknown time"
-    sign = "-" if seconds < 0 else ""
-    return f"{sign}{abs(seconds) // 60}:{abs(seconds) % 60:02d}"
