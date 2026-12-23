@@ -1,0 +1,15 @@
+role: 2
+priorities: [tempo, rune_control, pickoff, core_items]
+item_weights: {fit: 0.28, threat: 0.22, team: 0.12, timing: 0.22, plan: 0.12, delay: 0.08}
+core_items:
+  - power_treads
+  - bottle
+  - black_king_bar
+  - blink
+  - orchid
+  - sheepstick
+  - shivas_guard
+cheap_items: [boots, bottle, null_talisman, magic_wand]
+team_jobs: [tempo, catch]
+detectors:
+  cs_behind_pace: {enabled: true}

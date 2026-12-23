@@ -1,0 +1,9 @@
+hero: phantom_assassin
+role: 1
+core_items: [power_treads, battle_fury, black_king_bar, deso, satanic, abyssal_blade]
+first_big_item: battle_fury
+notes: >
+  Phantom Assassin needs a farming item, then immunity. Blur already gives
+  evasion, so a second evasion item is rarely the first answer. Break and
+  Monkey King Bar on the enemy matter more than stacking more evasion.
+vetoes: []

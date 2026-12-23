@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "view": "normal",
   "backend": "up",
   "state": {
@@ -16,5 +16,9 @@
   },
   "overlay_ready": {
     "hero": "Sven"
+  },
+  "recommendation": {
+    "kind": "item",
+    "strength": "moderate"
   }
 }

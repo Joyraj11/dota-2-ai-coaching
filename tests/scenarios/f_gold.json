@@ -1,0 +1,322 @@
+[
+  {
+    "id": "g01",
+    "title": "Position 1 Sven against three long disables, no immunity item",
+    "role": 1,
+    "acceptable": ["black_king_bar"],
+    "forbidden": ["butterfly", "radiance", "bfury", "sheepstick"],
+    "reason": "Sven cannot hit through chained stuns without immunity."
+  },
+  {
+    "id": "g02",
+    "title": "Position 1 against high evasion, with lockdown already on the team",
+    "role": 1,
+    "acceptable": ["monkey_king_bar", "bloodthorn"],
+    "forbidden": ["butterfly", "black_king_bar"],
+    "reason": "Evasion is the defining threat once immunity is owned."
+  },
+  {
+    "id": "g03",
+    "title": "Position 1 ahead in farm, key item one minute away",
+    "role": 1,
+    "acceptable": ["black_king_bar"],
+    "forbidden": ["butterfly", "radiance"],
+    "reason": "Finish the immunity item that is already nearly complete."
+  },
+  {
+    "id": "g04",
+    "title": "Position 2 with an early lead and a lineup that fades late",
+    "role": 2,
+    "acceptable": ["black_king_bar", "orchid", "blink", "sheepstick", "cyclone"],
+    "forbidden": ["bfury", "radiance", "dust"],
+    "reason": "A mid with a lead buys tempo or immunity, not a hard-support item."
+  },
+  {
+    "id": "g05",
+    "title": "Position 3, enemy heals heavily, nobody on the team has heal reduction",
+    "role": 3,
+    "acceptable": ["spirit_vessel", "shivas_guard", "skadi", "orb_of_corrosion"],
+    "forbidden": ["bfury", "butterfly", "dust"],
+    "reason": "Heal reduction is the team gap."
+  },
+  {
+    "id": "g06",
+    "title": "Position 3, team has no initiation",
+    "role": 3,
+    "acceptable": ["blink"],
+    "forbidden": ["bfury", "dust", "butterfly"],
+    "reason": "The offlaner still needs a way to start the fight."
+  },
+  {
+    "id": "g07",
+    "title": "Position 4, enemy invisibility, no detection on the team",
+    "role": 4,
+    "acceptable": ["dust", "ward_sentry", "gem"],
+    "forbidden": ["bfury", "radiance", "butterfly"],
+    "reason": "Detection is the missing team tool."
+  },
+  {
+    "id": "g08",
+    "title": "Position 5, carry is being killed first",
+    "role": 5,
+    "acceptable": ["glimmer_cape", "force_staff", "pavise", "ghost", "solar_crest"],
+    "forbidden": ["bfury", "radiance", "butterfly", "monkey_king_bar"],
+    "reason": "A save item beats a damage item."
+  },
+  {
+    "id": "g09",
+    "title": "Position 5 with very little gold",
+    "role": 5,
+    "acceptable": ["dust", "ward_sentry", "magic_wand", "wind_lace", "boots", "smoke_of_deceit"],
+    "forbidden": ["sheepstick", "shivas_guard", "butterfly", "bfury"],
+    "reason": "The cheap useful item beats the ideal expensive one."
+  },
+  {
+    "id": "g10",
+    "title": "Late game, finishing the item would remove buyback",
+    "role": 1,
+    "acceptable": ["keep_gold"],
+    "forbidden": ["butterfly", "satanic", "skadi"],
+    "reason": "Keep buyback gold."
+  },
+  {
+    "id": "g11",
+    "title": "No enemy items entered: advice must state the assumption",
+    "role": 2,
+    "acceptable": ["black_king_bar", "blink", "skadi", "manta", "orchid", "cyclone"],
+    "forbidden": ["javelin"],
+    "reason": "Unknown enemy items are stated, never treated as absent."
+  },
+  {
+    "id": "g12",
+    "title": "Same state, five roles, different answers",
+    "role": 0,
+    "acceptable": ["five_roles"],
+    "forbidden": [],
+    "reason": "Role weights change the recommendation."
+  },
+  {
+    "id": "g13",
+    "title": "The enemy hero that defines the counter is swapped out",
+    "role": 1,
+    "acceptable": ["changed"],
+    "forbidden": [],
+    "reason": "Advice must change when the counter hero leaves."
+  },
+  {
+    "id": "g14",
+    "title": "Unknown hero after a patch",
+    "role": 1,
+    "acceptable": ["black_king_bar", "blink", "skadi", "manta", "wraith_band"],
+    "forbidden": ["javelin"],
+    "reason": "Advice degrades and does not crash."
+  },
+  {
+    "id": "g15",
+    "title": "Position 1 Spectre wants a farming or immunity item",
+    "role": 1,
+    "acceptable": ["black_king_bar", "radiance", "manta", "skadi", "blink"],
+    "forbidden": ["dust", "glimmer_cape"],
+    "reason": "Spectre is a position 1 core."
+  },
+  {
+    "id": "g16",
+    "title": "Position 1 Phantom Assassin",
+    "role": 1,
+    "acceptable": ["black_king_bar", "bfury", "desolator", "skadi", "blink"],
+    "forbidden": ["dust", "glimmer_cape"],
+    "reason": "PA needs a core item, not a support save."
+  },
+  {
+    "id": "g17",
+    "title": "Position 1 Slark against disables",
+    "role": 1,
+    "acceptable": ["black_king_bar", "manta", "skadi"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "Slark needs a dispel or immunity against disables."
+  },
+  {
+    "id": "g18",
+    "title": "Position 1 Juggernaut after a farming item",
+    "role": 1,
+    "acceptable": ["black_king_bar", "manta", "skadi", "butterfly", "blink"],
+    "forbidden": ["dust", "glimmer_cape"],
+    "reason": "Juggernaut continues a core build."
+  },
+  {
+    "id": "g19",
+    "title": "Position 2 versus magic burst",
+    "role": 2,
+    "acceptable": ["black_king_bar", "cyclone", "pipe", "eternal_shroud", "hood_of_defiance"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "Magic burst is answered with immunity or a barrier."
+  },
+  {
+    "id": "g20",
+    "title": "Position 2 needs catch",
+    "role": 2,
+    "acceptable": ["orchid", "sheepstick", "black_king_bar", "blink", "cyclone"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "A mid buys catch or immunity, not detection."
+  },
+  {
+    "id": "g21",
+    "title": "Position 3 versus physical damage",
+    "role": 3,
+    "acceptable": ["blink", "blade_mail", "crimson_guard", "vladmir", "black_king_bar", "shivas_guard"],
+    "forbidden": ["bfury", "dust"],
+    "reason": "The offlaner buys initiation or armour."
+  },
+  {
+    "id": "g22",
+    "title": "Position 3 versus illusions",
+    "role": 3,
+    "acceptable": ["blink", "shivas_guard", "mjollnir", "radiance", "crimson_guard", "blade_mail"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "Illusions ask for wave clear or armour after initiation."
+  },
+  {
+    "id": "g23",
+    "title": "Position 4 needs a save",
+    "role": 4,
+    "acceptable": ["glimmer_cape", "force_staff", "spirit_vessel", "dust", "blink"],
+    "forbidden": ["bfury", "butterfly", "radiance"],
+    "reason": "Position 4 weights saves and team tools."
+  },
+  {
+    "id": "g24",
+    "title": "Position 4 versus magic burst",
+    "role": 4,
+    "acceptable": ["glimmer_cape", "force_staff", "pipe", "spirit_vessel", "dust"],
+    "forbidden": ["bfury", "butterfly"],
+    "reason": "A glimmer or pipe answers magic on a support."
+  },
+  {
+    "id": "g25",
+    "title": "Position 4 with little gold",
+    "role": 4,
+    "acceptable": ["dust", "magic_wand", "wind_lace", "boots", "ward_sentry", "urn_of_shadows"],
+    "forbidden": ["sheepstick", "butterfly", "bfury"],
+    "reason": "Cheap useful items win when gold is low."
+  },
+  {
+    "id": "g26",
+    "title": "Position 5 needs detection",
+    "role": 5,
+    "acceptable": ["dust", "ward_sentry", "gem"],
+    "forbidden": ["bfury", "butterfly", "monkey_king_bar"],
+    "reason": "Hard support buys detection."
+  },
+  {
+    "id": "g27",
+    "title": "Position 5 needs a dispel or save",
+    "role": 5,
+    "acceptable": ["glimmer_cape", "force_staff", "pavise", "ghost", "lotus_orb"],
+    "forbidden": ["bfury", "butterfly"],
+    "reason": "Saves and dispels are the position 5 job."
+  },
+  {
+    "id": "g28",
+    "title": "Position 5 versus magic burst",
+    "role": 5,
+    "acceptable": ["glimmer_cape", "force_staff", "pipe", "pavise", "ghost"],
+    "forbidden": ["bfury", "monkey_king_bar"],
+    "reason": "Glimmer is the usual cheap magic save."
+  },
+  {
+    "id": "g29",
+    "title": "Position 1 early laning buys a cheap item",
+    "role": 1,
+    "acceptable": ["wraith_band", "power_treads", "magic_wand", "boots", "quelling_blade"],
+    "forbidden": ["butterfly", "satanic", "sheepstick"],
+    "reason": "Early gold buys a laning item, not a luxury."
+  },
+  {
+    "id": "g30",
+    "title": "Owned Black King Bar is never recommended again",
+    "role": 1,
+    "acceptable": ["skadi", "manta", "satanic", "blink", "butterfly", "abyssal_blade", "monkey_king_bar"],
+    "forbidden": ["black_king_bar"],
+    "reason": "Already owned items are ruled out."
+  },
+  {
+    "id": "g31",
+    "title": "Entered Butterfly is marked entered and raises evasion",
+    "role": 1,
+    "acceptable": ["monkey_king_bar", "bloodthorn"],
+    "forbidden": ["butterfly"],
+    "reason": "An entered enemy item is evidence."
+  },
+  {
+    "id": "g32",
+    "title": "Guessed roles stay assumed",
+    "role": 2,
+    "acceptable": ["black_king_bar", "blink", "skadi", "orchid", "cyclone"],
+    "forbidden": ["javelin"],
+    "reason": "Guesses are never treated as certain."
+  },
+  {
+    "id": "g33",
+    "title": "Empty lineup",
+    "role": 3,
+    "acceptable": ["blink", "black_king_bar", "magic_wand", "boots", "phase_boots", "blade_mail"],
+    "forbidden": ["javelin"],
+    "reason": "Reduced advice with unknowns listed."
+  },
+  {
+    "id": "g34",
+    "title": "Position 2 early lead",
+    "role": 2,
+    "acceptable": ["black_king_bar", "orchid", "blink", "cyclone"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "Tempo items for a leading mid."
+  },
+  {
+    "id": "g35",
+    "title": "Position 3 after Blink",
+    "role": 3,
+    "acceptable": ["black_king_bar", "blade_mail", "blink", "crimson_guard", "pipe", "shivas_guard", "lotus_orb"],
+    "forbidden": ["dust", "bfury"],
+    "reason": "After initiation, the offlaner buys a fight item."
+  },
+  {
+    "id": "g36",
+    "title": "Position 4 versus summons",
+    "role": 4,
+    "acceptable": ["dust", "glimmer_cape", "force_staff", "spirit_vessel", "shivas_guard", "blink"],
+    "forbidden": ["bfury", "butterfly"],
+    "reason": "Support tools, not carry farm items."
+  },
+  {
+    "id": "g37",
+    "title": "Turbo late buyback uses the earlier clock",
+    "role": 4,
+    "acceptable": ["keep_gold", "glimmer_cape", "force_staff", "spirit_vessel", "dust", "blink"],
+    "forbidden": ["javelin"],
+    "reason": "Turbo reaches late game sooner."
+  },
+  {
+    "id": "g38",
+    "title": "Full inventory rules out a new item that does not combine",
+    "role": 5,
+    "acceptable": ["dust", "ward_sentry", "gem", "solar_crest", "lotus_orb", "ghost"],
+    "forbidden": ["javelin", "bfury"],
+    "reason": "No free slot unless the item combines."
+  },
+  {
+    "id": "g39",
+    "title": "Position 1 versus key passive",
+    "role": 1,
+    "acceptable": ["silver_edge", "black_king_bar", "skadi", "monkey_king_bar", "manta"],
+    "forbidden": ["dust", "glimmer_cape"],
+    "reason": "Break or a core item, not a support save."
+  },
+  {
+    "id": "g40",
+    "title": "No role entered uses a guessed role and says so",
+    "role": 5,
+    "acceptable": ["glimmer_cape", "force_staff", "dust", "pavise", "ghost", "magic_wand"],
+    "forbidden": ["javelin", "bfury"],
+    "reason": "A guessed role is assumed."
+  }
+]

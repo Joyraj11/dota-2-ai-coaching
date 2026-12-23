@@ -1,0 +1,16 @@
+role: 1
+priorities: [farm, core_items, fight_timing, survival]
+item_weights: {fit: 0.30, threat: 0.25, team: 0.10, timing: 0.20, plan: 0.10, delay: 0.10}
+core_items:
+  - power_treads
+  - black_king_bar
+  - manta
+  - satanic
+  - butterfly
+  - monkey_king_bar
+  - abyssal_blade
+  - skadi
+cheap_items: [boots, power_treads, wraith_band, magic_wand, quelling_blade]
+team_jobs: [damage]
+detectors:
+  cs_behind_pace: {enabled: true}

@@ -1,0 +1,9 @@
+hero: slark
+role: 1
+core_items: [power_treads, echo_sabre, black_king_bar, skadi, abyssal_blade, silver_edge]
+first_big_item: black_king_bar
+notes: >
+  Slark lives on short fights and Essence Shift. Silences and long disables
+  stop that, so a dispel or immunity comes before more damage. Shadow Dance
+  is not a substitute for Black King Bar against instant disables.
+vetoes: []
