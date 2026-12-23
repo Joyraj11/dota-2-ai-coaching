@@ -6,7 +6,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
-MATCH_STATE_SCHEMA = 1
+MATCH_STATE_SCHEMA = 2
 EVENT_SCHEMA = 1
 
 # Four kinds of fact, plan section 4.1.
@@ -128,6 +128,7 @@ class MatchState:
     entered_role: int | None = None
     entered_mode: str | None = None
     entered_heroes: dict[str, str] = field(default_factory=dict)
+    entered_roles: dict[str, int] = field(default_factory=dict)
     entered_items: list[dict[str, Any]] = field(default_factory=list)
 
     pending_purchase_gold: int | None = None
@@ -192,6 +193,7 @@ class MatchState:
             "entered_role": self.entered_role,
             "entered_mode": self.entered_mode,
             "entered_heroes": self.entered_heroes,
+            "entered_roles": dict(self.entered_roles),
             "entered_items": self.entered_items,
             "pending_purchase_gold": self.pending_purchase_gold,
             "unknowns": list(self.unknowns),

@@ -1,0 +1,19 @@
+role: 5
+priorities: [lane_partner_survival, vision, saves, smoke_timing, own_items]
+benchmarks: {last_hits: ignore, first_save_item: from_statistics}
+item_weights: {fit: 0.15, threat: 0.20, team: 0.35, timing: 0.10, plan: 0.20, delay: 0.05}
+core_items:
+  - arcane_boots
+  - glimmer_cape
+  - force_staff
+  - pavise
+  - solar_crest
+  - ghost
+  - dust
+  - ward_observer
+cheap_items: [boots, magic_wand, dust, ward_sentry, wind_lace]
+team_jobs: [saves, detection, vision]
+detectors:
+  cs_behind_pace: {enabled: false}
+  wards_in_inventory: {enabled: true, after_seconds: 90, priority: high}
+review_focus: [vision_uptime, deaths_before_fights, stacks]

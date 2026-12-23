@@ -1,0 +1,9 @@
+hero: spectre
+role: 1
+core_items: [power_treads, radiance, manta, black_king_bar, skadi, butterfly]
+first_big_item: radiance
+notes: >
+  Spectre farms toward a late fight. Dispersion already blunts some burst,
+  so the first luxury is usually a farming item, then immunity or a dispel
+  when the enemy starts grouping.
+vetoes: []

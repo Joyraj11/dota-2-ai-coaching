@@ -1,0 +1,9 @@
+hero: juggernaut
+role: 1
+core_items: [power_treads, battle_fury, manta, butterfly, skadi, abyssal_blade]
+first_big_item: battle_fury
+notes: >
+  Juggernaut already has Blade Fury for spell immunity, so Black King Bar is
+  less urgent than on Sven. Manta covers silences. The usual path is a
+  farming item, then a dispel, then damage.
+vetoes: []

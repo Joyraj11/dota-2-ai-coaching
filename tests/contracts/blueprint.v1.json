@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "version": 1,
+  "stub": true,
+  "you": {"hero": "npc_dota_hero_sven", "role": 1},
+  "your_job_now": "Farm toward the next core item, then fight with the team.",
+  "assumptions": ["Phase 3 uses a fixed blueprint stub. Team plans arrive in Phase 4."]
+}

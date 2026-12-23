@@ -37,6 +37,7 @@ def create_app(
     pack: PatchPack | None = None,
     phone: bool = False,
     pairing_code: str | None = None,
+    pack_outdated: bool = False,
 ) -> FastAPI:
     if not token:
         raise ValueError("a token is required")
@@ -64,6 +65,9 @@ def create_app(
     app.state.phone = phone
     app.state.pairing_code = pair
     app.state.clients = set()
+    app.state.pack_outdated = pack_outdated or bool(loaded.data.get("outdated"))
+    app.state.previous_recommendation = None
+    app.state.previous_state = None
 
     def allowed_hosts() -> set[str]:
         names = {
@@ -145,13 +149,19 @@ def create_app(
             "patch": loaded.patch,
         }
         dead_at, kills = _roshan_from_events(pipeline)
-        return dashboard_payload(
+        payload = dashboard_payload(
             state,
             loaded,
             health=health,
             roshan_dead_at=dead_at,
             roshan_kills=kills,
+            previous_recommendation=app.state.previous_recommendation,
+            previous_state=app.state.previous_state,
+            pack_outdated=bool(app.state.pack_outdated),
         )
+        app.state.previous_recommendation = payload.get("recommendation")
+        app.state.previous_state = state
+        return payload
 
     @app.post("/gsi")
     async def gsi(request: Request) -> Response:
@@ -176,7 +186,6 @@ def create_app(
         ):
             return Response(status_code=401)
         pipeline.accept_payload(payload)
-        await _broadcast(app, current_payload())
         return Response(status_code=200)
 
     @app.get("/api/health")
@@ -221,7 +230,7 @@ def create_app(
         version = body.get("schema", SCHEMA)
         if version != SCHEMA:
             return JSONResponse({"error": "incompatible schema"}, status_code=409)
-        facts = {k: body[k] for k in ("role", "mode", "heroes") if k in body}
+        facts = {k: body[k] for k in ("role", "mode", "heroes", "roles") if k in body}
         heroes = facts.get("heroes")
         if isinstance(heroes, dict):
             state = pipeline.snapshot()
@@ -245,6 +254,7 @@ def create_app(
         if not isinstance(body, dict):
             return JSONResponse({"error": "expected an object"}, status_code=400)
         pipeline.enter({"item": body})
+        app.state.previous_recommendation = None
         payload = current_payload()
         await _broadcast(app, payload)
         return {"schema": SCHEMA, "state": pipeline.snapshot(), "dashboard": payload}

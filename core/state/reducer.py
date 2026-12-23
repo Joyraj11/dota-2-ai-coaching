@@ -80,6 +80,9 @@ def _entered(
             )
         state.entered_role = int(role)
         events.append(_event(state, "role_entered", clock, {"role": state.entered_role}))
+        own = _own_slot_key(state)
+        if own:
+            state.entered_roles[own] = state.entered_role
     if "mode" in incoming and incoming["mode"] is not None:
         state.entered_mode = str(incoming["mode"])
         events.append(_event(state, "mode_entered", clock, {"mode": state.entered_mode}))
@@ -98,11 +101,38 @@ def _entered(
         events.append(
             _event(state, "heroes_entered", clock, {"heroes": dict(state.entered_heroes)})
         )
+    if "roles" in incoming and isinstance(incoming["roles"], dict):
+        previous_roles = dict(state.entered_roles)
+        for slot, role in incoming["roles"].items():
+            if role is None:
+                state.entered_roles.pop(str(slot), None)
+                continue
+            value = int(role)
+            if value < 1 or value > 5:
+                continue
+            state.entered_roles[str(slot)] = value
+        if previous_roles != state.entered_roles:
+            events.append(
+                _event(
+                    state,
+                    "roles_entered",
+                    clock,
+                    {"from": previous_roles, "to": dict(state.entered_roles)},
+                )
+            )
+        own = _own_slot_key(state)
+        if own and own in state.entered_roles:
+            state.entered_role = state.entered_roles[own]
     if "item" in incoming and isinstance(incoming["item"], dict):
         entry = dict(incoming["item"])
-        entry["kind"] = "entered"
-        state.entered_items.append(entry)
-        events.append(_event(state, "item_entered", clock, entry))
+        if entry.get("undo"):
+            removed = _undo_item(state, entry)
+            if removed is not None:
+                events.append(_event(state, "item_entry_undone", clock, removed))
+        else:
+            entry["kind"] = "entered"
+            state.entered_items.append(entry)
+            events.append(_event(state, "item_entered", clock, entry))
     _refresh_phase(state, clock, events, started=False)
     return state, events
 
@@ -135,8 +165,10 @@ def _gsi(
     if restarted:
         events.append(_event(state, "match_restarted", clock, {"game_time": game_time}))
         kept_role, kept_mode = state.entered_role, state.entered_mode
+        kept_roles = dict(state.entered_roles)
         state = initial_state()
         state.entered_role, state.entered_mode = kept_role, kept_mode
+        state.entered_roles = kept_roles
 
     first = state.snapshots_applied == 0
     previous_hero = state.hero_name
@@ -160,6 +192,9 @@ def _gsi(
         return state, events
 
     _apply_observed(state, data)
+    own = _own_slot_key(state)
+    if own and state.entered_role is not None and own not in state.entered_roles:
+        state.entered_roles[own] = state.entered_role
     state.last_clock = clock
     state.last_game_time = game_time if game_time is not None else state.last_game_time
     state.last_fingerprint = fingerprint
@@ -450,6 +485,27 @@ def _match_key(state: MatchState) -> str:
     hero = state.hero_name or "unknown"
     team = state.team or "unknown"
     return f"{team}:{hero}"
+
+
+def _own_slot_key(state: MatchState) -> str | None:
+    team = state.team
+    slot = state.team_slot
+    if team not in {"radiant", "dire"} or not isinstance(slot, int) or slot < 0 or slot > 4:
+        return None
+    return f"{team}_{slot + 1}"
+
+
+def _undo_item(state: MatchState, entry: dict[str, Any]) -> dict[str, Any] | None:
+    hero = entry.get("hero")
+    item = entry.get("item")
+    for index in range(len(state.entered_items) - 1, -1, -1):
+        current = state.entered_items[index]
+        if hero and current.get("hero") != hero:
+            continue
+        if item and current.get("item") != item:
+            continue
+        return state.entered_items.pop(index)
+    return None
 
 
 def _ability_names(abilities: dict[str, Any] | None) -> frozenset[str]:

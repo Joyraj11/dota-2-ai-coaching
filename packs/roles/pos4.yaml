@@ -1,0 +1,15 @@
+role: 4
+priorities: [vision, roam, catch, saves]
+item_weights: {fit: 0.18, threat: 0.22, team: 0.30, timing: 0.12, plan: 0.14, delay: 0.06}
+core_items:
+  - arcane_boots
+  - blink
+  - force_staff
+  - glimmer_cape
+  - spirit_vessel
+  - aether_lens
+  - dust
+cheap_items: [boots, magic_wand, wind_lace, dust, ward_sentry]
+team_jobs: [detection, catch, save_ally]
+detectors:
+  cs_behind_pace: {enabled: false}

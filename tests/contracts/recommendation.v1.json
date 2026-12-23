@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "item",
+  "action": {"type": "buy_next", "item": "black_king_bar"},
+  "headline": "Black King Bar next",
+  "why": [{"text": "Three enemies have long disables", "fact": "entered", "ref": "lineup"}],
+  "against": [],
+  "alternatives": [],
+  "component_next": "ogre_axe",
+  "eta_seconds": 170,
+  "strength": "strong",
+  "unknowns": ["No enemy items entered"],
+  "patch": "7.42a",
+  "rules_version": "items-1.0"
+}

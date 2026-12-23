@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "phase": "playing",
   "coaching_enabled": true,
   "spectating": false,
@@ -12,5 +12,6 @@
   "ancient_health": null,
   "ancient_health_known": false,
   "entered_heroes": {},
+  "entered_roles": {},
   "unknowns": ["ancient_health", "lineup", "game_mode", "role"]
 }

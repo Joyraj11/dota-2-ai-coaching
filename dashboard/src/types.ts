@@ -13,14 +13,18 @@ export type DashboardPayload = {
       display: string | null;
       unknown: boolean;
       locked?: boolean;
+      role?: number | null;
+      role_kind?: string | null;
+      role_guess?: boolean;
     }[];
-    heroes: { name: string; localized_name: string }[];
+    heroes: { name: string; localized_name: string; typical_role?: number }[];
     own_hero: string | null;
     own_hero_display?: string | null;
     own_side?: string | null;
     own_slot?: string | null;
     draft_from_gsi: boolean;
     note: string;
+    roles?: Record<string, { role: number; kind: string; guess: boolean }>;
   };
   timers: {
     clock: number | null;
@@ -31,4 +35,28 @@ export type DashboardPayload = {
   };
   patch: { version: string; outdated: boolean };
   overlay_ready: Record<string, unknown>;
+  recommendation?: {
+    headline?: string;
+    strength?: string;
+    eta_text?: string;
+    why?: Array<{ text: string; fact: string }>;
+    against?: Array<{ text: string; fact: string }>;
+    alternatives?: Array<{ item: string; choose_if: string }>;
+    unknowns?: string[];
+    component_next?: string | null;
+    outdated_warning?: boolean;
+    action?: { type: string; item: string | null };
+  };
+  enemy_items?: {
+    note?: string;
+    unknowns?: string[];
+    enemies?: Array<{
+      slot: string;
+      hero: string | null;
+      display: string | null;
+      buttons: Array<{ item: string; display: string }>;
+      entered: Array<{ item: string; display: string; kind: string }>;
+    }>;
+  };
+  blueprint?: { stub?: boolean; your_job_now?: string };
 };

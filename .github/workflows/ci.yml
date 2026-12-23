@@ -43,7 +43,7 @@ jobs:
         working-directory: dashboard
       - run: ruff check .
       - run: ruff format --check .
-      - run: python tools/test.py --through 2
+      - run: python tools/test.py --through 3
 
   windows-scripts:
     runs-on: windows-latest

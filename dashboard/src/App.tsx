@@ -155,7 +155,7 @@ export function App() {
           <ul>
             {items.map((item) => (
               <li key={String(item.slot)}>
-                {String(item.slot)}: {String(item.display)}
+                {String(item.slot_label || item.slot)}: {String(item.display)}
                 {item.unknown ? " (unknown)" : ""}
               </li>
             ))}
@@ -168,9 +168,118 @@ export function App() {
         )}
       </section>
 
+      <Recommendation payload={payload} />
+      <EnemyItems payload={payload} />
       <Timers payload={payload} />
       <Confirm payload={payload} />
     </div>
+  );
+}
+
+function Recommendation({ payload }: { payload: DashboardPayload | null }) {
+  const rec = payload?.recommendation;
+  if (!rec) return null;
+  return (
+    <section className="panel recommendation" data-testid="recommendation">
+      <h2>Next item</h2>
+      {payload?.patch.outdated && (
+        <p className="warning" data-testid="outdated-warning">
+          Patch data is outdated. Treat this advice as a warning.
+        </p>
+      )}
+      <p className="headline" data-testid="rec-headline">
+        {rec.headline || "No item recommendation yet"}
+      </p>
+      <p data-testid="rec-strength">
+        Strength: {rec.strength || "unknown"}
+        {rec.eta_text ? ` · ${rec.eta_text}` : ""}
+      </p>
+      {rec.component_next && (
+        <p>Next component: {rec.component_next.split("_").join(" ")}</p>
+      )}
+      <ul data-testid="rec-why">
+        {(rec.why || []).map((row) => (
+          <li key={row.text}>
+            {row.text} <span className="fact">({row.fact})</span>
+          </li>
+        ))}
+      </ul>
+      {(rec.against || []).length > 0 && (
+        <ul data-testid="rec-against">
+          {(rec.against || []).map((row) => (
+            <li key={row.text}>{row.text}</li>
+          ))}
+        </ul>
+      )}
+      {(rec.unknowns || []).length > 0 && (
+        <p className="unknowns" data-testid="rec-unknowns">
+          Unknown: {(rec.unknowns || []).join("; ")}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function EnemyItems({ payload }: { payload: DashboardPayload | null }) {
+  const panel = payload?.enemy_items;
+  if (!panel) return null;
+  async function tap(hero: string, item: string) {
+    await fetch("/api/match/entry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schema: 1, hero, item }),
+    });
+  }
+  async function undo(hero: string, item: string) {
+    await fetch("/api/match/entry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schema: 1, hero, item, undo: true }),
+    });
+  }
+  return (
+    <section className="panel enemy-items" data-testid="enemy-items">
+      <h2>Enemy items</h2>
+      <p>{panel.note}</p>
+      {(panel.unknowns || []).length > 0 && (
+        <p className="unknowns" data-testid="enemy-item-unknowns">
+          {(panel.unknowns || []).join("; ")}
+        </p>
+      )}
+      {(panel.enemies || []).map((enemy) => (
+        <div key={enemy.slot} className="enemy-row" data-testid={`enemy-${enemy.slot}`}>
+          <strong>{enemy.display || "unknown"}</strong>
+          <div className="item-buttons">
+            {enemy.buttons.map((button) => (
+              <button
+                key={button.item}
+                type="button"
+                data-testid={`enemy-item-${enemy.slot}-${button.item}`}
+                disabled={!enemy.hero}
+                onClick={() => enemy.hero && tap(enemy.hero, button.item)}
+              >
+                {button.display}
+              </button>
+            ))}
+          </div>
+          {enemy.entered.length > 0 && (
+            <ul>
+              {enemy.entered.map((entry) => (
+                <li key={`${entry.item}-${entry.display}`}>
+                  {entry.display} <span className="fact">(entered)</span>{" "}
+                  <button
+                    type="button"
+                    onClick={() => enemy.hero && undo(enemy.hero, entry.item)}
+                  >
+                    Undo
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -202,6 +311,8 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
   const [role, setRole] = useState(() => remembered(ROLE_KEY, "1"));
   const [mode, setMode] = useState(() => remembered(MODE_KEY, ""));
   const [heroes, setHeroes] = useState<Record<string, string>>({});
+  const [roles, setRoles] = useState<Record<string, string>>({});
+  const [corrected, setCorrected] = useState<Record<string, boolean>>({});
   const [saved, setSaved] = useState("");
   const dirty = useRef(false);
 
@@ -211,10 +322,13 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
       if (confirm.role) setRole(String(confirm.role));
       if (confirm.mode) setMode(confirm.mode);
       const next: Record<string, string> = {};
+      const nextRoles: Record<string, string> = {};
       for (const slot of confirm.slots) {
         if (slot.value) next[slot.slot] = slot.value;
+        if (slot.role) nextRoles[slot.slot] = String(slot.role);
       }
       setHeroes(next);
+      setRoles(nextRoles);
     } else if (confirm.own_slot && confirm.own_hero) {
       setHeroes((current) => ({ ...current, [confirm.own_slot as string]: confirm.own_hero as string }));
     }
@@ -232,6 +346,15 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
     if (confirm?.own_slot && confirm.own_hero) {
       bodyHeroes[confirm.own_slot] = confirm.own_hero;
     }
+    const enteredRoles: Record<string, number> = {};
+    for (const [slot, value] of Object.entries(roles)) {
+      if (corrected[slot]) {
+        enteredRoles[slot] = Number(value);
+      }
+    }
+    if (confirm?.own_slot) {
+      enteredRoles[confirm.own_slot] = Number(role);
+    }
     const response = await fetch("/api/match/setup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -240,6 +363,7 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
         role: Number(role),
         mode,
         heroes: bodyHeroes,
+        roles: enteredRoles,
       }),
     });
     if (!response.ok) {
@@ -271,6 +395,16 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
             onChange={(event) => {
               dirty.current = true;
               setRole(event.target.value);
+              if (confirm.own_slot) {
+                setCorrected((current) => ({
+                  ...current,
+                  [confirm.own_slot as string]: true,
+                }));
+                setRoles((current) => ({
+                  ...current,
+                  [confirm.own_slot as string]: event.target.value,
+                }));
+              }
             }}
           >
             {[1, 2, 3, 4, 5].map((value) => (
@@ -307,9 +441,23 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
               }
               locked={Boolean(slot.locked)}
               heroes={options}
+              role={roles[slot.slot] || (slot.role ? String(slot.role) : "")}
+              roleGuess={!corrected[slot.slot] && Boolean(slot.role_guess ?? true)}
               onChange={(value) => {
                 dirty.current = true;
                 setHeroes((current) => ({ ...current, [slot.slot]: value }));
+                const picked = options.find((hero) => hero.name === value);
+                if (picked?.typical_role && !corrected[slot.slot]) {
+                  setRoles((current) => ({
+                    ...current,
+                    [slot.slot]: String(picked.typical_role),
+                  }));
+                }
+              }}
+              onRole={(value) => {
+                dirty.current = true;
+                setCorrected((current) => ({ ...current, [slot.slot]: true }));
+                setRoles((current) => ({ ...current, [slot.slot]: value }));
               }}
             />
           ))}
@@ -326,13 +474,19 @@ function HeroField({
   value,
   locked,
   heroes,
+  role,
+  roleGuess,
   onChange,
+  onRole,
 }: {
   slot: string;
   value: string;
   locked: boolean;
-  heroes: { name: string; localized_name: string }[];
+  heroes: { name: string; localized_name: string; typical_role?: number }[];
+  role: string;
+  roleGuess: boolean;
   onChange: (value: string) => void;
+  onRole: (value: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const filtered = heroes.filter((hero) =>
@@ -368,6 +522,24 @@ function HeroField({
           </option>
         ))}
       </select>
+      <select
+        data-testid={`role-${slot}`}
+        value={role}
+        onChange={(event) => onRole(event.target.value)}
+      >
+        <option value="">Role unknown</option>
+        {[1, 2, 3, 4, 5].map((value) => (
+          <option key={value} value={value}>
+            Position {value}
+            {roleGuess ? " (guess)" : ""}
+          </option>
+        ))}
+      </select>
+      {roleGuess && role && (
+        <span className="guess" data-testid={`role-guess-${slot}`}>
+          Guessed role, not confirmed
+        </span>
+      )}
     </label>
   );
 }

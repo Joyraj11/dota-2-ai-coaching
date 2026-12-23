@@ -103,3 +103,36 @@ button {
 .unknowns {
   color: #e9c46a;
 }
+
+.headline {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.fact,
+.guess {
+  color: #cbbba8;
+  font-size: 12px;
+}
+
+.warning {
+  color: #e9c46a;
+}
+
+.item-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.item-buttons button {
+  background: #3d5a80;
+  color: #f4efe6;
+}
+
+.enemy-row {
+  margin: 10px 0;
+  padding-top: 8px;
+  border-top: 1px solid #3d342b;
+}

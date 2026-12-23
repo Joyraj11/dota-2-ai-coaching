@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.items.blueprint_stub import fixed_blueprint
+from core.items.engine import enemy_item_buttons, hold_if_unchanged, recommend
+from core.items.roles import assign_roles
+from core.items.slots import slot_label
 from core.knowledge.pack import PatchPack, UnknownRecord
 from core.state.models import MatchState
 from core.timers import timers_for
 
-DASHBOARD_SCHEMA = 1
+DASHBOARD_SCHEMA = 2
 SLOTS = (
     "radiant_1",
     "radiant_2",
@@ -32,8 +36,13 @@ def dashboard_payload(
     roshan_kills: int = 0,
     tormentor_dead_at: int | None = None,
     backend: str = "up",
+    previous_recommendation: dict[str, Any] | None = None,
+    previous_state: dict[str, Any] | None = None,
+    pack_outdated: bool = False,
 ) -> dict[str, Any]:
     data = state.to_dict() if isinstance(state, MatchState) else dict(state)
+    if pack_outdated:
+        data["pack_outdated"] = True
     resolved = resolve_state(data, pack)
     confirm = confirm_view(data, pack)
     timers = timers_for(
@@ -43,6 +52,16 @@ def dashboard_payload(
         roshan_kills=roshan_kills,
         tormentor_dead_at=tormentor_dead_at,
     )
+    blueprint = fixed_blueprint(
+        hero=data.get("hero_name"),
+        role=data.get("entered_role"),
+        game_time=data.get("clock_time"),
+    )
+    recommendation = recommend(data, pack, blueprint=blueprint)
+    recommendation = hold_if_unchanged(
+        previous_recommendation, recommendation, data, previous_state
+    )
+    enemies = enemy_item_panel(data, pack)
     view = "normal"
     if backend != "up":
         view = "backend_down"
@@ -64,14 +83,18 @@ def dashboard_payload(
         "patch": {
             "version": pack.patch,
             "schema": pack.schema,
-            "outdated": False,
+            "outdated": pack_outdated,
         },
-        # Overlay later reads this object. No overlay is built in Phase 2.
+        "blueprint": blueprint,
+        "recommendation": recommendation,
+        "enemy_items": enemies,
+        # Overlay later reads this object. No overlay is built in Phase 3.
         "overlay_ready": {
             "clock": resolved.get("clock_text"),
             "hero": resolved.get("hero_display"),
             "gold": resolved.get("gold"),
             "next_timer": (timers.get("timers") or [None])[0],
+            "next_item": recommendation.get("headline"),
         },
     }
 
@@ -96,6 +119,7 @@ def resolve_state(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
             items.append(
                 {
                     "slot": slot,
+                    "slot_label": slot_label(slot),
                     "name": name,
                     "display": (
                         "unknown" if isinstance(found, UnknownRecord) else found["localized_name"]
@@ -147,10 +171,18 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
     own_hero = state.get("hero_name")
     if locked and own_hero:
         entered[locked] = own_hero
+    assigned = assign_roles(
+        entered,
+        pack,
+        entered_roles=dict(state.get("entered_roles") or {}),
+        own_slot=locked,
+        own_role=state.get("entered_role"),
+    )
     slots = []
     for slot in SLOTS:
         raw = entered.get(slot)
         found = pack.hero(raw) if raw else None
+        role_row = assigned.get(slot) or {}
         slots.append(
             {
                 "slot": slot,
@@ -160,10 +192,17 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
                 else ("unknown" if isinstance(found, UnknownRecord) else found["localized_name"]),
                 "unknown": bool(raw) and isinstance(found, UnknownRecord),
                 "locked": slot == locked and bool(own_hero),
+                "role": role_row.get("role"),
+                "role_kind": role_row.get("kind"),
+                "role_guess": bool(role_row.get("guess")),
             }
         )
     heroes = [
-        {"name": hero["name"], "localized_name": hero["localized_name"]}
+        {
+            "name": hero["name"],
+            "localized_name": hero["localized_name"],
+            "typical_role": _typical_role_for(hero),
+        }
         for hero in sorted(pack.heroes.values(), key=lambda row: row["localized_name"])
     ]
     own = pack.hero(own_hero) if own_hero else None
@@ -179,8 +218,63 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
         "own_side": state.get("team"),
         "own_slot": locked,
         "draft_from_gsi": False,
-        "note": "The draft block is empty, so heroes are entered by hand.",
+        "roles": assigned,
+        "note": (
+            "The draft block is empty, so heroes are entered by hand. "
+            "Roles start as guesses. Correct any that are wrong."
+        ),
     }
+
+
+def enemy_item_panel(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
+    heroes = dict(state.get("entered_heroes") or {})
+    team = state.get("team")
+    side = "dire" if team == "radiant" else "radiant" if team == "dire" else None
+    entered = [
+        entry
+        for entry in (state.get("entered_items") or [])
+        if isinstance(entry, dict) and entry.get("item")
+    ]
+    rows = []
+    if side:
+        for index in range(1, 6):
+            slot = f"{side}_{index}"
+            name = heroes.get(slot)
+            found = pack.hero(name) if name else None
+            rows.append(
+                {
+                    "slot": slot,
+                    "hero": name,
+                    "display": None
+                    if not name
+                    else (
+                        "unknown" if isinstance(found, UnknownRecord) else found["localized_name"]
+                    ),
+                    "buttons": enemy_item_buttons(name, pack) if name else [],
+                    "entered": [
+                        {
+                            "item": entry.get("item"),
+                            "display": pack.display_item(entry.get("item")),
+                            "kind": "entered",
+                        }
+                        for entry in entered
+                        if entry.get("hero") in {name, slot}
+                    ],
+                }
+            )
+    return {
+        "enemies": rows,
+        "unknowns": [] if entered else ["No enemy items entered"],
+        "note": (
+            "Enemy items are not in the live feed. Tap what you see. Entries are marked entered."
+        ),
+    }
+
+
+def _typical_role_for(hero: dict[str, Any]) -> int:
+    from core.items.roles import typical_role
+
+    return typical_role(hero)
 
 
 def _clock(seconds: int) -> str:

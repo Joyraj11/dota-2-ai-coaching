@@ -1,0 +1,16 @@
+role: 3
+priorities: [lane_survival, initiation, aura, teamfight]
+item_weights: {fit: 0.22, threat: 0.22, team: 0.22, timing: 0.16, plan: 0.12, delay: 0.08}
+core_items:
+  - phase_boots
+  - blink
+  - black_king_bar
+  - pipe
+  - crimson_guard
+  - blade_mail
+  - vladmir
+  - lotus_orb
+cheap_items: [boots, bracer, magic_wand, soul_ring]
+team_jobs: [initiation, armor, magic_barrier]
+detectors:
+  cs_behind_pace: {enabled: true}

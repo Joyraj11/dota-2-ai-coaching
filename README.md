@@ -1,6 +1,6 @@
 # Dota 2 AI coach
 
-A coach for Dota 2 that will explain what to buy, how to win and what to improve, from permitted information only. **Phase 2** adds the patch pack, OpenDota statistics with caching, and a dashboard with live state, a confirm screen and timers. There is no item engine, blueprint or live coaching yet.
+A coach for Dota 2 that will explain what to buy, how to win and what to improve, from permitted information only. **Phase 3** adds the item engine, role guesses for all ten heroes, enemy item buttons, and a next-item recommendation on the dashboard. There is no real blueprint or live coaching yet.
 
 ## What is here
 
@@ -8,14 +8,17 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 |---|---|
 | [`docs/phase-0-guide.md`](docs/phase-0-guide.md) | Phase 0 capture kit, still used to set up GSI |
 | [`docs/phase-2-guide.md`](docs/phase-2-guide.md) | How to try the dashboard in a bot game |
+| [`docs/phase-3-guide.md`](docs/phase-3-guide.md) | How to try item advice in a bot game |
 | `capture.cmd` | Phase 0 set up, record, check, report |
 | [`policy.yaml`](policy.yaml) | What may be stored, field by field |
-| `core/` | Receiver, filter, recorder, replayer, reducer, knowledge, statistics, timers, API |
+| `core/` | Receiver, filter, recorder, replayer, reducer, knowledge, statistics, timers, item engine, API |
 | `dashboard/` | Browser dashboard, served by the same process |
 | `packs/patch/` | Patch packs. 7.42a is current. 7.41 is kept so two versions can load together |
+| `packs/roles/` | Item weights and priorities for positions 1 to 5 |
+| `packs/heroes/` | Detailed notes for Sven, Spectre, Phantom Assassin, Slark and Juggernaut |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
-| `python tools/test.py --through 2` | Phase 0 to Phase 2 automated tests |
+| `python tools/test.py --through 3` | Phase 0 to Phase 3 automated tests |
 
 ## Run the coach
 
@@ -25,7 +28,7 @@ After `.\capture setup` and a Dota restart:
 python -m core
 ```
 
-It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboard. Heroes, role and mode are entered on the confirm screen, because the draft block is empty. Phone access is off. `--phone` turns it on and prints a pairing code. The GSI route stays on localhost.
+It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboard. Heroes, role and mode are entered on the confirm screen, because the draft block is empty. Role guesses for the other heroes are shown there and can be corrected. Phone access is off. `--phone` turns it on and prints a pairing code. The GSI route stays on localhost.
 
 ## Fair play
 
@@ -40,7 +43,7 @@ Real recordings are private and are not in this repository. Point the integratio
 
 ```text
 set DOTA_COACH_RECORDINGS=C:\path\to\recordings
-python tools/test.py --phase 2 --stage integration
+python tools/test.py --phase 3 --stage integration
 ```
 
 ## Development
@@ -50,7 +53,7 @@ python -m venv .venv
 .venv/bin/pip install -e ".[dev]"     # Windows: .venv\Scripts\pip
 cd dashboard && npm ci && npm run build && cd ..
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
-python tools/test.py --through 2
+python tools/test.py --through 3
 ```
 
 Rebuild the patch pack with `python tools/pack_builder.py`. The builder drops Javelin, Khanda and Helm of the Overlord using Valve's 7.42 notes, because OpenDota still lists them.
