@@ -72,6 +72,7 @@ def message(
             "kill_streak": 0,
             "kill_list": {"victimid_5": 1},
             "team_name": team,
+            "team_slot": 0,
             "gold": gold,
             "gold_reliable": 100,
             "gold_unreliable": gold - 100,

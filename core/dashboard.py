@@ -133,8 +133,20 @@ def resolve_state(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
     }
 
 
+def own_slot(state: dict[str, Any]) -> str | None:
+    team = state.get("team")
+    slot = state.get("team_slot")
+    if team not in {"radiant", "dire"} or not isinstance(slot, int) or slot < 0 or slot > 4:
+        return None
+    return f"{team}_{slot + 1}"
+
+
 def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
-    entered = state.get("entered_heroes") or {}
+    entered = dict(state.get("entered_heroes") or {})
+    locked = own_slot(state)
+    own_hero = state.get("hero_name")
+    if locked and own_hero:
+        entered[locked] = own_hero
     slots = []
     for slot in SLOTS:
         raw = entered.get(slot)
@@ -147,18 +159,25 @@ def confirm_view(state: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
                 if not raw
                 else ("unknown" if isinstance(found, UnknownRecord) else found["localized_name"]),
                 "unknown": bool(raw) and isinstance(found, UnknownRecord),
+                "locked": slot == locked and bool(own_hero),
             }
         )
     heroes = [
         {"name": hero["name"], "localized_name": hero["localized_name"]}
         for hero in sorted(pack.heroes.values(), key=lambda row: row["localized_name"])
     ]
+    own = pack.hero(own_hero) if own_hero else None
     return {
         "role": state.get("entered_role"),
         "mode": state.get("entered_mode"),
         "slots": slots,
         "heroes": heroes,
-        "own_hero": state.get("hero_name"),
+        "own_hero": own_hero,
+        "own_hero_display": None
+        if not own_hero
+        else ("unknown" if isinstance(own, UnknownRecord) else own["localized_name"]),
+        "own_side": state.get("team"),
+        "own_slot": locked,
         "draft_from_gsi": False,
         "note": "The draft block is empty, so heroes are entered by hand.",
     }

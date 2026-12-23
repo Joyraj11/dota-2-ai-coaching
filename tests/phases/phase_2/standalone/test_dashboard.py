@@ -87,8 +87,13 @@ def test_p2_a7_dashboard_page_and_saved_states(live_server, pipeline, pack):
     assert data["state"]["hero_display"] == "Sven"
     assert data["timers"]["timers"]
     html = (ROOT / "dashboard" / "src" / "App.tsx").read_text("utf-8")
-    for marker in ("Feed stale", "Backend down", "unknown", "Confirm screen"):
+    for marker in ("Feed stale", "Backend down", "unknown", "Confirm screen", "Choose mode"):
         assert marker in html
+    assert data["confirm"]["own_hero"] == "npc_dota_hero_sven"
+    assert data["confirm"]["own_slot"] == "radiant_1"
+    locked = next(slot for slot in data["confirm"]["slots"] if slot["slot"] == "radiant_1")
+    assert locked["locked"] is True
+    assert locked["display"] == "Sven"
 
 
 def test_p2_a9_phone_access_without_pairing_code_is_refused(pipeline, pack):

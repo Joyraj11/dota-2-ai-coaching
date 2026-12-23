@@ -222,6 +222,18 @@ def create_app(
         if version != SCHEMA:
             return JSONResponse({"error": "incompatible schema"}, status_code=409)
         facts = {k: body[k] for k in ("role", "mode", "heroes") if k in body}
+        heroes = facts.get("heroes")
+        if isinstance(heroes, dict):
+            state = pipeline.snapshot()
+            locked = None
+            team = state.get("team")
+            slot = state.get("team_slot")
+            if team in {"radiant", "dire"} and isinstance(slot, int) and 0 <= slot <= 4:
+                locked = f"{team}_{slot + 1}"
+            if locked and state.get("hero_name"):
+                heroes = dict(heroes)
+                heroes[locked] = state["hero_name"]
+                facts["heroes"] = heroes
         pipeline.enter(facts)
         payload = current_payload()
         await _broadcast(app, payload)

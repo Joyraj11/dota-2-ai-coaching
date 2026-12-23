@@ -31,7 +31,7 @@ It prints `Dashboard: http://127.0.0.1:47630/`.
 
 2. Open that address in the browser. Use `127.0.0.1`, not `localhost`.
 3. Start a bot game. Alt+Tab to the dashboard.
-4. On the confirm screen, set your role and mode, enter the ten heroes, and save. If you type a wrong hero, correct it and save again. The correction must stay.
+4. On the confirm screen, check that your own hero and side are filled in and locked. Choose your role and mode. Search for the other heroes, save, then correct one hero and save again. The correction must stay while the clock keeps updating.
 5. Play about 8 to 10 minutes. Watch gold, items, clock and timers. Pause once and check that the timers stop.
 6. Note hero, gold, items and clock at one paused moment, then compare them with the dashboard.
 

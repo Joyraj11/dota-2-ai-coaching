@@ -83,6 +83,15 @@ label {
   gap: 4px;
 }
 
+input,
+select {
+  background: #16130f;
+  color: #f4efe6;
+  border: 1px solid #3d342b;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
 button {
   background: #e9c46a;
   border: 0;

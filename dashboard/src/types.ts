@@ -7,9 +7,18 @@ export type DashboardPayload = {
   confirm: {
     role: number | null;
     mode: string | null;
-    slots: { slot: string; value: string | null; display: string | null; unknown: boolean }[];
+    slots: {
+      slot: string;
+      value: string | null;
+      display: string | null;
+      unknown: boolean;
+      locked?: boolean;
+    }[];
     heroes: { name: string; localized_name: string }[];
     own_hero: string | null;
+    own_hero_display?: string | null;
+    own_side?: string | null;
+    own_slot?: string | null;
     draft_from_gsi: boolean;
     note: string;
   };
