@@ -30,3 +30,7 @@ Start PresentMon first, then the benchmark, then return to Dota, all within the 
 ```
 
 The test is done when you have the numbers for both and one is chosen. If they are close, choose WGC, because it captures only the Dota window.
+
+## Also postponed: icon matching
+
+The plan asks to test icon matching on your own bot-game screenshots. That was not done in Phase 0 either, and the user postponed it to Phase 8. There is no tool for it yet. Do it before any screen reading is built.

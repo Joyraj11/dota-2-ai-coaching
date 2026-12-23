@@ -51,6 +51,11 @@ RELAXATIONS = (
         "WGC and DXcam measured, one chosen",
         "Postponed to Phase 8, before any screen reading",
     ),
+    (
+        "Icon matching (no number)",
+        "Tested on the user's own bot-game screenshots",
+        "Postponed to Phase 8, before any screen reading",
+    ),
 )
 """Test, what the plan asks, what the user approved. See docs/decisions/0003."""
 

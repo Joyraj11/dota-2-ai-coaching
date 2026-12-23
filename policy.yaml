@@ -178,6 +178,9 @@ fields:
     - "items.team#.**"
     - "events[courier_killed].**"
     - "events[bounty_rune_pickup].**"
+    # Which of the ten players did it. Your own Aegis shows in your items.
+    - "events[roshan_killed].killer_player_id"
+    - "events[aegis_picked_up].player_id"
     # Chat-feed events that can carry enemy glyph, scan, smoke and buyback.
     - "events[generic_event].**"
     - "events[generic_event:CHAT_MESSAGE_GLYPH_USED].**"
@@ -210,6 +213,7 @@ features:
           post_game_review]
   # Each needs a written decision in docs/decisions/ before it is switched on.
   amber:
+    # Before this: measure Exclusive Fullscreen against Borderless Window (0003).
     overlay: false
     minimap_enemy_markers: false
     enemy_last_seen: false
