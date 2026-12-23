@@ -312,5 +312,5 @@ Keep the recordings and the screenshots. They become the test data for all later
 | Setup cannot write the file | Close Dota and try again. If Steam is in a protected folder, run that one command in an administrator window |
 | A recording is `cut short` | The window was closed before Ctrl+C. The data up to the last few seconds is kept |
 | The pause key does nothing | Allow pausing in the lobby settings. If it does not work in the hero demo, take all pauses in the bot games |
-| `contains no dota2.exe frames` | PresentMon was not run as administrator, or Dota was not in front |
+| PresentMon writes no `.csv` file, or `contains no dota2.exe frames` | PresentMon was not run as administrator, or Dota was not in front |
 | PresentMon says a session already exists | Add `--stop_existing_session` to the command |
