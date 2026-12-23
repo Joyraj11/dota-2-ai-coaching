@@ -33,8 +33,26 @@ NOT_TESTED = "NOT TESTED"
 
 # A field may be missing for a moment, for example while the hero spawns.
 ENOUGH = 0.95
-NEEDED_MOMENTS = 20
 MOST_LINES = 150
+
+RELAXATIONS = (
+    (
+        "P0-A3",
+        "20 paused moments match the screen",
+        "2 moments. Both match. They were compared outside this kit, so they are not counted here",
+    ),
+    (
+        "P0-A7",
+        "Frame rate with GSI off, at 0.5 and at 0.1",
+        "GSI off and 0.1 only. 0.5 only if 0.1 loses 3% or more",
+    ),
+    (
+        "P0-A8",
+        "WGC and DXcam measured, one chosen",
+        "Postponed to Phase 8, before any screen reading",
+    ),
+)
+"""Test, what the plan asks, what the user approved. See docs/decisions/0003."""
 
 
 @dataclass
@@ -198,7 +216,7 @@ def heroes_row(evidence: Evidence) -> Row:
         for snapshot in recording.live():
             found = minimap_heroes(snapshot)
             allies |= found[0]
-            enemies |= found[1]
+            enemies |= found[1] | found[2]
         seen.append((len(allies), len(enemies)))
     if not seen:
         note = f" Draft fields were sent: {_some(draft)}." if draft else ""
@@ -227,9 +245,16 @@ def positions_row(evidence: Evidence) -> Row:
         detail = f"did not match your screen at {', '.join(hidden)}. Mark `minimap.**` Red"
         return Row(name, UNRELIABLE, detail, screen)
     if not useful:
-        detail = "sent, but no paused moment with enemy markers has been compared yet"
+        detail = (
+            "sent. Not proven: that an enemy is in the data only while you can see it. "
+            "The feature stays off"
+        )
         return Row(name, UNRELIABLE, detail, screen)
-    return Row(name, CONFIRMED, f"{len(useful)} moments with markers matched the screen", screen)
+    detail = (
+        f"{len(useful)} moments with markers matched the screen. Not proven: that an enemy "
+        "disappears from the data as soon as you lose sight of it. The feature stays off"
+    )
+    return Row(name, UNRELIABLE, detail, screen)
 
 
 def roshan_row(evidence: Evidence) -> Row:
@@ -242,12 +267,16 @@ def roshan_row(evidence: Evidence) -> Row:
     if killed and len(reported) == len(killed):
         return Row(name, CONFIRMED, f"event sent in {len(killed)} of {len(killed)} games: "
                    + _some(events))  # fmt: skip
+    if events and not killed:
+        return Row(name, UNRELIABLE, "sent, but the check command was not used to confirm that "
+                   f"Roshan died. Fields: {_some(events)}")  # fmt: skip
     if events:
         return Row(name, UNRELIABLE, f"sent in {len(reported)} of {len(killed)} games where you "
                    f"said Roshan died. Fields: {_some(events)}")  # fmt: skip
     if killed:
         return Row(name, ABSENT, "Roshan died, and no event arrived")
-    return Row(name, NOT_TESTED, "needs a game in which Roshan dies, then the check command")
+    return Row(name, NOT_TESTED, "needs a game in which Roshan dies. If he died and no event "
+               "came, say so with the check command")  # fmt: skip
 
 
 def signal_table(evidence: Evidence) -> list[Row]:
@@ -284,6 +313,7 @@ def requirements(evidence: Evidence, rows: list[Row], unclassified: list[str],
     heroes = {h for r in bots for h in r.seen_values("hero", "name")}
     checked = [m for r in evidence.recordings for m in r.checks.get("moments", [])]
     matched = sum(not set(m["wrong"]) & set(COMPARED) for m in checked)
+    compared = f"every compared moment matches: {matched} of {len(checked)}"
     open_rows = [r.signal for r in rows if r.status == NOT_TESTED]
     return [
         (len(demos) >= 1, f"at least 1 hero demo: {len(demos)}"),
@@ -291,8 +321,7 @@ def requirements(evidence: Evidence, rows: list[Row], unclassified: list[str],
         (len(heroes) >= 3, f"at least 3 different heroes in bot games: {len(heroes)}"),
         ({"radiant", "dire"} <= set(sides), f"both sides: {', '.join(sides) or 'none'}"),
         (len(roles) >= 3, f"at least 3 roles: {', '.join(map(str, roles)) or 'none'}"),
-        (len(checked) >= NEEDED_MOMENTS and matched == len(checked),
-         f"{NEEDED_MOMENTS} paused moments compared, all matching: {matched} of {len(checked)}"),
+        *([(matched == len(checked), compared)] if checked else []),
         (bool(evidence.recordings) and not any(clock_problems(r) for r in evidence.recordings),
          "continuous game clock in every recording"),
         (bool(evidence.recordings) and not unsafe, "no Steam ID in any recording"),
@@ -345,13 +374,24 @@ def build_report(
 
     out = ["# Phase 0 report", ""]
     out.append(
-        "Everything on the automatic list is done."
+        "Everything on the automatic list is done. The list leaves out the relaxed tests below."
         if complete
         else "**Not finished.** The open points are listed first. Until they are done, "
         "read the signal table as provisional."
     )
     out += ["", "## Checklist", ""]
     out += [f"- [{'x' if met else ' '}] {text}" for met, text in needs]
+
+    out += [
+        "",
+        "## Relaxed by the user",
+        "",
+        "These tests of the plan were changed or postponed with the user's approval. "
+        "**None of them is a pass of the original test.** "
+        "See `docs/decisions/0003-shorter-phase-0.md`.",
+        "",
+    ]
+    out += table(("Test", "The plan asks", "Approved instead"), RELAXATIONS)
 
     out += ["", "## Signals", ""]
     out += table(("Signal", "Status", "Compared with screen", "Detail"),
@@ -360,7 +400,8 @@ def build_report(
         "",
         f"*Confirmed*: in at least {ENOUGH:.0%} of snapshots in every recording, with no "
         "mismatch reported. It proves that the value is right only where the third column "
-        "shows matching moments. *Absent*: never sent in these recordings. *Unreliable*: "
+        "shows matching moments. *Not done* there means that `capture check` was not used. "
+        "*Absent*: never sent in these recordings. *Unreliable*: "
         "sometimes missing, different from the screen, or sent but not verified.",
     ]
 

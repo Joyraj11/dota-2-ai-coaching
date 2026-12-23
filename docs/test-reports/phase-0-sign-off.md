@@ -8,18 +8,20 @@ Phase: 0          Date:             Dota patch:        App commit:
 
 ## Tests
 
+*Relaxed* and *postponed* are not passes of the plan's original test. [Decision 0003](../decisions/0003-shorter-phase-0.md) has the user's approval and the evidence.
+
 | ID | Test | Guide | Passed? | Notes |
 |---|---|---|---|---|
 | P0-A1 | Messages arrive within 10 seconds | Step 3 | | |
-| P0-A2 | With the config file removed and Dota restarted, nothing arrives | Step 4 | | |
-| P0-A3 | 20 paused moments match the screen | Step 6 | | |
-| P0-A4 | Buy, sell, move, combine and drop can be told apart | Step 3, then game 1 of step 5 | | |
-| P0-A4b | Level, ability, lost health, death, respawn and buyback are listed | Step 3, respawn in game 1 of step 5 | | |
-| P0-A5 | Every signal is confirmed, absent or unreliable | Step 7 | | |
-| P0-A6 | Every enemy field is classified in `policy.yaml` | Step 7, then with the developer | | |
-| P0-A7 | Frame-rate loss is under 3% with the chosen GSI rate | Step 8 | | |
-| P0-A8 | WGC or DXcam chosen, with numbers | Step 9 | | |
-| P0-B | All recordings open, have a continuous clock and hold no Steam ID | Step 7 | | |
+| P0-A2 | With the config file removed and Dota restarted, nothing arrives | Step 6 | | |
+| P0-A3 | 20 paused moments match the screen | - | **Relaxed** to 2 | Both match: Juggernaut at 5:40 and Sniper at 12:27. Compared by the developer agent from the user's screenshots, not with `capture check` |
+| P0-A4 | Buy, sell, move, combine and drop can be told apart | Step 3, then game 2 of step 5 | | |
+| P0-A4b | Level, ability, lost health, death, respawn and buyback are listed | Step 3, respawn in game 3 of step 5 | | |
+| P0-A5 | Every signal is confirmed, absent or unreliable | Step 8 | | Enemy positions: *unreliable*, not proven. The feature stays off |
+| P0-A6 | Every enemy field is classified in `policy.yaml` | Step 8, then with the developer | | |
+| P0-A7 | Frame-rate loss is under 3% with GSI off, 0.5 and 0.1 compared | Step 7 | **Relaxed** to off and 0.1 | Under 3% at 0.1: yes / no. If no, 0.5 was measured: |
+| P0-A8 | WGC or DXcam chosen, with numbers | - | **Postponed** to Phase 8 | Not measured |
+| P0-B | All recordings open, have a continuous clock and hold no Steam ID | Step 8 | | |
 
 ## Launch option
 
@@ -28,17 +30,16 @@ Phase: 0          Date:             Dota patch:        App commit:
 
 ## Numbers
 
+All in Borderless Window.
+
 | | Average fps | Slowest 1% fps |
 |---|---|---|
-| Exclusive Fullscreen, GSI off | | |
-| Borderless Window, GSI off (baseline) | | |
-| Borderless Window, GSI 0.5, capture off | | |
-| Borderless Window, GSI 0.5, capture on | | |
-| Borderless Window, GSI 0.1, capture on | | |
+| GSI off (baseline) | | |
+| GSI 0.1, recorder on | | |
+| GSI 0.5, recorder on (only if 0.1 loses 3% or more) | | |
 
 - Chosen GSI rate:
-- Chosen capture method:
-- Is the cost of Borderless Window acceptable, so that an overlay stays possible? yes / no
+- Exclusive Fullscreen: not measured. Compare it before an overlay is built.
 
 ## Decisions only you can make
 
