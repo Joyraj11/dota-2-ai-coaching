@@ -1,3 +1,3 @@
-"""Phase 1 core pipeline: receive, filter, record, replay and reduce GSI into match state."""
+"""Dota 2 AI coach: pipeline, patch knowledge, statistics and dashboard."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

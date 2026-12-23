@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "patch": "7.42a",
+  "heroes": 128,
+  "items_include": [
+    "item_monkey_king_bar",
+    "item_black_king_bar"
+  ],
+  "removed": [
+    "item_javelin",
+    "item_angels_demise",
+    "item_helm_of_the_overlord"
+  ]
+}

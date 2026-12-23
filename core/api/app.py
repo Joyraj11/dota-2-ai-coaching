@@ -1,23 +1,30 @@
-"""FastAPI process: GSI receiver, health, current match, entered facts."""
+"""FastAPI process: GSI receiver, dashboard, health, current match, entered facts."""
 
 from __future__ import annotations
 
 import hmac
 import json
+import secrets
 import threading
 import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
+from core.dashboard import dashboard_payload
+from core.knowledge.pack import PatchPack, load_pack
 from core.pipeline import Pipeline
 
 ADDRESS = "127.0.0.1"
 MAX_BODY = 1024 * 1024
 SCHEMA = 1
+ROOT = Path(__file__).resolve().parents[2]
+DASHBOARD_DIST = ROOT / "dashboard" / "dist"
 
 
 def create_app(
@@ -27,10 +34,15 @@ def create_app(
     host: str = ADDRESS,
     port: int = 47630,
     clock: Callable[[], float] | None = None,
+    pack: PatchPack | None = None,
+    phone: bool = False,
+    pairing_code: str | None = None,
 ) -> FastAPI:
     if not token:
         raise ValueError("a token is required")
     ticker = _Ticker(pipeline)
+    loaded = pack or load_pack("7.42a")
+    pair = pairing_code or (secrets.token_hex(3) if phone else None)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -41,28 +53,105 @@ def create_app(
             ticker.stop()
             pipeline.close()
 
-    app = FastAPI(title="Dota 2 AI coach", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="Dota 2 AI coach", version="0.3.0", lifespan=lifespan)
     app.state.pipeline = pipeline
     app.state.token = token
     app.state.host = host
     app.state.port = port
     app.state.clock = clock or time.monotonic
     app.state.ticker = ticker
+    app.state.pack = loaded
+    app.state.phone = phone
+    app.state.pairing_code = pair
+    app.state.clients = set()
+
+    def allowed_hosts() -> set[str]:
+        names = {
+            f"{app.state.host}:{app.state.port}",
+            f"127.0.0.1:{app.state.port}",
+            f"localhost:{app.state.port}",
+        }
+        return names
+
+    def allowed_origins() -> set[str]:
+        origins = {f"http://{name}" for name in allowed_hosts()}
+        return origins
+
+    def is_local(request: Request) -> bool:
+        client = request.client.host if request.client else ""
+        return client in {"127.0.0.1", "::1", "localhost", "testclient"}
+
+    def pairing_ok(request: Request) -> bool:
+        if is_local(request):
+            return True
+        if not app.state.phone:
+            return False
+        code = app.state.pairing_code
+        if not code:
+            return False
+        got = (
+            request.headers.get("x-pairing-code")
+            or request.cookies.get("coach_pair")
+            or request.query_params.get("pair")
+        )
+        return isinstance(got, str) and hmac.compare_digest(got, code)
 
     @app.middleware("http")
     async def guard(request: Request, call_next):  # type: ignore[no-untyped-def]
-        expected = f"{app.state.host}:{app.state.port}"
         got = request.headers.get("host", "")
-        if got != expected:
+        local_host = got in allowed_hosts()
+        lan_host = app.state.phone and got.endswith(f":{app.state.port}")
+        if not local_host and not lan_host:
             return JSONResponse({"error": "wrong host"}, status_code=403)
         origin = request.headers.get("origin")
         if origin is not None and request.url.path != "/gsi":
-            allowed = {f"http://{expected}", f"http://127.0.0.1:{app.state.port}"}
-            if origin not in allowed:
+            origin_ok = origin in allowed_origins() or (
+                app.state.phone
+                and origin.startswith("http://")
+                and origin.endswith(f":{app.state.port}")
+            )
+            if not origin_ok:
                 return JSONResponse({"error": "origin refused"}, status_code=403)
         if origin is not None and request.url.path == "/gsi":
             return JSONResponse({"error": "browser request"}, status_code=403)
+        if request.url.path == "/gsi" and not is_local(request):
+            return JSONResponse({"error": "gsi is localhost only"}, status_code=403)
+        if request.url.path != "/gsi" and not local_host:
+            code = app.state.pairing_code
+            got_code = (
+                request.headers.get("x-pairing-code")
+                or request.cookies.get("coach_pair")
+                or request.query_params.get("pair")
+            )
+            if not app.state.phone or not code or not isinstance(got_code, str):
+                return JSONResponse({"error": "pairing code required"}, status_code=403)
+            if not hmac.compare_digest(got_code, code):
+                return JSONResponse({"error": "pairing code required"}, status_code=403)
+        if request.url.path != "/gsi" and not local_host and not app.state.phone:
+            return JSONResponse({"error": "phone access off"}, status_code=403)
         return await call_next(request)
+
+    def current_payload() -> dict[str, Any]:
+        state = pipeline.snapshot()
+        health = {
+            "schema": SCHEMA,
+            "phase": state["phase"],
+            "stale": state["stale"],
+            "paused": state["paused"],
+            "coaching_enabled": state["coaching_enabled"],
+            "spectating": state["spectating"],
+            "accepted": pipeline.accepted,
+            "policy": pipeline.policy.fingerprint,
+            "patch": loaded.patch,
+        }
+        dead_at, kills = _roshan_from_events(pipeline)
+        return dashboard_payload(
+            state,
+            loaded,
+            health=health,
+            roshan_dead_at=dead_at,
+            roshan_kills=kills,
+        )
 
     @app.post("/gsi")
     async def gsi(request: Request) -> Response:
@@ -87,6 +176,7 @@ def create_app(
         ):
             return Response(status_code=401)
         pipeline.accept_payload(payload)
+        await _broadcast(app, current_payload())
         return Response(status_code=200)
 
     @app.get("/api/health")
@@ -101,11 +191,27 @@ def create_app(
             "spectating": state["spectating"],
             "accepted": pipeline.accepted,
             "policy": pipeline.policy.fingerprint,
+            "patch": loaded.patch,
+            "phone": bool(app.state.phone),
         }
 
     @app.get("/api/match/current")
     async def current() -> dict[str, Any]:
-        return {"schema": SCHEMA, "state": pipeline.snapshot()}
+        payload = current_payload()
+        return {"schema": SCHEMA, "state": pipeline.snapshot(), "dashboard": payload}
+
+    @app.get("/api/dashboard")
+    async def dashboard() -> dict[str, Any]:
+        return current_payload()
+
+    @app.get("/api/pack")
+    async def pack_info() -> dict[str, Any]:
+        return {
+            "schema": loaded.schema,
+            "patch": loaded.patch,
+            "heroes": len(loaded.heroes),
+            "items": len(loaded.items),
+        }
 
     @app.post("/api/match/setup")
     async def setup(request: Request) -> dict[str, Any]:
@@ -117,7 +223,9 @@ def create_app(
             return JSONResponse({"error": "incompatible schema"}, status_code=409)
         facts = {k: body[k] for k in ("role", "mode", "heroes") if k in body}
         pipeline.enter(facts)
-        return {"schema": SCHEMA, "state": pipeline.snapshot()}
+        payload = current_payload()
+        await _broadcast(app, payload)
+        return {"schema": SCHEMA, "state": pipeline.snapshot(), "dashboard": payload}
 
     @app.post("/api/match/entry")
     async def entry(request: Request) -> dict[str, Any]:
@@ -125,9 +233,88 @@ def create_app(
         if not isinstance(body, dict):
             return JSONResponse({"error": "expected an object"}, status_code=400)
         pipeline.enter({"item": body})
-        return {"schema": SCHEMA, "state": pipeline.snapshot()}
+        payload = current_payload()
+        await _broadcast(app, payload)
+        return {"schema": SCHEMA, "state": pipeline.snapshot(), "dashboard": payload}
+
+    @app.websocket("/ws")
+    async def websocket_endpoint(socket: WebSocket) -> None:
+        origin = socket.headers.get("origin")
+        host = socket.headers.get("host", "")
+        if host not in allowed_hosts() and not (
+            app.state.phone and host.endswith(f":{app.state.port}")
+        ):
+            await socket.close(code=4403)
+            return
+        lan_origin = (
+            app.state.phone
+            and origin is not None
+            and origin.startswith("http://")
+            and origin.endswith(f":{app.state.port}")
+        )
+        if origin is not None and origin not in allowed_origins() and not lan_origin:
+            await socket.close(code=4403)
+            return
+        client = socket.client.host if socket.client else ""
+        local = client in {"127.0.0.1", "::1", "localhost", "testclient"}
+        if not local:
+            if not app.state.phone:
+                await socket.close(code=4403)
+                return
+            got = socket.query_params.get("pair") or socket.cookies.get("coach_pair")
+            code = app.state.pairing_code
+            if not code or not isinstance(got, str) or not hmac.compare_digest(got, code):
+                await socket.close(code=4403)
+                return
+        await socket.accept()
+        app.state.clients.add(socket)
+        try:
+            await socket.send_json(current_payload())
+            while True:
+                await socket.receive_text()
+                await socket.send_json(current_payload())
+        except WebSocketDisconnect:
+            pass
+        finally:
+            app.state.clients.discard(socket)
+
+    if DASHBOARD_DIST.is_dir():
+        assets = DASHBOARD_DIST / "assets"
+        if assets.is_dir():
+            app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+        @app.get("/")
+        async def index() -> FileResponse:
+            return FileResponse(DASHBOARD_DIST / "index.html")
 
     return app
+
+
+async def _broadcast(app: FastAPI, payload: dict[str, Any]) -> None:
+    dead = []
+    for socket in list(app.state.clients):
+        try:
+            await socket.send_json(payload)
+        except Exception:
+            dead.append(socket)
+    for socket in dead:
+        app.state.clients.discard(socket)
+
+
+def _roshan_from_events(pipeline: Pipeline) -> tuple[int | None, int]:
+    dead_at = None
+    kills = 0
+    for event in pipeline.events:
+        if event.kind == "roshan_killed":
+            kills += 1
+            if event.game_time is not None:
+                dead_at = event.game_time
+        marked = event.data.get("type") == "roshan" or event.data.get("roshan") == "died"
+        if event.kind == "item_entered" and event.data.get("kind") == "entered" and marked:
+            kills += 1
+            if event.game_time is not None:
+                dead_at = event.game_time
+    return dead_at, kills
 
 
 class _Ticker:

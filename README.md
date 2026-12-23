@@ -1,20 +1,23 @@
 # Dota 2 AI coach
 
-A coach for Dota 2 that will explain what to buy, how to win and what to improve, from permitted information only. **Phase 1** is the core pipeline: receive GSI, filter it, record it, replay it, and reduce it to match state. There is no dashboard, item engine, blueprint or live coaching yet.
+A coach for Dota 2 that will explain what to buy, how to win and what to improve, from permitted information only. **Phase 2** adds the patch pack, OpenDota statistics with caching, and a dashboard with live state, a confirm screen and timers. There is no item engine, blueprint or live coaching yet.
 
 ## What is here
 
 | Path | Purpose |
 |---|---|
 | [`docs/phase-0-guide.md`](docs/phase-0-guide.md) | Phase 0 capture kit, still used to set up GSI |
+| [`docs/phase-2-guide.md`](docs/phase-2-guide.md) | How to try the dashboard in a bot game |
 | `capture.cmd` | Phase 0 set up, record, check, report |
 | [`policy.yaml`](policy.yaml) | What may be stored, field by field |
-| `core/` | Phase 1 receiver, filter, recorder, replayer, reducer, lifecycle |
+| `core/` | Receiver, filter, recorder, replayer, reducer, knowledge, statistics, timers, API |
+| `dashboard/` | Browser dashboard, served by the same process |
+| `packs/patch/` | Patch packs. 7.42a is current. 7.41 is kept so two versions can load together |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
-| `python tools/test.py --through 1` | Phase 0 and Phase 1 automated tests |
+| `python tools/test.py --through 2` | Phase 0 to Phase 2 automated tests |
 
-## Run the pipeline
+## Run the coach
 
 After `.\capture setup` and a Dota restart:
 
@@ -22,7 +25,7 @@ After `.\capture setup` and a Dota restart:
 python -m core
 ```
 
-It listens on `127.0.0.1:47630`. `GET /api/health` and `GET /api/match/current` show the live state. Heroes, role and mode are entered with `POST /api/match/setup`, because the draft block is empty.
+It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboard. Heroes, role and mode are entered on the confirm screen, because the draft block is empty. Phone access is off. `--phone` turns it on and prints a pairing code. The GSI route stays on localhost.
 
 ## Fair play
 
@@ -33,11 +36,11 @@ It listens on `127.0.0.1:47630`. `GET /api/health` and `GET /api/match/current` 
 
 ## Recordings
 
-Real recordings are private and are not in this repository. Point the Phase 1 integration tests at a folder that holds the four Phase 0 files:
+Real recordings are private and are not in this repository. Point the integration tests at a folder that holds the Phase 0 files and the live recording:
 
 ```text
 set DOTA_COACH_RECORDINGS=C:\path\to\recordings
-python tools/test.py --phase 1 --stage integration
+python tools/test.py --phase 2 --stage integration
 ```
 
 ## Development
@@ -45,6 +48,9 @@ python tools/test.py --phase 1 --stage integration
 ```bash
 python -m venv .venv
 .venv/bin/pip install -e ".[dev]"     # Windows: .venv\Scripts\pip
+cd dashboard && npm ci && npm run build && cd ..
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
-python tools/test.py --through 1
+python tools/test.py --through 2
 ```
+
+Rebuild the patch pack with `python tools/pack_builder.py`. The builder drops Javelin, Khanda and Helm of the Overlord using Valve's 7.42 notes, because OpenDota still lists them.
