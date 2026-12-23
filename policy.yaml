@@ -1,0 +1,219 @@
+# Fair-play policy for every GSI field and feature.
+#
+# PROVISIONAL. Written from public notes about GSI, before any real recording
+# existed. Update it from the "Unclassified fields" part of the Phase 0 report.
+#
+# How a field path is written
+#   "#"        stands for any number: items.slot#.name covers slot0, slot1, ...
+#   {own}      your team in the buildings block, {enemy} the other one. If your
+#              team is not known yet, neither matches and nothing is stored.
+#   .**        everything below this point
+#   events[x]  an event whose event_type is x
+#
+# What happens to a field
+#   green      the value is stored, but only if it has the stated type
+#   amber      path and type only. The minimap block alone can be stored, with
+#              --investigate-minimap, in demo and bot games
+#   red        path and type only, always
+#   private    path and type only, always: it could identify a person
+#   ignored    not looked at
+#   not listed path and type only, and reported as unclassified
+#
+# If a path matches several tiers, the strictest wins. The reasons are in
+# docs/decisions/0001-discover-fields-without-storing-values.md
+
+schema: 1
+status: provisional
+game_patch: "7.42a"
+
+fields:
+  green:
+    provider:
+      name: provider_name
+      appid: int
+      version: int
+    map:
+      name: slug
+      game_time: int
+      clock_time: int
+      daytime: bool
+      nightstalker_night: bool
+      radiant_score: int
+      dire_score: int
+      game_state: game_state
+      paused: bool
+      win_team: team
+      ward_purchase_cooldown: int
+    player:
+      activity: slug
+      team_name: team
+      player_slot: int
+      team_slot: int
+      kills: int
+      deaths: int
+      assists: int
+      last_hits: int
+      denies: int
+      kill_streak: int
+      commands_issued: int
+      gold: int
+      gold_reliable: int
+      gold_unreliable: int
+      gold_from_hero_kills: int
+      gold_from_creep_kills: int
+      gold_from_income: int
+      gold_from_shared: int
+      gpm: int
+      xpm: int
+    player.kill_list:
+      "victimid_#": int
+    hero:
+      id: int
+      name: hero
+      facet: int
+      xpos: int
+      ypos: int
+      level: int
+      xp: int
+      alive: bool
+      respawn_seconds: int
+      buyback_cost: int
+      buyback_cooldown: int
+      health: int
+      max_health: int
+      health_percent: int
+      mana: int
+      max_mana: int
+      mana_percent: int
+      silenced: bool
+      stunned: bool
+      disarmed: bool
+      magicimmune: bool
+      hexed: bool
+      muted: bool
+      break: bool
+      smoked: bool
+      has_debuff: bool
+      aghanims_scepter: bool
+      aghanims_shard: bool
+      attributes_level: int
+      "talent_#": bool
+    "abilities.ability#":
+      name: slug
+      level: int
+      can_cast: bool
+      passive: bool
+      ability_active: bool
+      cooldown: int
+      max_cooldown: int
+      ultimate: bool
+      charges: int
+      max_charges: int
+      charge_cooldown: int
+    abilities.attributes:
+      level: int
+    "items.slot#": &item
+      name: item
+      purchaser: int
+      item_level: int
+      contains_rune: slug
+      can_cast: bool
+      cooldown: int
+      max_cooldown: int
+      passive: bool
+      charges: int
+      item_charges: int
+      ability_charges: int
+      max_charges: int
+      charge_cooldown: int
+    "items.stash#": *item
+    "items.teleport#": *item
+    "items.neutral#": *item
+    "items.preserved_neutral#": *item
+    "buildings.{own}.*":
+      health: int
+      max_health: int
+    # The game announces these to both teams.
+    "events[roshan_killed]":
+      event_type: slug
+      game_time: int
+      killed_by_team: team
+    "events[aegis_picked_up]":
+      event_type: slug
+      game_time: int
+      snatched: bool
+    "events[aegis_denied]":
+      event_type: slug
+      game_time: int
+
+  amber:
+    "minimap.o#":
+      image: slug
+      unitname: unit
+      team: int
+      xpos: int
+      ypos: int
+      yaw: int
+      visionrange: int
+      remainingtime: number
+      eventduration: number
+    # Picks could reach GSI before the draft screen reveals them.
+    draft.**: any
+
+  red:
+    # Enemy or both-team data your own screen does not show.
+    - map.roshan_state
+    - map.roshan_state_end_seconds
+    - map.radiant_ward_purchase_cooldown
+    - map.dire_ward_purchase_cooldown
+    - "buildings.{enemy}.**"
+    - roshan.**
+    - couriers.**
+    - neutralitems.**
+    # All-player blocks, normally sent only to spectators.
+    - "player.team#.**"
+    - "hero.team#.**"
+    - "abilities.team#.**"
+    - "items.team#.**"
+    - "events[courier_killed].**"
+    - "events[bounty_rune_pickup].**"
+    # Chat-feed events that can carry enemy glyph, scan, smoke and buyback.
+    - "events[generic_event].**"
+    - "events[generic_event:CHAT_MESSAGE_GLYPH_USED].**"
+    - "events[generic_event:CHAT_MESSAGE_SCAN_USED].**"
+    - "events[generic_event:CHAT_MESSAGE_SMOKE_ACTIVATED].**"
+    - "events[generic_event:CHAT_MESSAGE_BUYBACK].**"
+
+  private:
+    - player.steamid
+    - player.accountid
+    - player.name
+    - "player.team#.player#.steamid"
+    - "player.team#.player#.accountid"
+    - "player.team#.player#.name"
+    - "minimap.o#.name"
+    - map.matchid
+    - map.customgamename
+    - provider.timestamp
+    - "events[chat_message].**"
+    - "events[tip].**"
+
+  ignored:
+    - auth
+    # Copies of old values from the blocks above.
+    - previously
+    - added
+
+features:
+  green: [own_state_from_gsi, public_clock_timers, manual_entry, second_screen_dashboard,
+          post_game_review]
+  # Each needs a written decision in docs/decisions/ before it is switched on.
+  amber:
+    overlay: false
+    minimap_enemy_markers: false
+    enemy_last_seen: false
+    screen_capture: false
+    draft_suggestions: false
+  red: [memory_reading, injection, hooks, packet_inspection, modified_game_files,
+        input_automation, hidden_enemy_information, draft_opponent_profiling,
+        anticheat_evasion]
