@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The bench extra installs only on Windows. It is included so that the
+      # forbidden-library test also sees what the capture libraries pull in.
+      - run: python -m pip install -e ".[dev,bench]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest
+
+  windows-scripts:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      DOTA_CAPTURE_HOME: ${{ github.workspace }}\kit-home
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: capture.cmd against a stand-in Dota folder
+        shell: pwsh
+        run: |
+          $dota = "$env:RUNNER_TEMP\Steam Library\steamapps\common\dota 2 beta"
+          New-Item -ItemType Directory "$dota\game\dota\cfg" | Out-Null
+          "y" | .\capture setup --dota "$dota"
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Content "$dota\game\dota\cfg\gamestate_integration\gamestate_integration_aicoach.cfg" | Select-String -NotMatch token
+          .\capture status
+          "y" | .\capture setup --remove
+          if (Test-Path "$dota\game\dota\cfg\gamestate_integration") { exit 1 }
+      - name: benchmark.cmd against a small moving window, not Dota
+        shell: pwsh
+        run: |
+          $window = Start-Process python -ArgumentList "tests\moving_window.py" -PassThru
+          .\benchmark --window "Capture Test" --delay 5 --seconds 5 --out numbers.json
+          $code = $LASTEXITCODE
+          Stop-Process $window
+          exit $code
