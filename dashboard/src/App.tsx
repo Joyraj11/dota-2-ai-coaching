@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { DashboardPayload } from "./types";
 
 const VIEWS: Record<string, string> = {
@@ -9,11 +9,30 @@ const VIEWS: Record<string, string> = {
   confirm: "Confirm lineup",
 };
 
+const ROLE_KEY = "dota-coach-role";
+const MODE_KEY = "dota-coach-mode";
+
 function wsUrl(): string {
   const protocol = window.location.protocol === "https:" ? "wss" : "ws";
   const pair = new URLSearchParams(window.location.search).get("pair");
   const suffix = pair ? `?pair=${encodeURIComponent(pair)}` : "";
   return `${protocol}://${window.location.host}/ws${suffix}`;
+}
+
+function remembered(key: string, fallback: string): string {
+  try {
+    return window.localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function remember(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* private mode */
+  }
 }
 
 export function App() {
@@ -98,7 +117,11 @@ export function App() {
         <dl>
           <div>
             <dt>Hero</dt>
-            <dd>{String(state.hero_display ?? "unknown")}</dd>
+            <dd data-testid="live-hero">{String(state.hero_display ?? "unknown")}</dd>
+          </div>
+          <div>
+            <dt>Side</dt>
+            <dd>{state.team == null ? "unknown" : String(state.team)}</dd>
           </div>
           <div>
             <dt>Clock</dt>
@@ -176,35 +199,57 @@ function Timers({ payload }: { payload: DashboardPayload | null }) {
 
 function Confirm({ payload }: { payload: DashboardPayload | null }) {
   const confirm = payload?.confirm;
-  const [role, setRole] = useState("1");
-  const [mode, setMode] = useState("normal");
+  const [role, setRole] = useState(() => remembered(ROLE_KEY, "1"));
+  const [mode, setMode] = useState(() => remembered(MODE_KEY, ""));
   const [heroes, setHeroes] = useState<Record<string, string>>({});
+  const [saved, setSaved] = useState("");
+  const dirty = useRef(false);
 
   useEffect(() => {
     if (!confirm) return;
-    if (confirm.role) setRole(String(confirm.role));
-    if (confirm.mode) setMode(confirm.mode);
-    const next: Record<string, string> = {};
-    for (const slot of confirm.slots) {
-      if (slot.value) next[slot.slot] = slot.value;
+    if (!dirty.current) {
+      if (confirm.role) setRole(String(confirm.role));
+      if (confirm.mode) setMode(confirm.mode);
+      const next: Record<string, string> = {};
+      for (const slot of confirm.slots) {
+        if (slot.value) next[slot.slot] = slot.value;
+      }
+      setHeroes(next);
+    } else if (confirm.own_slot && confirm.own_hero) {
+      setHeroes((current) => ({ ...current, [confirm.own_slot as string]: confirm.own_hero as string }));
     }
-    setHeroes(next);
   }, [confirm]);
 
   const options = useMemo(() => confirm?.heroes || [], [confirm]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    await fetch("/api/match/setup", {
+    if (!mode) {
+      setSaved("Choose a mode before saving.");
+      return;
+    }
+    const bodyHeroes = { ...heroes };
+    if (confirm?.own_slot && confirm.own_hero) {
+      bodyHeroes[confirm.own_slot] = confirm.own_hero;
+    }
+    const response = await fetch("/api/match/setup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         schema: 1,
         role: Number(role),
         mode,
-        heroes,
+        heroes: bodyHeroes,
       }),
     });
+    if (!response.ok) {
+      setSaved("Save failed.");
+      return;
+    }
+    remember(ROLE_KEY, role);
+    remember(MODE_KEY, mode);
+    dirty.current = false;
+    setSaved("Lineup saved.");
   }
 
   if (!confirm) return null;
@@ -212,10 +257,22 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
     <section className="panel confirm" data-testid="confirm">
       <h2>Confirm screen</h2>
       <p>{confirm.note}</p>
+      <p data-testid="own-hero">
+        You: {confirm.own_hero_display || "unknown"}
+        {confirm.own_side ? ` on ${confirm.own_side}` : ""}
+        {confirm.own_slot ? ` (${confirm.own_slot.replace("_", " ")})` : ""}
+      </p>
       <form onSubmit={onSubmit}>
         <label>
           Role
-          <select value={role} onChange={(event) => setRole(event.target.value)}>
+          <select
+            data-testid="role"
+            value={role}
+            onChange={(event) => {
+              dirty.current = true;
+              setRole(event.target.value);
+            }}
+          >
             {[1, 2, 3, 4, 5].map((value) => (
               <option key={value} value={value}>
                 Position {value}
@@ -225,34 +282,92 @@ function Confirm({ payload }: { payload: DashboardPayload | null }) {
         </label>
         <label>
           Mode
-          <select value={mode} onChange={(event) => setMode(event.target.value)}>
+          <select
+            data-testid="mode"
+            value={mode}
+            onChange={(event) => {
+              dirty.current = true;
+              setMode(event.target.value);
+            }}
+          >
+            <option value="">Choose mode</option>
             <option value="normal">Normal</option>
             <option value="turbo">Turbo</option>
-            <option value="unknown">Unknown</option>
           </select>
         </label>
         <div className="slots">
           {confirm.slots.map((slot) => (
-            <label key={slot.slot}>
-              {slot.slot.replace("_", " ")}
-              <select
-                value={heroes[slot.slot] || ""}
-                onChange={(event) =>
-                  setHeroes((current) => ({ ...current, [slot.slot]: event.target.value }))
-                }
-              >
-                <option value="">unknown</option>
-                {options.map((hero) => (
-                  <option key={hero.name} value={hero.name}>
-                    {hero.localized_name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <HeroField
+              key={slot.slot}
+              slot={slot.slot}
+              value={
+                slot.locked && confirm.own_hero
+                  ? confirm.own_hero
+                  : heroes[slot.slot] || ""
+              }
+              locked={Boolean(slot.locked)}
+              heroes={options}
+              onChange={(value) => {
+                dirty.current = true;
+                setHeroes((current) => ({ ...current, [slot.slot]: value }));
+              }}
+            />
           ))}
         </div>
         <button type="submit">Save lineup</button>
+        {saved && <p data-testid="save-status">{saved}</p>}
       </form>
     </section>
+  );
+}
+
+function HeroField({
+  slot,
+  value,
+  locked,
+  heroes,
+  onChange,
+}: {
+  slot: string;
+  value: string;
+  locked: boolean;
+  heroes: { name: string; localized_name: string }[];
+  onChange: (value: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const filtered = heroes.filter((hero) =>
+    hero.localized_name.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const selected = heroes.find((hero) => hero.name === value);
+  const shown =
+    selected && !filtered.some((hero) => hero.name === selected.name)
+      ? [selected, ...filtered]
+      : filtered;
+  return (
+    <label>
+      {slot.replace("_", " ")}
+      {locked ? " (you)" : ""}
+      {!locked && (
+        <input
+          data-testid={`search-${slot}`}
+          value={query}
+          placeholder="Search hero"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      )}
+      <select
+        data-testid={`hero-${slot}`}
+        value={value}
+        disabled={locked}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <option value="">unknown</option>
+        {shown.map((hero) => (
+          <option key={hero.name} value={hero.name}>
+            {hero.localized_name}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

@@ -19,7 +19,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,6 +33,10 @@ jobs:
       # The bench extra installs only on Windows. It is included so that the
       # forbidden-library test also sees what the capture libraries pull in.
       - run: python -m pip install -e ".[dev,bench]"
+      - run: python -m playwright install --with-deps chromium
+        if: runner.os == 'Linux'
+      - run: python -m playwright install chromium
+        if: runner.os == 'Windows'
       - run: npm ci
         working-directory: dashboard
       - run: npm run build

@@ -93,6 +93,7 @@ class MatchState:
     daytime: bool | None = None
     win_team: str | None = None
     team: str | None = None
+    team_slot: int | None = None
     hero_id: int | None = None
     hero_name: str | None = None
     hero_level: int | None = None
@@ -158,6 +159,7 @@ class MatchState:
             "daytime": self.daytime,
             "win_team": self.win_team,
             "team": self.team,
+            "team_slot": self.team_slot,
             "hero_id": self.hero_id,
             "hero_name": self.hero_name,
             "hero_level": self.hero_level,

@@ -249,6 +249,8 @@ def _apply_observed(state: MatchState, data: dict[str, Any]) -> None:
 
     if player:
         state.team = player.get("team_name")
+        slot = player.get("team_slot")
+        state.team_slot = slot if isinstance(slot, int) else None
         state.gold = player.get("gold")
         state.gold_reliable = player.get("gold_reliable")
         state.gold_unreliable = player.get("gold_unreliable")
