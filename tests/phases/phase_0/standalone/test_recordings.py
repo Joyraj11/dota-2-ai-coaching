@@ -44,6 +44,13 @@ def test_test_games_with_match_id_zero_are_split_by_the_clock(tmp_path, clock):
     assert feed(tmp_path, clock, [message(500), message(501), message(-60)]) == [2, 1]
 
 
+def test_late_message_after_closing_opens_no_file(tmp_path):
+    recorder = MatchRecorder(tmp_path, {"kind": "bot"}, say=lambda _: None)
+    recorder.close()
+    recorder.add(FairPlayFilter(load_policy()).apply(message()), "0")
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_menu_and_reconnect_do_not_split_a_match(tmp_path, clock):
     menu = {"provider": {"name": "Dota 2"}, "player": {}}
     assert feed(tmp_path, clock, [menu, message(5), menu, message(30)]) == [2]

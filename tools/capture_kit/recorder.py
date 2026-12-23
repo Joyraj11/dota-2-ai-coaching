@@ -128,13 +128,15 @@ class MatchRecorder:
         self._match: tuple[str, object] | None = None
         self._last_game_time: int | None = None
         self._paused = False
+        self._closed = False
         self._lock = threading.Lock()
 
     def add(self, filtered: Filtered, match_id: object) -> None:
         """match_id is only compared in memory. It is never written."""
         with self._lock:
             game_map = filtered.data.get("map")
-            if not game_map:
+            # A message that is still in progress must not open a new file after close().
+            if not game_map or self._closed:
                 return
             match = (str(match_id), game_map.get("name"))
             game_time = game_map.get("game_time")
@@ -171,6 +173,7 @@ class MatchRecorder:
 
     def close(self) -> None:
         with self._lock:
+            self._closed = True
             self._finish("capture stopped")
 
 

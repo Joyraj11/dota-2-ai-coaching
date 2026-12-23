@@ -305,6 +305,7 @@ Keep the recordings and the screenshots. They become the test data for all later
 |---|---|
 | `Dota sent nothing` | Check the spelling of `-gamestateintegration`. Restart Dota completely. Run `.\capture status` and check that the config is `in place` |
 | `wrong token` | Restart Dota. It still uses an older config file |
+| `Refused a request` followed by a reason | If Dota data still arrives, ignore it: another program tried. If nothing else arrives, send back the exact text |
 | `Port 47630 is in use` | Another capture window is open. If there is none, run `.\capture setup --port 47631` and restart Dota |
 | `Messages arrived, but no match was running` | You were in the menu. Start the demo or the game while the recording runs |
 | Python is not found | Install it again with **Add python.exe to PATH** ticked, then open a new PowerShell window |
