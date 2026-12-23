@@ -1,7 +1,8 @@
 import json
 
 import pytest
-from capture_kit.moments import describe, item_changes, paused_moments, run_check
+from capture_kit.changes import ITEMS, hero_changes
+from capture_kit.moments import describe, paused_moments, run_check
 from capture_kit.policy import load_policy
 from capture_kit.recordings import load_recording
 from capture_kit.report import Evidence, build_report, signal_table
@@ -9,7 +10,6 @@ from synthetic import SECRETS, marker, message, record_game, spectator_message, 
 
 ALLIES = ("sven", "lion", "axe", "luna", "tiny")
 ENEMIES = ("zuus", "lina", "slark", "pudge", "sniper")
-OWN_ROWS = 10
 
 
 def with_minimap(messages):
@@ -177,7 +177,8 @@ def test_item_changes_can_be_told_apart(tmp_path, clock):
         ({}, 1950),
     ]
     messages = [message(n, slots=s, gold=g + 100) for n, (s, g) in enumerate(steps)]
-    lines = item_changes(load_recording(record_game(tmp_path, clock, messages)))
+    recording = load_recording(record_game(tmp_path, clock, messages))
+    lines = [c.line() for c in hero_changes(recording.own()) if c.kind == ITEMS]
     assert [line[9:] for line in lines] == [
         "gold 1100 -> 100  slot0: empty -> ogre_axe",
         "gold 100 -> 100  slot0: ogre_axe -> empty; slot3: empty -> ogre_axe",

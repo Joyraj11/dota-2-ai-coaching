@@ -7,7 +7,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 | Path | Purpose |
 |---|---|
 | [`docs/phase-0-guide.md`](docs/phase-0-guide.md) | **Start here to run Phase 0 on your PC** |
-| `capture.cmd` | Set up, record, check, report, compare frame rates |
+| `capture.cmd` | Set up, record, show what happened to your hero, check, report, compare frame rates |
 | `benchmark.cmd` | Compare Windows Graphics Capture with DXcam |
 | [`policy.yaml`](policy.yaml) | What may be stored, field by field. Provisional until real recordings exist |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
@@ -22,7 +22,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 
 ## Tested so far
 
-Automated tests use synthetic GSI messages, written from public notes. **No real Dota client, recording or gaming PC has been used yet.** The real field list, the paused-moment checks, frame rates and capture times come from running the guide.
+Automated tests use synthetic GSI messages, written from public notes. The player has made a first hero demo recording with a real Dota client. It showed that messages arrive, and that the kit did not display level, ability, death and buyback changes. **That recording has not been examined yet, so which fields Dota really sends is still open.** The real field list, the paused-moment checks, frame rates and capture times come from running the guide.
 
 ## Development
 
