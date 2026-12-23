@@ -8,6 +8,7 @@ __pycache__/
 *.jsonl.gz
 *.fields.json
 *.check.json
+tests/fixtures/recordings/
 settings.json
 fps-tests/
 capture-benchmark-*.json
