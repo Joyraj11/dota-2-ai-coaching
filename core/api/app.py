@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import hmac
 import json
 import secrets
@@ -164,8 +163,6 @@ def create_app(
         app.state.previous_state = state
         return payload
 
-    app.state.current_payload = current_payload
-
     @app.post("/gsi")
     async def gsi(request: Request) -> Response:
         length = request.headers.get("content-length", "")
@@ -189,8 +186,6 @@ def create_app(
         ):
             return Response(status_code=401)
         pipeline.accept_payload(payload)
-        # Reply first. Item advice is computed after the receiver answers.
-        asyncio.create_task(_broadcast_current(app))
         return Response(status_code=200)
 
     @app.get("/api/health")
@@ -315,10 +310,6 @@ def create_app(
             return FileResponse(DASHBOARD_DIST / "index.html")
 
     return app
-
-
-async def _broadcast_current(app: FastAPI) -> None:
-    await _broadcast(app, app.state.current_payload())
 
 
 async def _broadcast(app: FastAPI, payload: dict[str, Any]) -> None:
