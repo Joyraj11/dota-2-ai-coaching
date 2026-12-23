@@ -2,7 +2,7 @@ import json
 
 import pytest
 from capture_kit.changes import ITEMS, hero_changes
-from capture_kit.moments import describe, paused_moments, run_check
+from capture_kit.moments import describe, minimap_heroes, paused_moments, run_check
 from capture_kit.policy import load_policy
 from capture_kit.recordings import load_recording
 from capture_kit.report import Evidence, build_report, signal_table
@@ -66,10 +66,24 @@ def test_complete_set_passes(full_set):
     assert "| Your items | confirmed | 27 of 27 |" in text
     assert "| Enemy items | absent |" in text
     assert "| Roshan and Aegis | confirmed |" in text
-    assert "| Visible enemy positions (Amber) | confirmed |" in text
+    assert "| Visible enemy positions (Amber) | unreliable |" in text
+    assert "| Allied and enemy heroes | confirmed |" in text
     assert "| Enemy towers | absent |" in text
     assert "NOT TESTED" not in text
     assert not [secret for secret in SECRETS if secret in text]
+
+
+def test_relaxed_tests_are_named_and_not_counted_as_passed(tmp_path, clock):
+    path = record_game(tmp_path, clock, steady_game())
+    text, _ = build_report([load_recording(path)], load_policy())
+    checklist, relaxed = text.split("## Signals")[0].split("## Relaxed by the user")
+    assert "moment" not in checklist
+    assert "None of them is a pass of the original test" in relaxed
+    assert all(f"| {test} |" in relaxed for test in ("P0-A3", "P0-A7", "P0-A8"))
+
+    answer(load_recording(path), "n", "4", "n")
+    text, _ = build_report([load_recording(path)], load_policy())
+    assert "- [ ] every compared moment matches: 0 of 1" in text
 
 
 def test_nothing_recorded_is_never_reported_as_absent():
@@ -115,6 +129,37 @@ def test_enemy_marker_that_was_hidden_on_screen(tmp_path, clock):
     row = rows([path])["Visible enemy positions (Amber)"]
     assert row.status == "unreliable"
     assert "Mark `minimap.**` Red" in row.detail
+
+
+def test_dead_enemies_are_not_compared_with_the_minimap(tmp_path, clock):
+    messages = with_minimap(steady_game())
+    for payload in messages:
+        for enemy in payload["minimap"].values():
+            if enemy["unitname"] in ("npc_dota_hero_zuus", "npc_dota_hero_lina"):
+                enemy["visionrange"] = 0
+    recording = load_recording(record_game(tmp_path, clock, messages, minimap=True))
+    said = []
+    replies = iter(["y", "n"])
+    run_check(recording, ask=lambda _: next(replies), say=said.append)
+    assert "  enemy markers pudge, slark, sniper" in said
+    assert "  (left out, normally dead: lina, zuus)" in said
+
+
+def test_a_living_marker_wins_over_a_dead_one_of_the_same_hero():
+    living, dead = (marker("zuus", 3, "minimap_enemyicon") for _ in range(2))
+    dead["visionrange"] = 0
+    game = {"player": {"team_name": "radiant"}, "minimap": {"o0": dead, "o1": living}}
+    assert minimap_heroes({"game": game}) == (set(), {"zuus"}, set())
+
+
+def test_roshan_event_counts_without_the_check_command(tmp_path, clock):
+    messages = steady_game()
+    messages[-1]["events"] = [
+        {"game_time": 90, "event_type": "roshan_killed", "killed_by_team": "dire"}
+    ]
+    row = rows([record_game(tmp_path, clock, messages)])["Roshan and Aegis"]
+    assert row.status == "unreliable"
+    assert "check command was not used" in row.detail
 
 
 def test_roshan_died_without_an_event(tmp_path, clock):

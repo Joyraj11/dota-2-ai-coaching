@@ -8,7 +8,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 |---|---|
 | [`docs/phase-0-guide.md`](docs/phase-0-guide.md) | **Start here to run Phase 0 on your PC** |
 | `capture.cmd` | Set up, record, show what happened to your hero, check, report, compare frame rates |
-| `benchmark.cmd` | Compare Windows Graphics Capture with DXcam |
+| `benchmark.cmd` | Compare Windows Graphics Capture with DXcam. [Postponed to Phase 8](docs/capture-methods-phase-8.md) |
 | [`policy.yaml`](policy.yaml) | What may be stored, field by field. Provisional until real recordings exist |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/phase-0-sign-off.md`](docs/test-reports/phase-0-sign-off.md) | Results and the go or no-go decision |
@@ -22,7 +22,13 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 
 ## Tested so far
 
-Automated tests use synthetic GSI messages, written from public notes. One real recording exists so far: a hero demo with Juggernaut, two and a half minutes long. It holds no Steam ID, name or match ID, and it shows level-ups, abilities levelled, lost health, a death and a buyback. It has no respawn without a buyback, no change of gold when buying or selling, and no paused moment. **No bot game, frame-rate test or gaming-PC capture test has been done yet.** The real field list, the paused-moment checks, frame rates and capture times come from running the guide.
+Automated tests use synthetic GSI messages. Three real recordings exist, and none holds a Steam ID, name or match ID:
+
+- a hero demo with Juggernaut;
+- a bot game with Juggernaut, position 1, Dire;
+- a bot game with Sniper, position 2, Radiant.
+
+One screenshot from each bot game was compared with its recording, and both match. **Not done yet:** the third bot game, a respawn without buyback, Roshan, proof that the feed turns off, and the frame-rate test. Whether enemy positions are sent only while visible is not proven. The user approved a [shorter Phase 0](docs/decisions/0003-shorter-phase-0.md) than the plan describes.
 
 ## Development
 

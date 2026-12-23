@@ -292,7 +292,11 @@ def command_report(args: argparse.Namespace) -> int:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
     print_summary(recordings)
-    print("\nAll automatic checks are met." if complete else "\nStill open:")
+    print(
+        "\nAll automatic checks are met. The report lists the tests that were relaxed."
+        if complete
+        else "\nStill open:"
+    )
     for line in text.splitlines():
         if line.startswith("- [ ] "):
             print(f"  {line.removeprefix('- [ ] ')}")

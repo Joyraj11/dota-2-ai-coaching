@@ -47,11 +47,15 @@ def describe(snapshot: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def minimap_heroes(snapshot: dict[str, Any]) -> tuple[set[str], set[str]]:
-    """(allies, enemies) with a hero marker in the minimap block."""
+def minimap_heroes(snapshot: dict[str, Any]) -> tuple[set[str], set[str], set[str]]:
+    """(allies, enemies, sightless enemies) with a hero marker in the minimap block.
+
+    Dota keeps sending a dead enemy, with vision range 0, after the marker has left the screen.
+    """
     own = TEAM_NUMBERS.get(get(snapshot, "player", "team_name"))
     allies: set[str] = set()
     enemies: set[str] = set()
+    sightless: set[str] = set()
     for marker in (get(snapshot, "minimap") or {}).values():
         name, image = marker.get("unitname"), marker.get("image")
         if not str(name).startswith("npc_dota_hero_"):
@@ -65,10 +69,11 @@ def minimap_heroes(snapshot: dict[str, Any]) -> tuple[set[str], set[str]]:
             and (marker["team"] != own)
         )
         if image == "minimap_enemyicon" or other_team:
-            enemies.add(short(name, "npc_dota_hero_"))
+            group = sightless if marker.get("visionrange") == 0 else enemies
+            group.add(short(name, "npc_dota_hero_"))
         else:
             allies.add(short(name, "npc_dota_hero_"))
-    return allies, enemies
+    return allies, enemies, sightless - enemies
 
 
 def run_check(
@@ -83,12 +88,15 @@ def run_check(
     for number, snapshot in enumerate(moments, 1):
         shown = describe(snapshot)
         if recording.minimap:
-            shown[ENEMY_MARKERS] = ", ".join(sorted(minimap_heroes(snapshot)[1])) or "none"
+            _, enemies, sightless = minimap_heroes(snapshot)
+            shown[ENEMY_MARKERS] = ", ".join(sorted(enemies)) or "none"
         say(f"\nMoment {number} of {len(moments)}")
         for name, value in shown.items():
             say(f"  {name:<14}{value}")
         if recording.minimap:
             say("  (enemy markers: 'no' if one was NOT visible on your minimap)")
+            if sightless:
+                say(f"  (left out, normally dead: {', '.join(sorted(sightless))})")
         answer = _choose(ask, "Same as your screenshot? [y]es, [n]o, [s]kip: ", "yns")
         wrong: list[str] = []
         if answer == "n":

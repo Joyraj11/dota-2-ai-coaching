@@ -7,25 +7,29 @@ This guide takes you from nothing to a finished Phase 0 report. You need one Win
 - **Hero demo and bot games only.** Do not record or measure games against people.
 - **There is a ban risk, and nobody except Valve can rule it out.** GSI is Valve's own feature and the game sends the data itself. But Valve has published no statement that allows coaching apps, and it has warned about programs that read data from the Dota client. Do not go on if you do not accept that.
 - **This kit gives no advice.** It only records and measures.
-- **It has hardly been used with a real Dota client.** Nearly all tests use made-up messages. If something here does not match what you see, stop and report it. That is a useful result.
+- **It has been used in only a few real games.** Most tests use made-up messages. If something here does not match what you see, stop and report it. That is a useful result.
 
 What the kit touches: it adds one config file to Dota's folder, after asking you. It never opens the Dota process, never sends key presses or clicks, and never saves a picture. Your Steam ID, your name and the match ID are not written to disk.
 
 ### Working with one screen
 
-Use **Borderless Window** for everything except the one fullscreen measurement. You can then press **Alt+Tab** to reach the PowerShell window and come back without Dota minimising. You never have to read two things at once: during a game you only take screenshots, and you compare them after Dota is closed.
+Use **Borderless Window** for everything. You can then press **Alt+Tab** to reach the PowerShell window and come back without Dota minimising. You never have to read two things at once.
 
 ### How long it takes
 
 | Part | Playing or waiting time |
 |---|---|
-| Steps 1 to 4: install and first test | about 30 minutes |
-| Step 5: four bot games | about 2 hours |
-| Steps 6 and 7: compare and report | about 30 minutes |
-| Step 8: frame rate | about 1 hour 45 minutes |
-| Step 9: capture methods | about 1 hour |
+| Steps 1 to 3: install and first test | about 30 minutes |
+| Steps 4 and 5: three short bot games | about 45 minutes |
+| Step 6: turn the feed off and prove it | about 5 minutes |
+| Step 7: frame rate | about 45 minutes |
+| Step 8: report and sign-off | about 15 minutes |
 
-You can stop after any step and go on another day. Do each of steps 8 and 9 in one sitting, so that the runs can be compared.
+You can stop after any step and go on another day. Do step 7 in one sitting, so that the runs can be compared.
+
+This is a shorter Phase 0 than the plan describes. [Decision 0003](decisions/0003-shorter-phase-0.md) lists what was relaxed and what that leaves unproven.
+
+**Already done on the first PC:** steps 1 to 4 and games 1 and 2. Go on with the Ursa game in step 5.
 
 ---
 
@@ -56,7 +60,7 @@ All commands below are typed in this window.
 3. It shows the folder it found and the file it wants to write. Type `y` to agree. If it cannot find Dota, it tells you what to do.
 4. Start Dota. In **Settings > Video**, set the display mode to **Borderless Window**.
 
-The config file is what turns the feed on. You do **not** need the launch option `-gamestateintegration`. Many instructions ask for it, but the first real test worked without it. If you have already added it, you can leave it or remove it. Just do not change it between the frame-rate runs of step 8.
+The config file is what turns the feed on. You do **not** need the launch option `-gamestateintegration`. Many instructions ask for it, but the first real test worked without it. If you have already added it, you can leave it or remove it. Just do not change it between the frame-rate runs of step 7.
 
 ## Step 3. Hero demo
 
@@ -107,180 +111,104 @@ Under the list, `Where these come from` says for each field whether Dota sent it
 - In the hero demo your gold stays at 99999 when you buy or sell. Only a death or a buyback lowers it. GPM is therefore meaningless there.
 - `.\capture items` shows only the item changes.
 
-**The first half of P0-A4 passes** if each thing you did is in the list. A purchase fills a slot, a move changes two slots, and a combination empties several slots and fills one. A sale and a drop look the same in the demo, because the gold does not change. Game 1 of step 5 settles that.
+**The first half of P0-A4 passes** if each thing you did is in the list. A purchase fills a slot, a move changes two slots, and a combination empties several slots and fills one. A sale and a drop look the same in the demo, because the gold does not change. Game 2 of step 5 settles that.
 
-## Step 4. Prove that you can turn it off
+## Step 4. Prepare the bot games
 
-Removing the config file **and restarting Dota** turns the feed off. Removing the launch option does not. Step 8 depends on this, so check it once.
+**Turn the minimap test setting on.** It checks whether Dota sends enemy positions that you cannot see. Close Dota and run the command below. Type `BOTS ONLY` when it asks, then `y`. Then start Dota.
+
+```powershell
+.\capture setup --investigate-minimap --rate 0.1
+```
+
+**Do not play against people until you have done step 6.** That step turns the setting off again.
+
+**Create each lobby like this** (names may differ slightly in your version):
+
+1. In Dota, choose **Play > Custom Lobbies > Create**.
+2. In the lobby settings: server location **Local Host**, **Fill empty slots with bots** on, **Enable Cheats** on, and a lobby **password** so that nobody can join.
+3. Take a slot on the side from the table in step 5.
+
+## Step 5. Three short bot games
+
+About 10 minutes each. Together they cover three heroes, three roles and both sides. You need no screenshots.
+
+| Game | Hero | Position | Side | Special task | Done |
+|---|---|---|---|---|---|
+| 1 | Juggernaut | 1 | Dire | none | yes |
+| 2 | Sniper | 2 | Radiant | Sell and drop an item | yes |
+| 3 | Ursa | 3 | either | Respawn without buyback, Roshan | |
+
+**For every game:** before you start the lobby game, run this with the position from the table. Play about 10 minutes, press Alt+Tab, then Ctrl+C.
+
+```powershell
+.\capture record --kind bot --role 3 --investigate-minimap
+```
+
+**Game 2, sell and drop.** At the fountain, before any gold cheat and about 5 seconds apart: buy a cheap item, sell an item, drop one, pick it up. **P0-A4 passes** if `.\capture changes` shows more gold after the sale and the same gold after the drop.
+
+**Game 3, Ursa,** in this order:
+
+1. Die once and wait for the normal respawn. Do not buy back or use `-respawn`. The list must say `died` and later `respawned`.
+2. Type `-lvlup 25` and `-gold 20000` in the chat, and pick talents.
+3. Kill Roshan and take the Aegis.
+
+## Step 6. Turn the feed off and prove it
+
+Removing the config file **and restarting Dota** turns the feed off. Removing the launch option does not.
 
 1. Close Dota completely. In Task Manager, `dota2.exe` must be gone.
-2. Remove the config file and start listening:
+2. Run:
 
 ```powershell
 .\capture setup --remove
 .\capture verify-off
 ```
 
-If you use another port than 47630, add `--port` and the number to the second command.
-
 3. Start Dota and play a hero demo for at least one minute.
-4. Press Alt+Tab, then Ctrl+C. **P0-A2 passes** if it says `No messages`. If it says `FAILED`, Dota was still running with the old config file. Close it completely and repeat.
-5. Close Dota, run `.\capture setup` again, and start Dota.
+4. Press Alt+Tab, then Ctrl+C. **P0-A2 passes** if it says `No messages`. If it says `FAILED`, Dota was still running with the old config file. Close it completely and repeat. If it says `TOO SHORT`, wait longer.
 
-`verify-off` saves nothing and does not look inside a message.
+`verify-off` saves nothing and does not look inside a message. If you use another port than 47630, add `--port` and the number.
+
+You can now play normally again, or go straight on with step 7. Leave Dota open for that.
 
 **Did it really work without the launch option?** Dota reads its launch options only when it starts. If you removed the option while Dota was running, it was still active. To see what the running Dota was started with, open **Task Manager > Details**, right-click a column heading, choose **Select columns** and tick **Command line**. Look at `dota2.exe`. If `-gamestateintegration` is not there and `.\capture record` still receives messages, the option is not needed on your PC. Please report what you see.
 
-## Step 5. Four bot games
+## Step 7. Frame rate
 
-These games are mostly on carry heroes, because position 1 is what you play most. Together they cover three roles and both sides. You may change a hero, but keep the role, the side and the special task.
+This compares two settings: GSI **off**, and GSI **on** at 0.1 with the recorder running. Six runs of 5 minutes, with your hands off the PC. Everything is in Borderless Window.
 
-| Game | Hero | Position | Side | Special task |
-|---|---|---|---|---|
-| 1 | Juggernaut | 1 | Radiant | Gold and respawn check, see below. Play it to the end |
-| 2 | Phantom Assassin | 1 | Dire | Roshan must die |
-| 3 | Sniper | 2 | Radiant | Minimap investigation, see below |
-| 4 | Crystal Maiden | 5 | Dire | Buy and place wards |
-
-Play each game for at least 20 minutes. More is better.
-
-**Create the lobby** (names may differ slightly in your version):
-
-1. In Dota, choose **Play > Custom Lobbies > Create**.
-2. In the lobby settings: server location **Local Host**, **Fill empty slots with bots** on, a lobby **password** so that nobody can join, and pausing allowed.
-3. Take a slot on the side from the table. In Game 2 you may also turn on **Enable Cheats**. Typing `-lvlup 20` and `-gold 20000` in the chat then makes Roshan easy.
-
-**For every game:**
-
-1. In PowerShell, start a new recording with the position from the table:
-
-```powershell
-.\capture record --kind bot --role 1
-```
-
-2. Press Alt+Tab and play.
-3. **Five times per game**, at moments that differ (early lane, low health, after a purchase, on the way to an item, late), do this:
-   1. Select your own hero, so that its health and items are shown.
-   2. Pause the game. The key is F9 unless you changed it.
-   3. Wait 3 seconds.
-   4. Press **Windows key + Print Screen**. The picture goes to `Pictures\Screenshots`.
-   5. Unpause.
-4. At the end, take one more screenshot of the final scoreboard. Later phases need it.
-5. Press Alt+Tab, then Ctrl+C.
-
-Start the recording again for each game, because it stores the position you typed.
-
-**Game 1, the gold and respawn check.** The hero demo cannot show these, because its gold does not change. Do them when it is quiet, about 5 seconds apart, and note the game clock of each:
-
-1. Buy a cheap item. Gold must fall.
-2. Sell an item. Gold must rise.
-3. Drop an item on the ground, then pick it up. Gold must not jump.
-4. Put an item in the stash.
-5. The first time you die, do **not** buy back. The list must say `died` and later `respawned`.
-
-Look at the list with `.\capture changes` afterwards. **P0-A4 passes** if a sale and a drop look different.
-
-**Game 3, the minimap investigation.** This checks whether Dota sends enemy positions that you cannot see. Use it in this bot game only.
-
-1. Close Dota and run the command below. Type `BOTS ONLY` when it asks, then `y`.
-
-```powershell
-.\capture setup --investigate-minimap
-```
-
-2. Start Dota and record with:
-
-```powershell
-.\capture record --kind bot --role 2 --investigate-minimap
-```
-
-3. Take at least three of the five pauses when an enemy hero **is** visible on your minimap, and one when none is.
-4. **Afterwards, turn it off:** close Dota, run `.\capture setup`, type `y`, and start Dota again.
-
-## Step 6. Compare with your screenshots
-
-Close Dota. Put PowerShell on the left half of the screen (Windows key + Left) and your screenshots on the right half.
-
-```powershell
-.\capture check
-```
-
-It goes through every paused moment. Find the screenshot with the same game clock and compare the lines. Answer `y` if all of them match. Answer `n` if one differs, and type the numbers of the lines that differ.
-
-- Compare honestly. A wrong value found now is worth more than a green report.
-- In Game 3 there is a line called `enemy markers`. Answer `n` and choose that line if it names a hero that was **not** visible on your minimap.
-- At the end of each game it asks whether Roshan died.
-
-**P0-A3 passes** with 20 matching moments.
-
-## Step 7. The report
-
-```powershell
-.\capture report --check-identity
-```
-
-It asks for your Steam name and Steam ID, to search the recordings for them. Your answers are not saved. Press Enter to skip one.
-
-It then prints what is still open and where the full report is. Open the report in Notepad. It contains:
-
-- the signal table, with *confirmed*, *absent* or *unreliable* for each row;
-- a check of every recording: continuous clock, no Steam ID;
-- **Unclassified fields**: fields that Dota sent and `policy.yaml` does not know. This list is what the next version of `policy.yaml` is made from. Send it back as it is. You do not need to edit anything.
-
-## Step 8. Frame rate
-
-This measures what each setting costs you, including what you lose or gain by using Borderless Window instead of exclusive fullscreen. An overlay, which may come later, cannot draw over exclusive fullscreen. That makes this comparison important for you.
+**Start only after `verify-off` said `No messages` in step 6, and Dota has not been restarted with GSI on since.** Otherwise you compare "on" with "on".
 
 ### Prepare once
 
-1. Download `PresentMon-2.6.1-x64.exe` from <https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1>. PresentMon is Intel's frame-time tool. It reads events that Windows itself records.
-2. Create the folder `C:\fps-tests` and put the file there.
-3. Press the Start button, type `powershell`, right-click it and choose **Run as administrator**. Windows allows this kind of measurement only for administrators. Type `cd C:\fps-tests`. This is your **measuring window**. Keep the normal one open too.
-4. In Dota, **Settings > Video**: turn V-Sync off and raise the frame-rate limit as far as it goes. Otherwise the limit hides the loss. Do not change any other video setting until you are done.
-5. Close browsers, recorders and other programs.
+1. Download `PresentMon-2.6.1-x64.exe` from <https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1> and put it in a new, empty folder `C:\fps-tests`. It is Intel's frame-time tool and reads what Windows itself records.
+2. Press the Start button, type `powershell`, right-click it and choose **Run as administrator**. Type `cd C:\fps-tests`. This is the **measuring window**. Keep the normal one open too.
+3. In Dota, **Settings > Video**: display mode **Borderless Window**, V-Sync off, frame-rate limit as high as it goes. Close browsers and other programs. Then change nothing until you are done.
 
-### The scene
+### The six runs
 
-Use the same scene for every run: hero demo with Juggernaut, five enemy heroes spawned, camera on your hero in the middle, and nobody touches the mouse or keyboard.
+| Block | GSI | In the normal window | Runs |
+|---|---|---|---|
+| A | off, as step 6 left it | `.\capture verify-off` | `borderless-gsi-off-1` |
+| B | on | `.\capture record --kind demo` | `borderless-gsi-01-1`, `borderless-gsi-01-2` |
+| C | off | `.\capture verify-off` | `borderless-gsi-off-2`, `borderless-gsi-off-3` |
+| D | on | `.\capture record --kind demo` | `borderless-gsi-01-3` |
 
-### The five conditions
+**Between two blocks:** press Ctrl+C in the normal window and close Dota. For **on**, run `.\capture setup --rate 0.1` and type `y`. For **off**, run `.\capture setup --remove`. Start Dota again.
 
-| Name | Display mode | GSI config file | GSI rate | `capture record` running |
-|---|---|---|---|---|
-| `fullscreen-gsi-off` | Exclusive Fullscreen | removed | - | no |
-| `borderless-gsi-off` | Borderless Window | removed | - | no |
-| `borderless-gsi-05` | Borderless Window | present | 0.5 | no |
-| `borderless-gsi-05-capture` | Borderless Window | present | 0.5 | yes |
-| `borderless-gsi-01-capture` | Borderless Window | present | 0.1 | yes |
+**In each block:** start the command from the table in the normal window. In block A, ignore its hint to restart Dota. Then start a hero demo with Juggernaut. Spawn nothing and do not move.
 
-`borderless-gsi-off` is the baseline. All others are compared with it.
+- In an *on* block, the normal window must say `Recording started`.
+- In an *off* block, it must say `No messages` when you press Ctrl+C at the end. If it says `FAILED`, delete that block's files and repeat the block.
 
-**To turn GSI off:** close Dota, run `.\capture setup --remove`, and start Dota again.
-**To turn it on or change the rate:** close Dota, run `.\capture setup --rate 0.5` or `.\capture setup --rate 0.1`, and start Dota again.
-
-Before every run, `.\capture status` must say `Not set up` for a `gsi-off` condition, and `in place` with the right rate for the others. A change of the display mode needs no restart. Leave the launch options alone until all runs are done.
-
-**If you already measured `gsi-off` by removing only the launch option, delete those files and measure again.** Dota was probably still sending.
-
-### One run
-
-1. Set up the condition and the scene.
-2. In the measuring window, type this with the right name and run number at the end of `--output_file`:
+**Each run:** in the measuring window, type this line with the run's name before `.csv`. For the next run, press the Up arrow and change only the name.
 
 ```powershell
-.\PresentMon-2.6.1-x64.exe --process_name dota2.exe --delay 20 --timed 300 --terminate_after_timed --no_console_stats --output_file fullscreen-gsi-off-1.csv
+.\PresentMon-2.6.1-x64.exe --process_name dota2.exe --delay 20 --timed 300 --terminate_after_timed --no_console_stats --output_file borderless-gsi-off-1.csv; [console]::Beep(800, 1500)
 ```
 
-3. You have 20 seconds to press Alt+Tab, return to Dota and take your hands off. In Exclusive Fullscreen, Dota minimises when you leave it and comes back when you return. That is expected.
-4. Set a timer on your phone for 5 minutes 30 seconds. Then go back.
-
-### The order
-
-Do three rounds and reverse the order in the second one, so that a warming PC does not favour one condition. The number at the end of the file name is the round.
-
-- Round 1: from the top of the table to the bottom, files ending in `-1.csv`
-- Round 2: from the bottom to the top, files ending in `-2.csv`
-- Round 3: from the top to the bottom, files ending in `-3.csv`
+Press Alt+Tab to Dota within 20 seconds and take your hands off. A beep after about 5 and a half minutes tells you that the run is over.
 
 ### The result
 
@@ -290,61 +218,35 @@ In the normal window:
 .\capture frames C:\fps-tests
 ```
 
-How to read it:
+Look at the first **Change** in the line `borderless-gsi-01`.
 
-- **The average** of the GSI condition you want to use should be less than 3% below the baseline (**P0-A7**). If `borderless-gsi-01-capture` passes, use 0.1, because advice will arrive sooner. Otherwise use 0.5.
-- **`fullscreen-gsi-off`** shows what Borderless Window costs you. A plus sign means that fullscreen is faster. This has no pass mark. Decide whether you accept the difference.
-- **Slowest 1%** shows stutter. A clear drop matters even when the average looks fine.
-- **Present mode** shows what Windows really did. `Hardware: Legacy Flip` is real exclusive fullscreen. If both modes show the same thing, Windows handled them alike, and a small difference is to be expected.
-- Read the warnings below the table. If the runs of one condition differ a lot, repeat them.
+- **Less than 3% lost** (for example `-1.4%`, or a plus sign): keep 0.1. You are done.
+- **3% or more lost:** in the same sitting, measure 0.5 too. Do a block with `.\capture setup --rate 0.5` and the runs `borderless-gsi-05-1` to `-3`, then run `.\capture frames` again.
+- **A warning below the table, or a clearly lower *Slowest 1%*:** send the output before you repeat anything.
 
-## Step 9. Compare the two ways to capture the screen
+At the end, close Dota and run `.\capture setup --remove`. GSI is then off again.
 
-The coach does not read the screen now, and it may never do so. This only finds out which method would cost less on your PC.
+## Step 8. Report and sign-off
 
-1. Turn GSI off as in step 8, start Dota in **Borderless Window**, and start the same demo scene.
-2. In the normal window, run:
+1. Run the command below. It asks for your Steam name and Steam ID, to search the recordings for them. Your answers are not saved. Press Enter to skip one.
 
 ```powershell
-.\benchmark --seconds 60 --out capture-numbers.json
+.\capture report --check-identity
 ```
 
-3. Press Alt+Tab within 15 seconds and leave Dota in front for two and a half minutes. Do not minimise it. Windows may draw a coloured border around Dota while it is captured.
+2. Send back:
+   - the `.jsonl.gz` and `.fields.json` files of each new bot game, from the folder that `.\capture status` shows;
+   - `phase-0-report.md`, one level above that folder;
+   - what `verify-off` printed, and the table from `.\capture frames`.
+3. Fill in [the sign-off sheet](test-reports/phase-0-sign-off.md). It includes reading Valve's current rules and accepting or refusing the remaining risk. Only you can do that part.
 
-The result has these numbers for each method: `frame_age_ms` is the time from Windows showing a frame to the small crop being ready (target: under 20), and `cpu_percent_of_one_core` is the CPU use of the capture program. It copies a small part of each frame and throws it away.
+The report lists every signal as *confirmed*, *absent* or *unreliable*, checks every recording, and names the tests that were relaxed. **Unclassified fields** are fields that `policy.yaml` does not know yet. You do not need to edit anything.
 
-**Frame-rate loss.** Create the folder `C:\fps-capture`, and copy PresentMon there. Measure three conditions in three rounds, as in step 8, all in Borderless Window with GSI off:
+**Enemy positions stay marked as not proven.** The recordings suggest that Dota sends an enemy only while you can see it, but the moment after an enemy disappears was not tested. The feature stays off.
 
-| Name | Also running in the normal window |
-|---|---|
-| `borderless-gsi-off` | nothing |
-| `borderless-wgc` | `.\benchmark --method wgc --seconds 330` |
-| `borderless-dxcam` | `.\benchmark --method dxcam --seconds 330` |
+**Optional: compare a paused moment yourself.** Pause a bot game, select your own hero, wait 3 seconds and press **Windows key + Print Screen**. Later, `.\capture check` shows the recorded values of each pause, and you compare them with the screenshot. This is no longer required.
 
-Start PresentMon first, then the benchmark, then return to Dota, all within the 20 seconds. If that is too tight, use `--delay 40` for PresentMon and `--delay 30` for the benchmark. Then run:
-
-```powershell
-.\capture frames C:\fps-capture
-```
-
-**P0-A8 passes** when you have the numbers for both and one is chosen. If they are close, choose WGC, because it captures only the Dota window.
-
-## Step 10. Clean up and hand over
-
-1. Close Dota and remove the GSI file. If you added `-gamestateintegration` to the launch options, you can remove that too:
-
-```powershell
-.\capture setup --remove
-```
-
-2. Fill in [the sign-off sheet](test-reports/phase-0-sign-off.md). It includes reading Valve's current rules and accepting or refusing the remaining risk. Only you can do that part.
-3. Send back:
-   - `phase-0-report.md`, from the folder that `.\capture status` shows, one level above `recordings`;
-   - the two tables from `.\capture frames`;
-   - `capture-numbers.json`;
-   - the sign-off sheet.
-
-Keep the recordings and the screenshots. They become the test data for all later phases. To delete everything the kit saved, delete the folder `%LOCALAPPDATA%\Dota2CoachCapture`.
+Keep the recordings. They become the test data for all later phases. To delete everything the kit saved, delete the folder `%LOCALAPPDATA%\Dota2CoachCapture`.
 
 ---
 
@@ -362,6 +264,6 @@ Keep the recordings and the screenshots. They become the test data for all later
 | Python is not found | Install it again with **Add python.exe to PATH** ticked, then open a new PowerShell window |
 | Setup cannot write the file | Close Dota and try again. If Steam is in a protected folder, run that one command in an administrator window |
 | A recording is `cut short` | The window was closed before Ctrl+C. The data up to the last few seconds is kept |
-| The pause key does nothing | Allow pausing in the lobby settings. If it does not work in the hero demo, take all pauses in the bot games |
+| The pause key does nothing | Allow pausing in the lobby settings. It is needed only for the optional comparison in step 8 |
 | PresentMon writes no `.csv` file, or `contains no dota2.exe frames` | PresentMon was not run as administrator, or Dota was not in front |
 | PresentMon says a session already exists | Add `--stop_existing_session` to the command |
