@@ -178,6 +178,7 @@ export function App() {
         )}
       </section>
 
+      <NowLine payload={payload} />
       <BlueprintPanel payload={payload} />
       <Recommendation payload={payload} />
       <EnemyItems payload={payload} />
@@ -192,6 +193,51 @@ function clock(seconds: number | null | undefined): string {
   const sign = seconds < 0 ? "-" : "";
   const value = Math.abs(Math.trunc(seconds));
   return `${sign}${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+}
+
+function NowLine({ payload }: { payload: DashboardPayload | null }) {
+  const now = payload?.now;
+  const [rated, setRated] = useState<string | null>(null);
+  if (!now) return null;
+  async function rate(useful: boolean) {
+    if (!now) return;
+    await fetch("/api/decision/rate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schema: 1, id: now.id, useful }),
+    });
+    setRated(now.id);
+  }
+  return (
+    <section className="panel now" data-testid="now">
+      <h2>Now</h2>
+      <p className="headline" data-testid="now-headline">
+        {now.headline}
+      </p>
+      <p>
+        {now.why_now} <span className="fact">({now.confidence})</span>
+      </p>
+      <ul>
+        {(now.evidence || []).map((row) => (
+          <li key={row.text}>
+            {row.text} <span className="fact">({row.fact})</span>
+          </li>
+        ))}
+      </ul>
+      {rated === now.id ? (
+        <p>Thanks, rated.</p>
+      ) : (
+        <p>
+          <button type="button" data-testid="rate-useful" onClick={() => rate(true)}>
+            Useful
+          </button>{" "}
+          <button type="button" data-testid="rate-not-useful" onClick={() => rate(false)}>
+            Not useful
+          </button>
+        </p>
+      )}
+    </section>
+  );
 }
 
 function BlueprintPanel({ payload }: { payload: DashboardPayload | null }) {

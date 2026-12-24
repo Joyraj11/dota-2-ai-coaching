@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 
 from core.blueprint.live import BlueprintTracker
 from core.dashboard import dashboard_payload
+from core.decide.engine import DecisionEngine
 from core.draft.pack import cached_draft_pack
 from core.knowledge.pack import PatchPack, load_pack
 from core.pipeline import Pipeline
@@ -72,6 +73,8 @@ def create_app(
     app.state.previous_state = None
     app.state.blueprints = BlueprintTracker(loaded, cached_draft_pack(loaded.patch))
     app.state.blueprint_saved = 0
+    app.state.decisions = DecisionEngine(loaded)
+    app.state.decisions_saved = 0
 
     def allowed_hosts() -> set[str]:
         names = {
@@ -164,8 +167,9 @@ def create_app(
             pack_outdated=bool(app.state.pack_outdated),
             tracker=app.state.blueprints,
             events=list(pipeline.events),
+            decisions=app.state.decisions,
         )
-        _save_blueprint_history(app, pipeline)
+        _save_histories(app, pipeline)
         app.state.previous_recommendation = payload.get("recommendation")
         app.state.previous_state = state
         return payload
@@ -270,9 +274,23 @@ def create_app(
             return JSONResponse({"error": "expected an object"}, status_code=400)
         pipeline.enter({"item": body})
         app.state.previous_recommendation = None
+        app.state.decisions.items.previous = None
         payload = current_payload()
         await _broadcast(app, payload)
         return {"schema": SCHEMA, "state": pipeline.snapshot(), "dashboard": payload}
+
+    @app.post("/api/decision/rate")
+    async def rate(request: Request) -> dict[str, Any]:
+        """Useful / not useful for a shown interruption (roadmap v3.1 section 7.10)."""
+        body = await request.json()
+        if not isinstance(body, dict) or not isinstance(body.get("id"), str):
+            return JSONResponse({"error": "expected an id"}, status_code=400)
+        useful = body.get("useful")
+        if not isinstance(useful, bool):
+            return JSONResponse({"error": "useful must be true or false"}, status_code=400)
+        found = app.state.decisions.history.rate(body["id"], useful)
+        _save_histories(app, pipeline, force=True)
+        return {"schema": SCHEMA, "rated": found}
 
     @app.websocket("/ws")
     async def websocket_endpoint(socket: WebSocket) -> None:
@@ -338,10 +356,15 @@ async def _broadcast(app: FastAPI, payload: dict[str, Any]) -> None:
         app.state.clients.discard(socket)
 
 
-def _save_blueprint_history(app: FastAPI, pipeline: Pipeline) -> None:
-    """Keep the blueprint history beside the current recording, off the /gsi path."""
+def _save_histories(app: FastAPI, pipeline: Pipeline, *, force: bool = False) -> None:
+    """Keep blueprint and decision histories beside the current recording, off /gsi."""
     tracker: BlueprintTracker = app.state.blueprints
-    if len(tracker.history) == app.state.blueprint_saved:
+    engine: DecisionEngine = app.state.decisions
+    changed = (
+        len(tracker.history) != app.state.blueprint_saved
+        or len(engine.history.rows) != app.state.decisions_saved
+    )
+    if not changed and not force:
         return
     recorder = pipeline.recorder
     current = getattr(recorder, "current", None) if recorder is not None else None
@@ -351,9 +374,11 @@ def _save_blueprint_history(app: FastAPI, pipeline: Pipeline) -> None:
     stem = path.name.removesuffix(".jsonl.gz")
     try:
         tracker.save_history(path.parent, stem=f"{stem}.blueprint")
+        engine.history.save(path.parent, stem=f"{stem}.decisions")
     except OSError:
         return
     app.state.blueprint_saved = len(tracker.history)
+    app.state.decisions_saved = len(engine.history.rows)
 
 
 def _roshan_from_events(pipeline: Pipeline) -> tuple[int | None, int]:

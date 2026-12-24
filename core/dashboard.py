@@ -8,7 +8,8 @@ from core.blueprint.engine import build_blueprint
 from core.blueprint.live import BlueprintTracker
 from core.blueprint.stub import fixed_blueprint
 from core.draft.pack import cached_draft_pack
-from core.items.engine import enemy_item_buttons, hold_if_unchanged, recommend
+from core.decide.engine import DecisionEngine
+from core.items.engine import enemy_item_buttons
 from core.items.roles import assign_roles
 from core.items.slots import slot_label
 from core.knowledge.pack import PatchPack, UnknownRecord
@@ -44,6 +45,7 @@ def dashboard_payload(
     pack_outdated: bool = False,
     tracker: BlueprintTracker | None = None,
     events: list[Any] | None = None,
+    decisions: DecisionEngine | None = None,
 ) -> dict[str, Any]:
     data = state.to_dict() if isinstance(state, MatchState) else dict(state)
     if pack_outdated:
@@ -58,10 +60,14 @@ def dashboard_payload(
         tormentor_dead_at=tormentor_dead_at,
     )
     blueprint = blueprint_for(data, pack, confirm["roles"], tracker=tracker, events=events)
-    recommendation = recommend(data, pack, blueprint=blueprint)
-    recommendation = hold_if_unchanged(
-        previous_recommendation, recommendation, data, previous_state
+    # Only the decision engine publishes advice. The item panel reads its economy panel.
+    engine = decisions or DecisionEngine(pack)
+    if decisions is None and previous_recommendation is not None:
+        engine.items.previous = previous_recommendation
+    result = engine.run(
+        data, blueprint=blueprint, timers=timers, events=events, previous=previous_state
     )
+    recommendation = economy_recommendation(result)
     enemies = enemy_item_panel(data, pack)
     view = "normal"
     if backend != "up":
@@ -89,6 +95,15 @@ def dashboard_payload(
         },
         "blueprint": blueprint,
         "recommendation": recommendation,
+        "now": result.get("interruption"),
+        "decision": {
+            "cycle_id": result.get("cycle_id"),
+            "now": result.get("now"),
+            "attention": result.get("attention"),
+            "candidates": result.get("candidates"),
+            "rejected": result.get("rejected"),
+            "errors": result.get("errors"),
+        },
         "enemy_items": enemies,
         "lineup_saved": lineup_saved,
         "setup_needed": (not lineup_saved)
@@ -101,8 +116,21 @@ def dashboard_payload(
             "gold": resolved.get("gold"),
             "next_timer": (timers.get("timers") or [None])[0],
             "next_item": recommendation.get("headline"),
+            "now": (result.get("interruption") or {}).get("headline"),
         },
     }
+
+
+def economy_recommendation(result: dict[str, Any]) -> dict[str, Any]:
+    """The item panel's recommendation.v1, taken from the decision result."""
+    economy = (result.get("panels") or {}).get("economy") or {}
+    rec = (economy.get("detail") or {}).get("item_recommendation")
+    if rec:
+        return rec
+    if economy:
+        return {"headline": economy.get("headline"), "why": economy.get("evidence") or [],
+                "strength": economy.get("confidence"), "unknowns": economy.get("uncertainty")}
+    return {"headline": None, "why": [], "strength": None, "unknowns": []}
 
 
 def blueprint_for(
@@ -112,6 +140,7 @@ def blueprint_for(
     *,
     tracker: BlueprintTracker | None = None,
     events: list[Any] | None = None,
+    decisions: DecisionEngine | None = None,
 ) -> dict[str, Any]:
     """The live blueprint once the side and lineup are known; the role default before."""
     ready = data.get("team") in {"radiant", "dire"} and bool(data.get("entered_heroes"))

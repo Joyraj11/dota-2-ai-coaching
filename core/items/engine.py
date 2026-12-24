@@ -33,6 +33,10 @@ ANSWERS = {
     "summons": ("wave_clear",),
 }
 
+# Item capabilities a blueprint may ask for as a need.
+CAPABILITY_NEEDS = {"heal_reduction", "break", "accuracy", "detection", "magic_barrier",
+                    "spell_immunity", "basic_dispel", "armor", "catch", "wave_clear"}
+
 # Capability on an owned item covers this much of a matching need.
 COVER_STRENGTH = 2.0
 
@@ -631,6 +635,18 @@ def _team_needs(
             needs["save_ally"] = max(needs.get("save_ally", 0.0), 2.0)
         if need == "initiation":
             needs["initiation"] = max(needs.get("initiation", 0.0), 2.0)
+    # Capability needs from the blueprint, such as enemy weaknesses in the draft pack.
+    # They are assumed knowledge and are labelled so.
+    for row in plan.get("capability_needs") or []:
+        need = row.get("need")
+        if need not in CAPABILITY_NEEDS:
+            continue
+        weight = float(row.get("weight") or 1.0)
+        if weight > needs.get(need, 0.0):
+            needs[need] = weight
+            notes.append(
+                {"need": need, "text": str(row.get("text") or need), "fact": ASSUMED}
+            )
     return needs, notes
 
 

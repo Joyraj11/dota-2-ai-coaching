@@ -26,6 +26,18 @@ BLUEPRINT_SCHEMA = 2
 REQUIRED_WEIGHT, HELPFUL_WEIGHT, CURVE_WEIGHT = 0.5, 0.3, 0.2
 MISSING_REQUIRED_FACTOR = 0.6
 PHASE_EDGES = (900, 2100)  # early ends at 15:00, mid at 35:00
+# Words in an enemy's weaknesses (and bad-against reasons) that name an item capability.
+WEAKNESS_NEEDS = (
+    (("anti-heal", "anti heal", "healing reduction"), "heal_reduction"),
+    (("break",), "break"),
+    (("true strike", "accuracy"), "accuracy"),
+    (("detection", "dust", "gem of true sight"), "detection"),
+    (("dispel",), "basic_dispel"),
+    (("magic resistance",), "magic_barrier"),
+    (("debuff immunity", "spell immunity"), "spell_immunity"),
+    (("aoe", "wave clear", "cleave"), "wave_clear"),
+)
+WEAKNESS_WEIGHT, WEAKNESS_CAP = 0.8, 2.4
 
 
 def game_phase(game_time: int | None) -> str:
@@ -235,6 +247,10 @@ def build_blueprint(
             )
         )
 
+    capability_needs = _weakness_needs(theirs, pack, draft)
+    for row in capability_needs:
+        ref = f"draft.weakness.{row['need']}"
+        evidence.append(_evidence(row["text"] + ".", ASSUMED, ref, draft))
     confidence = _confidence(primary, backup, close, unknown, draft, team)
     needs = list((plan_row.get("needs") or {}).get(job_role) or [])
     deny_text = str(their_row.get("deny") or "")
@@ -267,6 +283,7 @@ def build_blueprint(
         "your_job_now": str(plan_row["roles"][job_role]),
         "power_spike": str(plan_row["spikes"][job_role]),
         "next_window": _next_window(plan_row, game_time, pack),
+        "objectives": list(plan_row.get("objectives") or []),
         "do_not": do_not,
         "backup": {
             "plan": backup["plan"],
@@ -283,6 +300,7 @@ def build_blueprint(
         "unknown_heroes": unknown,
         "guessed_roles": guessed,
         "needs": needs,
+        "capability_needs": capability_needs,
         "synergies": synergies,
         "matchups": matchups,
         "enemy_problems": problems,
@@ -291,6 +309,35 @@ def build_blueprint(
         "situation": live,
         "evidence": evidence,
     }
+
+
+def _weakness_needs(
+    theirs: TeamProfile, pack: PatchPack, draft: DraftPack | None
+) -> list[dict[str, Any]]:
+    """Enemy weaknesses that an item answers, summed over enemy heroes, as assumed needs."""
+    if draft is None:
+        return []
+    found: dict[str, list[str]] = {}
+    for hero in theirs.hero_list():
+        text = draft.weaknesses_text(hero)
+        for words, need in WEAKNESS_NEEDS:
+            if any(word in text for word in words):
+                found.setdefault(need, []).append(hero)
+    rows = []
+    for need, heroes in sorted(found.items()):
+        names = ", ".join(pack.display_hero(h) for h in heroes)
+        rows.append(
+            {
+                "need": need,
+                "weight": round(min(WEAKNESS_CAP, WEAKNESS_WEIGHT * len(heroes)), 2),
+                "heroes": heroes,
+                "text": f"{names} {'is' if len(heroes) == 1 else 'are'} weak to "
+                f"{need.replace('_', ' ')}",
+                "fact": ASSUMED,
+                "source": draft.source_id,
+            }
+        )
+    return rows
 
 
 def _evidence(text: str, kind: str, ref: str, draft: DraftPack | None) -> dict[str, Any]:

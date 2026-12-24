@@ -61,6 +61,17 @@ export type DashboardPayload = {
     }>;
   };
   blueprint?: Blueprint;
+  now?: NowMessage | null;
+};
+
+export type NowMessage = {
+  id: string;
+  headline: string;
+  why_now?: string;
+  confidence?: string;
+  domain?: string;
+  evidence?: Array<{ text: string; fact: string }>;
+  show_until?: number;
 };
 
 export type PlanLine = { plan?: string; name?: string; text?: string; deny?: string };

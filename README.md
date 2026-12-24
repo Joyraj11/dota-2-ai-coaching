@@ -1,6 +1,6 @@
 # Dota 2 AI coach
 
-A coach for Dota 2 that will explain what to buy, how to win and what to improve, from permitted information only. **Phase 3** adds the item engine, role guesses for all ten heroes, enemy item buttons, and a next-item recommendation on the dashboard. There is no real blueprint or live coaching yet.
+A coach for Dota 2 that explains what to buy, how to win and what to improve, from permitted information only. The work follows [`dota2_ai_coach_development_roadmap_v3.1.md`](dota2_ai_coach_development_roadmap_v3.1.md). Phases 0 to 3 are signed off. **Phase 4** (Match Blueprint with the draft knowledge pack) and **Phase 5** (Decision Intelligence Engine: items, readiness, objectives, a minimal attention manager) are built and waiting for tests and review.
 
 ## What is here
 
@@ -16,6 +16,10 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 | `packs/patch/` | Patch packs. 7.42a is current. 7.41 is kept so two versions can load together |
 | `packs/roles/` | Item weights and priorities for positions 1 to 5 |
 | `packs/heroes/` | Detailed notes for Sven, Spectre, Phantom Assassin, Slark and Juggernaut |
+| `packs/draft/` | Draft knowledge pack built from `dota2_hero_draft_guide_7.42a.md`, its validation report and the composition tags to review |
+| `packs/blueprint/` | The eight win-condition templates, role weights, situations and revision rules |
+| `core/draft/`, `core/blueprint/` | Draft pack loader and validation; blueprint engine and live revision |
+| `core/decide/`, `core/attention/` | One arbitration point for all advice; the interruption policy |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
 | `python tools/test.py --through 3` | Phase 0 to Phase 3 automated tests |
@@ -55,5 +59,7 @@ cd dashboard && npm ci && npm run build && cd ..
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 python tools/test.py --through 3
 ```
+
+Rebuild the draft pack with `python tools/draft_pack_builder.py`. Add `--propose-profiles` to write fresh keyword tags to `packs/draft/7.42a/profiles.proposed.yaml`; review them, set `status: reviewed`, and save the file as `profiles.yaml`. Until then plans say the tags are unreviewed and cap their confidence.
 
 Rebuild the patch pack with `python tools/pack_builder.py`. The builder drops Javelin, Khanda and Helm of the Overlord using Valve's 7.42 notes, because OpenDota still lists them.
