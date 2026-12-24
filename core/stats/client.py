@@ -49,10 +49,11 @@ class OpenDotaClient:
         self._day: list[float] = []
         self.set_aside: list[dict[str, Any]] = []
 
-    def get(self, path: str) -> Any:
-        cached = self._read_cache(path)
-        if cached is not None:
-            return cached
+    def get(self, path: str, *, max_age: float | None = None, force: bool = False) -> Any:
+        if not force:
+            cached = self._read_cache(path, max_age=max_age)
+            if cached is not None:
+                return cached
         last_error: Exception | None = None
         for attempt in range(self.retries + 1):
             self._wait_for_slot()
@@ -114,9 +115,17 @@ class OpenDotaClient:
         safe = path.strip("/").replace("/", "_").replace("?", "_").replace("&", "_")
         return self.cache_dir / f"{safe}.json"
 
-    def _read_cache(self, path: str) -> Any | None:
+    def cache_age(self, path: str) -> float | None:
         cached = self._cache_path(path)
         if not cached.is_file():
+            return None
+        return max(0.0, self.clock() - cached.stat().st_mtime)
+
+    def _read_cache(self, path: str, *, max_age: float | None = None) -> Any | None:
+        cached = self._cache_path(path)
+        if not cached.is_file():
+            return None
+        if max_age is not None and (self.clock() - cached.stat().st_mtime) > max_age:
             return None
         return json.loads(cached.read_text("utf-8"))
 

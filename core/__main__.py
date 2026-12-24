@@ -11,6 +11,7 @@ from capture_kit.gsi_config import DEFAULT_PORT, kit_home, load_settings
 
 from core.api.app import ADDRESS, create_app
 from core.pipeline import Pipeline
+from core.stats.baseline import BaselineStore
 
 
 def main() -> int:
@@ -30,7 +31,15 @@ def main() -> int:
         raise SystemExit("No GSI token. Run capture setup first, or set DOTA_COACH_TOKEN.")
     folder = args.recordings or (kit_home() / "recordings")
     pipeline = Pipeline(folder, token=token)
-    app = create_app(pipeline, token, host=ADDRESS, port=port, phone=args.phone)
+    baselines = BaselineStore(kit_home() / "opendota-cache")
+    app = create_app(
+        pipeline,
+        token,
+        host=ADDRESS,
+        port=port,
+        phone=args.phone,
+        baseline_store=baselines,
+    )
     bind = "0.0.0.0" if args.phone else ADDRESS  # noqa: S104
     if args.phone:
         print(f"Phone pairing code: {app.state.pairing_code}")

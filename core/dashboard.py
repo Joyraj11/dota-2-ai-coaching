@@ -39,6 +39,7 @@ def dashboard_payload(
     previous_recommendation: dict[str, Any] | None = None,
     previous_state: dict[str, Any] | None = None,
     pack_outdated: bool = False,
+    stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     data = state.to_dict() if isinstance(state, MatchState) else dict(state)
     if pack_outdated:
@@ -57,7 +58,7 @@ def dashboard_payload(
         role=data.get("entered_role"),
         game_time=data.get("clock_time"),
     )
-    recommendation = recommend(data, pack, blueprint=blueprint)
+    recommendation = recommend(data, pack, blueprint=blueprint, stats=stats)
     recommendation = hold_if_unchanged(
         previous_recommendation, recommendation, data, previous_state
     )

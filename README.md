@@ -16,6 +16,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 | `packs/patch/` | Patch packs. 7.42a is current. 7.41 is kept so two versions can load together |
 | `packs/roles/` | Item weights and priorities for positions 1 to 5 |
 | `packs/heroes/` | Detailed notes for Sven, Spectre, Phantom Assassin, Slark and Juggernaut |
+| `packs/baselines/` | Bundled OpenDota hero item popularity, used when a live refresh is unavailable |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
 | `python tools/test.py --through 3` | Phase 0 to Phase 3 automated tests |

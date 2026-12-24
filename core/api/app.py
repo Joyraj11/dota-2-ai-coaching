@@ -38,6 +38,7 @@ def create_app(
     phone: bool = False,
     pairing_code: str | None = None,
     pack_outdated: bool = False,
+    baseline_store: Any | None = None,
 ) -> FastAPI:
     if not token:
         raise ValueError("a token is required")
@@ -68,6 +69,7 @@ def create_app(
     app.state.pack_outdated = pack_outdated or bool(loaded.data.get("outdated"))
     app.state.previous_recommendation = None
     app.state.previous_state = None
+    app.state.baseline_store = baseline_store
 
     def allowed_hosts() -> set[str]:
         names = {
@@ -149,6 +151,11 @@ def create_app(
             "patch": loaded.patch,
         }
         dead_at, kills = _roshan_from_events(pipeline)
+        stats = None
+        store = app.state.baseline_store
+        hero_query = state.get("hero_name") or state.get("hero_id")
+        if store is not None and hero_query:
+            stats = store.for_hero(hero_query, loaded)
         payload = dashboard_payload(
             state,
             loaded,
@@ -158,6 +165,7 @@ def create_app(
             previous_recommendation=app.state.previous_recommendation,
             previous_state=app.state.previous_state,
             pack_outdated=bool(app.state.pack_outdated),
+            stats=stats,
         )
         app.state.previous_recommendation = payload.get("recommendation")
         app.state.previous_state = state

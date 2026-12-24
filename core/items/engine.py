@@ -12,9 +12,15 @@ from core.items.blueprint_stub import fixed_blueprint
 from core.items.roles import assign_roles, load_hero_notes, load_role_pack
 from core.knowledge.pack import PatchPack, UnknownRecord
 from core.state.models import ASSUMED, DERIVED, ENTERED, OBSERVED
+from core.stats.baseline import (
+    baseline_fit,
+    hero_bought,
+    opendota_phase,
+    usual_finished,
+)
 from core.stats.store import shrink
 
-RULES_VERSION = "items-1.0"
+RULES_VERSION = "items-1.1"
 RECOMMENDATION_SCHEMA = 1
 
 # Threat tag -> item capability tags that answer it.
@@ -192,11 +198,11 @@ def recommend(
     unmet_team = _subtract(team_needs, coverage)
 
     keep_gold = _keep_gold_option(data, pack, role)
-    candidates = _candidates(pack, role_pack, data, owned, inventory_full)
+    candidates = _candidates(pack, role_pack, data, owned, inventory_full, stats)
     scored: list[dict[str, Any]] = []
     vetoed: list[str] = []
     for item in candidates:
-        reason = _ruled_out(item, pack, data, owned, inventory_full, role)
+        reason = _ruled_out(item, pack, data, owned, inventory_full, role, stats, role_pack)
         if reason:
             vetoed.append(item["name"])
             continue
@@ -212,6 +218,7 @@ def recommend(
             owned,
             stats,
             plan,
+            threats,
         )
         scored.append(row)
     scored.sort(key=lambda row: (-row["score"], row["cost"] or 0, row["name"]))
@@ -266,6 +273,8 @@ def recommend(
         assigned,
         role,
         plan,
+        stats,
+        owned,
     )
     action_type = "keep_gold" if chosen.get("keep_gold") else "buy_next"
     item_key = None if chosen.get("keep_gold") else _key(chosen.get("name"))
@@ -312,6 +321,7 @@ def recommend(
         "display": chosen.get("display"),
         "item": item_key,
         "change_reason": _change_reason(previous, data),
+        "baseline": _baseline_summary(stats, data, owned, chosen, pack),
     }
 
 
@@ -674,6 +684,7 @@ def _candidates(
     state: dict[str, Any],
     owned: set[str],
     inventory_full: bool,
+    stats: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     wanted = set()
     for key in list(role_pack.get("core_items") or []) + list(role_pack.get("cheap_items") or []):
@@ -687,6 +698,10 @@ def _candidates(
                 wanted.add(_item_name(_alias_item(str(key))))
             if notes.get("first_big_item"):
                 wanted.add(_item_name(_alias_item(str(notes["first_big_item"]))))
+    if stats and stats.get("phases"):
+        phase = opendota_phase(state.get("clock_time"))
+        for key in ((stats.get("phases") or {}).get(phase) or {}).get("finished") or []:
+            wanted.add(_item_name(str(key)))
     wanted |= ALWAYS_CONSIDER
     # Counter items for every answering tag.
     for answers in ANSWERS.values():
@@ -738,6 +753,8 @@ def _ruled_out(
     owned: set[str],
     inventory_full: bool,
     role: int | None,
+    stats: dict[str, Any] | None = None,
+    role_pack: dict[str, Any] | None = None,
 ) -> str | None:
     name = item["name"]
     key = item["key"]
@@ -764,6 +781,20 @@ def _ruled_out(
                 vetoes.add(_item_name(str(veto)))
         if name in vetoes:
             return "veto"
+        if stats and stats.get("phases") and not hero_bought(stats, key):
+            tags = list(item.get("tags") or pack.item_tags.get(name) or [])
+            answers_defining = any(
+                tag in DEFINING_THREATS and any(answer in tags for answer in ANSWERS.get(tag, ()))
+                for tag in DEFINING_THREATS
+            )
+            packed = role_pack or {}
+            role_keys = {
+                _alias_item(str(entry))
+                for entry in list(packed.get("core_items") or [])
+                + list(packed.get("cheap_items") or [])
+            }
+            if not answers_defining and key not in role_keys:
+                return "unseen"
         if role in {4, 5} and name in {"item_bfury", "item_radiance", "item_butterfly"}:
             return "veto"
         if role == 1 and name in {
@@ -814,6 +845,7 @@ def _score_item(
     owned: set[str],
     stats: dict[str, Any] | None,
     plan: dict[str, Any],
+    threats: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     tags = list(item.get("tags") or pack.item_tags.get(item["name"]) or [])
     fit = _fit(item, pack, state, role, role_pack, stats)
@@ -821,7 +853,9 @@ def _score_item(
     team = _team_cover(tags, unmet_team, item)
     timing = _timing_value(item, state, owned, pack)
     plan_score = _plan_alignment(item, tags, plan, role)
-    delay = _delay_cost(item, state, role_pack, owned, pack)
+    delay = _delay_cost(item, state, role_pack, owned, pack, stats)
+    if stats and stats.get("phases") and _answers_defining(tags, unmet_threats):
+        delay = 0.0
     score = (
         float(weights.get("fit", 0.2)) * fit
         + float(weights.get("threat", 0.2)) * threat
@@ -830,6 +864,19 @@ def _score_item(
         + float(weights.get("plan", 0.15)) * plan_score
         - float(weights.get("delay", 0.05)) * delay
     )
+    baseline_score = 0.0
+    if stats and stats.get("phases"):
+        baseline_score = baseline_fit(item, stats, opendota_phase(state.get("clock_time")), pack)
+        score += 0.42 * baseline_score
+        if not hero_bought(stats, item["key"]) and not _answers_defining(tags, unmet_threats):
+            score -= 0.4
+        usual = usual_finished(stats, opendota_phase(state.get("clock_time")), owned)
+        defining_open = any(unmet_threats.get(tag, 0) > 0 for tag in DEFINING_THREATS)
+        answers_defining = _answers_defining(tags, unmet_threats)
+        if usual and item["key"] == usual and not (defining_open and not answers_defining):
+            score += 0.38
+        if defining_open and answers_defining:
+            score += 0.7
     # Cheap useful items beat ideal ones when gold is low.
     gold = state.get("gold")
     cost = item.get("cost") or 0
@@ -882,6 +929,7 @@ def _score_item(
             "timing": round(timing, 4),
             "plan": round(plan_score, 4),
             "delay": round(delay, 4),
+            "baseline": round(baseline_score, 4),
         },
     }
 
@@ -918,7 +966,15 @@ def _fit(
             clock = state.get("clock_time") or 0
             if first and key == first and clock < 1500:
                 score = max(score, 0.95)
-    if stats:
+    if stats and stats.get("phases"):
+        phase = opendota_phase(state.get("clock_time"))
+        usual = baseline_fit(item, stats, phase, pack)
+        score = 0.35 * score + 0.65 * usual
+        if role in {1, 2, 3} and usual >= 0.7:
+            score = max(score, 0.88)
+        if role in {4, 5} and key in {"blink", "black_king_bar"} and usual < 0.35:
+            score = min(score, 0.4)
+    elif stats:
         popularity = stats.get("popularity") or {}
         sample = int(stats.get("sample") or 0)
         raw = float(popularity.get(str(item.get("id")), 0.0) or 0.0)
@@ -1038,6 +1094,7 @@ def _delay_cost(
     role_pack: dict[str, Any],
     owned: set[str],
     pack: PatchPack,
+    stats: dict[str, Any] | None = None,
 ) -> float:
     gold = state.get("gold")
     if not isinstance(gold, int):
@@ -1048,6 +1105,8 @@ def _delay_cost(
         notes = load_hero_notes(str(hero.get("slug") or ""))
         if notes:
             first = _alias_item(str(notes.get("first_big_item") or ""))
+    if not first and stats and stats.get("phases"):
+        first = usual_finished(stats, opendota_phase(state.get("clock_time")), owned)
     if not first:
         cores = role_pack.get("core_items") or []
         first = cores[1] if len(cores) > 1 else (cores[0] if cores else None)
@@ -1181,6 +1240,8 @@ def _explain(
     assigned: dict[str, dict[str, Any]],
     role: int | None,
     plan: dict[str, Any],
+    stats: dict[str, Any] | None = None,
+    owned: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     why: list[dict[str, Any]] = []
     against: list[dict[str, Any]] = []
@@ -1194,6 +1255,10 @@ def _explain(
             }
         )
         return why, against, alternatives
+
+    baseline_line = _baseline_why(chosen, stats, state, pack, owned or set())
+    if baseline_line:
+        why.append(baseline_line)
 
     covers = chosen.get("covers") or []
     stun_heroes = [
@@ -1313,7 +1378,91 @@ def _explain(
                     "ref": "close_call",
                 }
             )
-    return why[:6], against, alternatives
+    return why[:7], against, alternatives
+
+
+def _answers_defining(tags: list[str], threats: dict[str, float]) -> bool:
+    for tag, value in threats.items():
+        if tag not in DEFINING_THREATS or value <= 0:
+            continue
+        if any(answer in tags for answer in ANSWERS.get(tag, ())):
+            return True
+    return False
+
+
+def _baseline_summary(
+    stats: dict[str, Any] | None,
+    state: dict[str, Any],
+    owned: set[str],
+    chosen: dict[str, Any],
+    pack: PatchPack,
+) -> dict[str, Any] | None:
+    if not stats or not stats.get("phases"):
+        return None
+    phase = opendota_phase(state.get("clock_time"))
+    usual = usual_finished(stats, phase, owned)
+    chosen_key = chosen.get("key")
+    adjusted = bool(usual and chosen_key and chosen_key != usual)
+    usual_item = pack.item(usual) if usual else None
+    return {
+        "source": stats.get("source"),
+        "page": stats.get("page"),
+        "patch": stats.get("patch"),
+        "origin": stats.get("origin"),
+        "phase": phase,
+        "hero": stats.get("hero"),
+        "usual_item": usual,
+        "usual_display": None
+        if not isinstance(usual_item, dict)
+        else usual_item.get("localized_name"),
+        "adjusted": adjusted,
+        "stale": bool(stats.get("stale")),
+        "limits": list(stats.get("limits") or []),
+    }
+
+
+def _baseline_why(
+    chosen: dict[str, Any],
+    stats: dict[str, Any] | None,
+    state: dict[str, Any],
+    pack: PatchPack,
+    owned: set[str],
+) -> dict[str, Any] | None:
+    if not stats or not stats.get("phases") or chosen.get("keep_gold"):
+        return None
+    phase = opendota_phase(state.get("clock_time"))
+    usual = usual_finished(stats, phase, owned)
+    hero = stats.get("hero") or "This hero"
+    chosen_key = chosen.get("key")
+    chosen_name = chosen.get("display") or chosen_key
+    if usual and chosen_key == usual:
+        return {
+            "text": (
+                f"{hero} usually buys {chosen_name} in the {phase} game. "
+                "This pick follows that OpenDota hero baseline."
+            ),
+            "fact": DERIVED,
+            "ref": "baseline",
+        }
+    if usual:
+        usual_item = pack.item(usual)
+        usual_name = usual_item["localized_name"] if isinstance(usual_item, dict) else usual
+        return {
+            "text": (
+                f"Live adjustment: {hero} usually buys {usual_name} in the {phase} game. "
+                f"{chosen_name} is preferred for this role, lineup, inventory or clock."
+            ),
+            "fact": DERIVED,
+            "ref": "live_adjustment",
+        }
+    return {
+        "text": (
+            f"No remaining OpenDota {phase}-game baseline item for {hero}. "
+            "This pick is a live adjustment."
+        ),
+        "fact": DERIVED,
+        "ref": "live_adjustment",
+    }
 
 
 def _rec_id(state: dict[str, Any], chosen: dict[str, Any]) -> str:

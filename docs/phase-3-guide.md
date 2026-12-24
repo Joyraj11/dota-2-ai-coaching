@@ -39,6 +39,8 @@ It prints `Dashboard: http://127.0.0.1:47630/`.
 
 Pass: role guesses are visible and a correction stays, item advice is readable, enemy item taps are marked entered, and unknown enemy items are stated until you enter them.
 
+Earthshaker mid check: play Earthshaker, choose position 2. After Boots, Bottle, Soul Ring and Magic Wand, around 12 minutes, the next item should be Blink Dagger. The reasons should say that Earthshaker usually buys Blink Dagger in the mid game. Orb of Corrosion should not appear. If Phantom Assassin is on the enemy team and you enter Butterfly, the advice may leave the usual buy and name an accuracy item.
+
 ## Check 2. Phone stays off
 
 With the coach running, do not pass `--phone`. A phone on the same Wi-Fi must not open the dashboard.
