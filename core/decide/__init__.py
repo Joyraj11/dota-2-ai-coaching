@@ -1,7 +1,5 @@
-"""Decision Intelligence Engine. Only this package produces recommendations."""
+"""Decision Intelligence Engine. Only this package produces recommendations.
 
-from core.decide.arbiter import decide
-from core.decide.context import DecisionContext, build_context
-from core.decide.engine import DecisionEngine
-
-__all__ = ["DecisionContext", "DecisionEngine", "build_context", "decide"]
+Import the engine from `core.decide.engine`. This module stays light so that
+`core.attention`, which reads the decide contracts, can load first.
+"""
