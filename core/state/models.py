@@ -92,6 +92,9 @@ class MatchState:
     game_time: int | None = None
     daytime: bool | None = None
     win_team: str | None = None
+    # Kill score is public: both teams see it on the top bar.
+    radiant_score: int | None = None
+    dire_score: int | None = None
     team: str | None = None
     team_slot: int | None = None
     hero_id: int | None = None
@@ -159,6 +162,8 @@ class MatchState:
             "game_time": self.game_time,
             "daytime": self.daytime,
             "win_team": self.win_team,
+            "radiant_score": self.radiant_score,
+            "dire_score": self.dire_score,
             "team": self.team,
             "team_slot": self.team_slot,
             "hero_id": self.hero_id,

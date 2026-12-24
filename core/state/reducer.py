@@ -284,6 +284,9 @@ def _apply_observed(state: MatchState, data: dict[str, Any]) -> None:
         state.game_time = game_map.get("game_time")
         state.daytime = game_map.get("daytime") if "daytime" in game_map else None
         state.win_team = game_map.get("win_team")
+        for side in ("radiant", "dire"):
+            score = game_map.get(f"{side}_score")
+            setattr(state, f"{side}_score", score if isinstance(score, int) else None)
         if "paused" in game_map and isinstance(game_map["paused"], bool):
             state.paused = game_map["paused"]
 
