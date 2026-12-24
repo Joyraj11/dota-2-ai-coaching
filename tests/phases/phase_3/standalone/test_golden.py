@@ -398,6 +398,43 @@ def scenario_state(case_id: str) -> dict:
             clock_time=366,
             items=empty_items("boots"),
         )
+    if case_id == "g42":
+        return state(
+            hero_name="npc_dota_hero_earthshaker",
+            team_slot=0,
+            entered_role=2,
+            gold=980,
+            gpm=320,
+            clock_time=11 * 60 + 51,
+            items=empty_items("boots", "bottle", "soul_ring", "magic_wand"),
+            entered_heroes=lineup(
+                radiant=(
+                    "npc_dota_hero_earthshaker",
+                    "npc_dota_hero_zuus",
+                    "npc_dota_hero_phantom_assassin",
+                    "npc_dota_hero_jakiro",
+                    "npc_dota_hero_lich",
+                ),
+                dire=(
+                    "npc_dota_hero_bane",
+                    "npc_dota_hero_sven",
+                    "npc_dota_hero_bristleback",
+                    "npc_dota_hero_nevermore",
+                    "npc_dota_hero_crystal_maiden",
+                ),
+            ),
+            entered_roles={
+                "radiant_1": 2,
+                "radiant_2": 5,
+                "radiant_3": 3,
+                "radiant_4": 1,
+                "radiant_5": 4,
+                "dire_1": 2,
+                "dire_2": 4,
+                "dire_3": 1,
+                "dire_4": 3,
+            },
+        )
     return state()
 
 

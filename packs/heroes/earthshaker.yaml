@@ -1,0 +1,8 @@
+hero: earthshaker
+core_items: [blink, black_king_bar]
+first_big_item: blink
+notes: >
+  Earthshaker starts fights with Blink Dagger on every role. After Blink,
+  Black King Bar is the usual next fight item. Orb of Corrosion is not an
+  Earthshaker item on any role.
+vetoes: [orb_of_corrosion]

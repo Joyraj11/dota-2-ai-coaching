@@ -14,7 +14,7 @@ from core.knowledge.pack import PatchPack, UnknownRecord
 from core.state.models import ASSUMED, DERIVED, ENTERED, OBSERVED
 from core.stats.store import shrink
 
-RULES_VERSION = "items-1.0"
+RULES_VERSION = "items-1.1"
 RECOMMENDATION_SCHEMA = 1
 
 # Threat tag -> item capability tags that answer it.
@@ -863,6 +863,15 @@ def _score_item(
             score += 0.35
         if item["key"] == "black_king_bar":
             score -= 0.25
+    # A hero whose first big item is Blink still wants it before cheap counters
+    # and boot upgrades. Position 2 otherwise ranks Orb of Corrosion above Blink.
+    if not has_blink and clock >= 480 and item["key"] == "blink":
+        hero = pack.hero(state.get("hero_name") or state.get("hero_id"))
+        if isinstance(hero, dict):
+            notes = load_hero_notes(str(hero.get("slug") or ""))
+            first = _alias_item(str((notes or {}).get("first_big_item") or ""))
+            if first == "blink":
+                score += 0.35
     if role == 3 and unmet_team.get("heal_reduction", 0) >= 2 and has_blink:
         if "heal_reduction" in tags:
             score += 0.3

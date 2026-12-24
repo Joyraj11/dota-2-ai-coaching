@@ -273,3 +273,117 @@ def test_p3_a_tiny_pack_owned_mkb_not_recommended(tiny_pack):
 def test_current_pack_still_loads():
     pack = load_pack("7.42a")
     assert pack.item("black_king_bar")["cost"] == 4050
+
+
+def _earthshaker_retest(**overrides):
+    data = dict(
+        hero_name="npc_dota_hero_earthshaker",
+        team_slot=0,
+        entered_role=2,
+        gold=980,
+        gpm=320,
+        clock_time=11 * 60 + 51,
+        items=empty_items("boots", "bottle", "soul_ring", "magic_wand"),
+        entered_heroes=lineup(
+            radiant=(
+                "npc_dota_hero_earthshaker",
+                "npc_dota_hero_zuus",
+                "npc_dota_hero_phantom_assassin",
+                "npc_dota_hero_jakiro",
+                "npc_dota_hero_lich",
+            ),
+            dire=(
+                "npc_dota_hero_bane",
+                "npc_dota_hero_sven",
+                "npc_dota_hero_bristleback",
+                "npc_dota_hero_nevermore",
+                "npc_dota_hero_crystal_maiden",
+            ),
+        ),
+        entered_roles={
+            "radiant_1": 2,
+            "radiant_2": 5,
+            "radiant_3": 3,
+            "radiant_4": 1,
+            "radiant_5": 4,
+            "dire_1": 2,
+            "dire_2": 4,
+            "dire_3": 1,
+            "dire_4": 3,
+        },
+        entered_items=[],
+    )
+    data.update(overrides)
+    return state(**data)
+
+
+def test_earthshaker_retest_recommends_blink_not_orb(pack):
+    rec = recommend(_earthshaker_retest(), pack)
+    assert rec["action"]["item"] == "blink"
+    assert rec["role"] == 2
+    why = " ".join(row["text"] for row in rec["why"])
+    assert "position 2" in why.lower()
+    faster = recommend(_earthshaker_retest(gpm=480), pack)
+    assert faster["action"]["item"] == "blink"
+
+
+def test_earthshaker_never_recommended_orb_of_corrosion(pack):
+    inventories = (
+        (180, 600, ("boots",)),
+        (400, 900, ("boots", "bottle")),
+        (11 * 60 + 51, 980, ("boots", "bottle", "soul_ring", "magic_wand")),
+        (1200, 2500, ("power_treads", "blink")),
+        (1800, 3000, ("power_treads", "blink", "black_king_bar")),
+    )
+    for role in range(1, 6):
+        for clock, gold, owned in inventories:
+            rec = recommend(
+                _earthshaker_retest(
+                    entered_role=role,
+                    clock_time=clock,
+                    gold=gold,
+                    items=empty_items(*owned),
+                    gpm=400,
+                ),
+                pack,
+            )
+            assert rec["action"]["item"] != "orb_of_corrosion"
+            assert "item_orb_of_corrosion" in rec["vetoed"]
+
+
+def test_earthshaker_after_blink_moves_on(pack):
+    rec = recommend(
+        _earthshaker_retest(
+            items=empty_items("boots", "bottle", "soul_ring", "magic_wand", "blink"),
+            gold=1500,
+            gpm=400,
+        ),
+        pack,
+    )
+    assert rec["action"]["item"] != "blink"
+    assert rec["action"]["item"] != "orb_of_corrosion"
+
+
+def test_axe_can_still_buy_heal_reduction_against_sustain(pack):
+    rec = recommend(scenario_state_g05(), pack)
+    assert rec["action"]["item"] in {
+        "spirit_vessel",
+        "shivas_guard",
+        "skadi",
+        "orb_of_corrosion",
+    }
+
+
+def scenario_state_g05():
+    heroes = lineup()
+    heroes["dire_1"] = "npc_dota_hero_huskar"
+    heroes["dire_3"] = "npc_dota_hero_alchemist"
+    return state(
+        hero_name="npc_dota_hero_axe",
+        team_slot=2,
+        entered_role=3,
+        gold=2800,
+        clock_time=1100,
+        items=empty_items("phase_boots", "blink"),
+        entered_heroes=heroes,
+    )

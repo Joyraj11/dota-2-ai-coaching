@@ -336,5 +336,13 @@
     "acceptable": ["bottle", "blink", "power_treads", "magic_wand", "null_talisman"],
     "forbidden": ["glimmer_cape", "dust", "pavise", "ghost", "force_staff"],
     "reason": "A mid Earthshaker buys tempo items, not hard-support saves."
+  },
+  {
+    "id": "g42",
+    "title": "Position 2 Earthshaker at 11:51 with laning items done",
+    "role": 2,
+    "acceptable": ["blink"],
+    "forbidden": ["orb_of_corrosion", "glimmer_cape", "dust", "pavise"],
+    "reason": "Earthshaker never buys Orb of Corrosion. After laning items, Blink is next."
   }
 ]
