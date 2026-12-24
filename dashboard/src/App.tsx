@@ -197,12 +197,24 @@ function Recommendation({ payload }: { payload: DashboardPayload | null }) {
           Patch data is outdated. Treat this advice as a warning.
         </p>
       )}
+      {rec.source === "missing" && (
+        <p className="warning" data-testid="model-missing">
+          Local model is not installed. Item advice stays off until Ollama and
+          the model are installed on this PC.
+        </p>
+      )}
+      {rec.pending && rec.source !== "missing" && (
+        <p className="warning" data-testid="model-pending">
+          The local model is choosing the next item. The game feed is not waiting.
+        </p>
+      )}
       <p className="headline" data-testid="rec-headline">
         {rec.headline || "No item recommendation yet"}
       </p>
       <p data-testid="rec-strength">
         Strength: {rec.strength || "unknown"}
         {rec.eta_text ? ` · ${rec.eta_text}` : ""}
+        {rec.model ? ` · ${rec.model}` : ""}
       </p>
       {rec.component_next && (
         <p>Next component: {rec.component_next.split("_").join(" ")}</p>

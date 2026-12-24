@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from core.dashboard import dashboard_payload
+from core.items.advisor import MissingAdvisor
 from core.knowledge.pack import PatchPack, load_pack
 from core.pipeline import Pipeline
 
@@ -39,6 +40,7 @@ def create_app(
     pairing_code: str | None = None,
     pack_outdated: bool = False,
     baseline_store: Any | None = None,
+    item_advisor: Any | None = None,
 ) -> FastAPI:
     if not token:
         raise ValueError("a token is required")
@@ -54,6 +56,9 @@ def create_app(
         finally:
             ticker.stop()
             pipeline.close()
+            closer = getattr(app.state.item_advisor, "close", None)
+            if callable(closer):
+                closer()
 
     app = FastAPI(title="Dota 2 AI coach", version="0.3.0", lifespan=lifespan)
     app.state.pipeline = pipeline
@@ -70,6 +75,7 @@ def create_app(
     app.state.previous_recommendation = None
     app.state.previous_state = None
     app.state.baseline_store = baseline_store
+    app.state.item_advisor = item_advisor or MissingAdvisor()
 
     def allowed_hosts() -> set[str]:
         names = {
@@ -166,6 +172,7 @@ def create_app(
             previous_state=app.state.previous_state,
             pack_outdated=bool(app.state.pack_outdated),
             stats=stats,
+            advisor=app.state.item_advisor,
         )
         app.state.previous_recommendation = payload.get("recommendation")
         app.state.previous_state = state

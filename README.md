@@ -9,6 +9,7 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 | [`docs/phase-0-guide.md`](docs/phase-0-guide.md) | Phase 0 capture kit, still used to set up GSI |
 | [`docs/phase-2-guide.md`](docs/phase-2-guide.md) | How to try the dashboard in a bot game |
 | [`docs/phase-3-guide.md`](docs/phase-3-guide.md) | How to try item advice in a bot game |
+| [`docs/local-model-windows.md`](docs/local-model-windows.md) | Install Ollama and `qwen2.5:7b` on Windows |
 | `capture.cmd` | Phase 0 set up, record, check, report |
 | [`policy.yaml`](policy.yaml) | What may be stored, field by field |
 | `core/` | Receiver, filter, recorder, replayer, reducer, knowledge, statistics, timers, item engine, API |
@@ -23,13 +24,13 @@ A coach for Dota 2 that will explain what to buy, how to win and what to improve
 
 ## Run the coach
 
-After `.\capture setup` and a Dota restart:
+Install the local model first: [`docs/local-model-windows.md`](docs/local-model-windows.md). After `.\capture setup` and a Dota restart:
 
 ```text
 python -m core
 ```
 
-It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboard. Heroes, role and mode are entered on the confirm screen, because the draft block is empty. Role guesses for the other heroes are shown there and can be corrected. Phone access is off. `--phone` turns it on and prints a pairing code. The GSI route stays on localhost.
+It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboard. Heroes, role and mode are entered on the confirm screen, because the draft block is empty. Role guesses for the other heroes are shown there and can be corrected. The next item is picked by the local model. If that model is not installed, the dashboard says so and does not fall back to scoring rules. Phone access is off. `--phone` turns it on and prints a pairing code. The GSI route stays on localhost.
 
 ## Fair play
 

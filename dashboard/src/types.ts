@@ -48,6 +48,10 @@ export type DashboardPayload = {
     component_next?: string | null;
     outdated_warning?: boolean;
     action?: { type: string; item: string | null };
+    source?: string;
+    model?: string;
+    model_ready?: boolean;
+    pending?: boolean;
   };
   enemy_items?: {
     note?: string;

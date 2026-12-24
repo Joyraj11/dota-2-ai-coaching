@@ -58,6 +58,10 @@ header h1 {
   border-color: #9b2226;
 }
 
+.panel.recommendation:has([data-testid="model-missing"]) {
+  border-color: #9b2226;
+}
+
 dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

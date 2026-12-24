@@ -15,7 +15,9 @@ def test_readable_slot_names_and_recommendation(pack):
     rec = payload["recommendation"]
     assert rec["headline"]
     assert rec["why"]
-    assert rec["strength"] in {"strong", "moderate", "close call"}
+    assert rec["source"] == "missing"
+    assert rec["headline"] == "Local model is not installed"
+    assert rec["action"]["item"] is None
     assert payload["blueprint"]["stub"] is True
     slots = payload["confirm"]["slots"]
     assert all(slot.get("role") in {1, 2, 3, 4, 5} for slot in slots)

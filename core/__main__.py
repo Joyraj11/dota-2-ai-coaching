@@ -10,6 +10,7 @@ import uvicorn
 from capture_kit.gsi_config import DEFAULT_PORT, kit_home, load_settings
 
 from core.api.app import ADDRESS, create_app
+from core.items.advisor import ItemAdvisor
 from core.pipeline import Pipeline
 from core.stats.baseline import BaselineStore
 
@@ -39,6 +40,7 @@ def main() -> int:
         port=port,
         phone=args.phone,
         baseline_store=baselines,
+        item_advisor=ItemAdvisor(),
     )
     bind = "0.0.0.0" if args.phone else ADDRESS  # noqa: S104
     if args.phone:

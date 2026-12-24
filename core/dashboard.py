@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.items.advisor import MissingAdvisor
 from core.items.blueprint_stub import fixed_blueprint
-from core.items.engine import enemy_item_buttons, hold_if_unchanged, recommend
+from core.items.engine import enemy_item_buttons, hold_if_unchanged
 from core.items.roles import assign_roles
 from core.items.slots import slot_label
 from core.knowledge.pack import PatchPack, UnknownRecord
@@ -40,6 +41,7 @@ def dashboard_payload(
     previous_state: dict[str, Any] | None = None,
     pack_outdated: bool = False,
     stats: dict[str, Any] | None = None,
+    advisor: Any | None = None,
 ) -> dict[str, Any]:
     data = state.to_dict() if isinstance(state, MatchState) else dict(state)
     if pack_outdated:
@@ -58,10 +60,17 @@ def dashboard_payload(
         role=data.get("entered_role"),
         game_time=data.get("clock_time"),
     )
-    recommendation = recommend(data, pack, blueprint=blueprint, stats=stats)
-    recommendation = hold_if_unchanged(
-        previous_recommendation, recommendation, data, previous_state
-    )
+    picker = advisor or MissingAdvisor()
+    recommendation = picker.current(data, pack, stats)
+    if (
+        previous_recommendation
+        and previous_recommendation.get("source") == "local_model"
+        and recommendation.get("source") == "local_model"
+        and not recommendation.get("pending")
+    ):
+        recommendation = hold_if_unchanged(
+            previous_recommendation, recommendation, data, previous_state
+        )
     enemies = enemy_item_panel(data, pack)
     view = "normal"
     if backend != "up":

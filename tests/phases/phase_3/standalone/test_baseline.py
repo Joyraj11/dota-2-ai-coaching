@@ -251,6 +251,8 @@ def test_dashboard_uses_supplied_baseline(pack):
     stats = earthshaker_stats(pack)
     payload = dashboard_payload(retest_state(), pack, stats=stats)
     rec = payload["recommendation"]
-    assert rec["action"]["item"] == "blink"
-    assert rec["baseline"]["source"].startswith("https://api.opendota.com/api/")
-    assert rec["why"][0]["ref"] == "baseline"
+    # Live advice is the local model, not the scoring engine. Without the model
+    # the dashboard says so and does not pick Blink from the old rules.
+    assert rec["source"] == "missing"
+    assert rec["action"]["item"] is None
+    assert rec["headline"] == "Local model is not installed"
