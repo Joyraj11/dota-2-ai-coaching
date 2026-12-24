@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from core.blueprint.engine import build_blueprint
+from core.blueprint.hero import hero_guide
 from core.blueprint.live import BlueprintTracker
 from core.blueprint.stub import fixed_blueprint
 from core.decide.engine import DecisionEngine
@@ -153,10 +154,27 @@ def blueprint_for(
             hero=data.get("hero_name"),
             role=data.get("entered_role"),
             game_time=data.get("clock_time"),
+            guide=hero_guide(data, pack),
         )
     if tracker is not None:
-        return tracker.update(data, events or [], roles=roles)
-    return build_blueprint(data, pack, cached_draft_pack(pack.patch), roles=roles)
+        plan = tracker.update(data, events or [], roles=roles)
+    else:
+        plan = build_blueprint(data, pack, cached_draft_pack(pack.patch), roles=roles)
+    return with_fresh_guide(plan, data, pack)
+
+
+def with_fresh_guide(plan: dict[str, Any], data: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
+    """The hero guide follows every purchase and phase change, between plan revisions."""
+    guide = hero_guide(data, pack)
+    if not guide:
+        return plan
+    return {
+        **plan,
+        "your_job_now": guide["job"] or plan.get("your_job_now"),
+        "power_spike": guide["next_spike_text"] or plan.get("power_spike"),
+        "next_item": guide["next_item_text"],
+        "hero_guide": guide,
+    }
 
 
 def _shown_unknown(state: dict[str, Any]) -> bool:

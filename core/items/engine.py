@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.items.roles import assign_roles, load_hero_notes, load_role_pack
+from core.items.roles import assign_roles, load_hero_notes, load_hero_reference, load_role_pack
 from core.knowledge.pack import PatchPack, UnknownRecord
 from core.state.models import ASSUMED, DERIVED, ENTERED, OBSERVED
 from core.stats.store import shrink
@@ -276,6 +276,9 @@ def recommend(
         role,
         plan,
     )
+    upcoming = _hero_path(data, pack, owned)
+    if upcoming and chosen.get("key") == upcoming[0]:
+        why = [_path_reason(data, pack, upcoming[0]), *why]
     action_type = "keep_gold" if chosen.get("keep_gold") else "buy_next"
     item_key = None if chosen.get("keep_gold") else _key(chosen.get("name"))
     headline = (
@@ -459,11 +462,30 @@ def _inventory_full(state: dict[str, Any]) -> bool:
     if not isinstance(raw, dict):
         return False
     filled = 0
+    clock = state.get("clock_time") or 0
     for index in range(6):
         entry = raw.get(f"slot{index}")
-        if isinstance(entry, dict) and entry.get("name") not in (None, "empty"):
-            filled += 1
+        if not isinstance(entry, dict) or entry.get("name") in (None, "empty"):
+            continue
+        # After the laning stage, early items are sold or moved to the backpack.
+        if clock >= SELL_AFTER_SECONDS and str(entry["name"]) in SELLABLE:
+            continue
+        filled += 1
     return filled >= 6
+
+
+SELL_AFTER_SECONDS = 900
+SELLABLE = {
+    "item_quelling_blade",
+    "item_faerie_fire",
+    "item_tango",
+    "item_flask",
+    "item_clarity",
+    "item_branches",
+    "item_magic_stick",
+    "item_enchanted_mango",
+    "item_orb_of_venom",
+}
 
 
 def _measure_threats(
@@ -708,7 +730,7 @@ def _candidates(
     if isinstance(hero, dict):
         notes = load_hero_notes(str(hero.get("slug") or ""))
         if notes:
-            for key in notes.get("core_items") or []:
+            for key in list(notes.get("core_items") or []) + list(notes.get("build_path") or []):
                 wanted.add(_item_name(_alias_item(str(key))))
             if notes.get("first_big_item"):
                 wanted.add(_item_name(_alias_item(str(notes["first_big_item"]))))
@@ -721,6 +743,10 @@ def _candidates(
                     wanted.add(name)
     clock = state.get("clock_time") or 0
     gold = state.get("gold")
+    # The hero's next build item stays a candidate even when gold is low: it is what
+    # the player is saving for.
+    upcoming = _hero_path(state, pack, owned)
+    next_build = upcoming[0] if upcoming and clock >= PATH_FROM_SECONDS else None
     rows = []
     for name in sorted(wanted):
         item = pack.item(name)
@@ -736,7 +762,7 @@ def _candidates(
         # Early and poor games stay on cheap items unless a counter is urgent.
         if clock < 480 and cost > 2200 and item["name"] not in owned:
             continue
-        if isinstance(gold, int) and gold < 400 and cost > 900:
+        if isinstance(gold, int) and gold < 400 and cost > 900 and item["key"] != next_build:
             continue
         if clock >= 600 and cost < 600 and item["name"] not in SUPPORT_CHEAP:
             continue
@@ -745,6 +771,84 @@ def _candidates(
         rows.append(item)
     _ = notes
     return rows
+
+
+BAND_ATTRIBUTE = {"bracer": "str", "wraith_band": "agi", "null_talisman": "int"}
+BOOTS = {"boots", "power_treads", "phase_boots", "arcane_boots", "travel_boots", "travel_boots_2"}
+
+
+PATH_BONUS = 0.4
+PATH_FROM_SECONDS = 300
+
+
+PATH_STALE_SECONDS = 120
+
+
+def _hero_path(state: dict[str, Any], pack: PatchPack, owned: set[str]) -> list[str]:
+    """The hero's build path still ahead: not owned, and not long past its usual time.
+
+    An item is dropped once the clock passes the reference p75 time plus two minutes:
+    by then the game has moved on and the normal scoring decides.
+    """
+    hero = pack.hero(state.get("hero_name") or state.get("hero_id"))
+    if not isinstance(hero, dict):
+        return []
+    slug = str(hero.get("slug") or "")
+    notes = load_hero_notes(slug)
+    path = [_alias_item(str(entry)) for entry in ((notes or {}).get("build_path") or [])]
+    upcoming = _path_upcoming(path, owned, pack) if path else []
+    reference = load_hero_reference(slug) or {}
+    clock = state.get("clock_time") or 0
+    out = []
+    for key in upcoming:
+        timing = ((reference.get("items") or {}).get(key) or {}).get("time") or {}
+        if timing and clock > float(timing["p75"]) + PATH_STALE_SECONDS:
+            continue
+        out.append(key)
+    return out
+
+
+def _first_core(state: dict[str, Any], pack: PatchPack) -> str | None:
+    """The first item of the hero's build path after boots."""
+    hero = pack.hero(state.get("hero_name") or state.get("hero_id"))
+    if not isinstance(hero, dict):
+        return None
+    notes = load_hero_notes(str(hero.get("slug") or "")) or {}
+    for entry in notes.get("build_path") or []:
+        item = pack.item(_alias_item(str(entry)))
+        if isinstance(item, dict) and item["key"] not in BOOTS:
+            return str(item["key"])
+    return None
+
+
+def _path_reason(state: dict[str, Any], pack: PatchPack, key: str) -> dict[str, Any]:
+    # Imported here: core.blueprint imports core.items, so a top-level import would cycle.
+    from core.blueprint.hero import clock_text, hero_guide
+
+    hero = pack.hero(state.get("hero_name") or state.get("hero_id"))
+    name = hero.get("localized_name") if isinstance(hero, dict) else "this hero"
+    text = f"Next in {name}'s usual build"
+    guide = hero_guide(state, pack) or {}
+    timing = guide.get("next_item_timing") if guide.get("next_item") == key else None
+    if timing:
+        text += f"; pros finish it at about {clock_text(timing['median'])}"
+    return {"text": text, "fact": ASSUMED, "ref": "packs.heroes.build_path"}
+
+
+def _path_upcoming(path: list[str], owned: set[str], pack: PatchPack) -> list[str]:
+    """Build-path item keys not yet owned, in order. Any upgraded boots count as boots."""
+    out = []
+    for entry in path:
+        item = pack.item(entry)
+        if isinstance(item, UnknownRecord):
+            continue
+        key = str(item["key"])
+        if key in owned or item["name"] in owned:
+            continue
+        if key in BOOTS and owned & BOOTS:
+            continue
+        out.append(key)
+    return out
 
 
 def _alias_item(key: str) -> str:
@@ -855,12 +959,17 @@ def _score_item(
         + float(weights.get("plan", 0.15)) * plan_score
         - float(weights.get("delay", 0.05)) * delay
     )
-    # Cheap useful items beat ideal ones when gold is low.
+    # Cheap useful items beat ideal ones when gold is low, unless the hero has a build
+    # path: then low gold means "save for the next build item", not "buy a trinket".
     gold = state.get("gold")
     cost = item.get("cost") or 0
-    if isinstance(gold, int) and gold < 900 and cost <= gold + 200:
+    clock = state.get("clock_time") or 0
+    upcoming = _hero_path(state, pack, owned)
+    side_item = bool(upcoming) and clock >= PATH_FROM_SECONDS and item["key"] not in upcoming
+    if isinstance(gold, int) and gold < 900 and cost <= gold + 200 and not side_item:
         score += 0.12
-    if isinstance(gold, int) and gold < 600 and cost > gold + 400:
+    next_build = bool(upcoming) and clock >= PATH_FROM_SECONDS and item["key"] == upcoming[0]
+    if isinstance(gold, int) and gold < 600 and cost > gold + 400 and not next_build:
         score -= 0.25
     gpm = state.get("gpm")
     if isinstance(gold, int) and gpm:
@@ -868,9 +977,18 @@ def _score_item(
         eta = remain / (float(gpm) / 60.0)
         if eta > 480:
             score -= 0.35
-    if isinstance(gold, int) and gold < 500:
+    if isinstance(gold, int) and gold < 500 and not side_item:
         score += max(0.0, 0.2 - cost / 4000.0)
-    clock = state.get("clock_time") or 0
+    # The hero's usual build order is a strong prior once the lane settles (assumed
+    # knowledge from the hero pack). Counters for real threats can still beat it.
+    # Only the first core item after the lane gets the bonus, while it is on time. Later
+    # build items rely on fit, so counters still win mid game. Small side items that
+    # are not in the build lose a little: they delay the next core item.
+    if upcoming and clock >= PATH_FROM_SECONDS:
+        if item["key"] == upcoming[0] == _first_core(state, pack):
+            score += PATH_BONUS
+        elif cost < 1000 and item["key"] not in BOOTS and item["key"] not in upcoming:
+            score -= 0.15
     has_blink = "blink" in owned or "item_blink" in owned
     if (
         role in {4, 5}
@@ -941,8 +1059,18 @@ def _fit(
                 score = max(score, 0.9)
             first = _alias_item(str(notes.get("first_big_item") or ""))
             clock = state.get("clock_time") or 0
-            if first and key == first and clock < 1500:
+            if notes.get("build_path"):
+                # The hero's usual order: the first item not yet owned leads.
+                upcoming = _hero_path(state, pack, _owned_keys(state, pack))
+                if upcoming and key == upcoming[0]:
+                    score = max(score, 0.97)
+                elif key in upcoming[1:3]:
+                    score = max(score, 0.85)
+            elif first and key == first and clock < 1500:
                 score = max(score, 0.95)
+    band = BAND_ATTRIBUTE.get(key)
+    if band and isinstance(hero, dict) and hero.get("primary_attr") not in {band, "all"}:
+        return 0.1  # a stat band for another attribute
     if stats:
         popularity = stats.get("popularity") or {}
         sample = int(stats.get("sample") or 0)
@@ -951,8 +1079,10 @@ def _fit(
         shrunk = shrink(min(1.0, raw), sample, prior=0.35, strength=20)
         score = 0.6 * score + 0.4 * shrunk
     clock = state.get("clock_time") or 0
-    if clock < 480 and key in {"boots", "power_treads", "phase_boots", "magic_wand", "wraith_band"}:
+    if clock < 480 and key in {"boots", "power_treads", "phase_boots", "magic_wand"}:
         score = max(score, 0.8)
+    if clock < 480 and band:
+        score = max(score, 0.7)
     return max(0.0, min(1.0, score))
 
 
@@ -1073,6 +1203,9 @@ def _delay_cost(
         notes = load_hero_notes(str(hero.get("slug") or ""))
         if notes:
             first = _alias_item(str(notes.get("first_big_item") or ""))
+            upcoming = _hero_path(state, pack, owned)
+            if upcoming:
+                first = upcoming[0]
     if not first:
         cores = role_pack.get("core_items") or []
         first = cores[1] if len(cores) > 1 else (cores[0] if cores else None)

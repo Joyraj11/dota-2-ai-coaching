@@ -25,9 +25,11 @@ def fixed_blueprint(
     role: int | None = None,
     game_time: int | None = None,
     root: Path | None = None,
+    guide: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     job_role = role if role in {1, 2, 3, 4, 5} else 1
-    job, needs = _role_default(job_role, str(root or packs_root()))
+    role_job, needs = _role_default(job_role, str(root or packs_root()))
+    job = (guide or {}).get("job") or role_job
     return {
         "schema": STUB_SCHEMA,
         "version": 1,
@@ -41,6 +43,10 @@ def fixed_blueprint(
             "deny": "Play your role and buy for the threats you can see.",
         },
         "your_job_now": job,
+        "team_job": None,
+        "power_spike": (guide or {}).get("next_spike_text"),
+        "next_item": (guide or {}).get("next_item_text"),
+        "hero_guide": guide,
         "next_window": None,
         "do_not": [],
         "backup": None,

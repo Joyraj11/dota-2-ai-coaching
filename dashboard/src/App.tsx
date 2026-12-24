@@ -247,8 +247,13 @@ function BlueprintPanel({ payload }: { payload: DashboardPayload | null }) {
     return (
       <section className="panel blueprint" data-testid="blueprint">
         <h2>Match plan</h2>
-        <p data-testid="bp-job">My job: {plan.your_job_now || "unknown"}</p>
-        <p className="unknowns">Enter both lineups to build the match plan.</p>
+        <p data-testid="bp-job">
+          My job{plan.hero_guide?.phase ? ` (${plan.hero_guide.phase} game)` : ""}:{" "}
+          {plan.your_job_now || "unknown"}
+        </p>
+        {plan.next_item && <p data-testid="bp-next-item">Next core item: {plan.next_item}</p>}
+        {plan.power_spike && <p>Next power spike: {plan.power_spike}</p>}
+        <p className="unknowns">Save both lineups on the confirm screen to build the team plan.</p>
       </section>
     );
   }
@@ -270,11 +275,23 @@ function BlueprintPanel({ payload }: { payload: DashboardPayload | null }) {
           <dd data-testid="bp-theirs">{plan.they_win_by?.name || "unknown"}</dd>
         </div>
         <div>
-          <dt>My job now</dt>
+          <dt>My job now{plan.hero_guide?.phase ? ` (${plan.hero_guide.phase} game)` : ""}</dt>
           <dd data-testid="bp-job">{plan.your_job_now || "unknown"}</dd>
         </div>
+        {plan.team_job && plan.team_job !== plan.your_job_now && (
+          <div>
+            <dt>In this team plan</dt>
+            <dd data-testid="bp-team-job">{plan.team_job}</dd>
+          </div>
+        )}
+        {plan.next_item && (
+          <div>
+            <dt>Next core item</dt>
+            <dd data-testid="bp-next-item">{plan.next_item}</dd>
+          </div>
+        )}
         <div>
-          <dt>Power spike</dt>
+          <dt>Next power spike</dt>
           <dd>{plan.power_spike || "unknown"}</dd>
         </div>
         <div>
@@ -302,8 +319,8 @@ function BlueprintPanel({ payload }: { payload: DashboardPayload | null }) {
       <p data-testid="bp-changed">
         Confidence: {plan.confidence || "unknown"}
         {changed?.text
-          ? ` · Last changed at ${clock(changed.game_time)}: ${changed.text}`
-          : " · Not changed yet"}
+          ? ` Â· Last changed at ${clock(changed.game_time)}: ${changed.text}`
+          : " Â· Not changed yet"}
       </p>
       {(plan.assumptions || []).length > 0 && (
         <p className="unknowns">{(plan.assumptions || []).join(" ")}</p>
@@ -445,7 +462,7 @@ function Timers({ payload }: { payload: DashboardPayload | null }) {
 function Confirm({ payload }: { payload: DashboardPayload | null }) {
   const confirm = payload?.confirm;
   const [role, setRole] = useState(() => remembered(ROLE_KEY, "1"));
-  const [mode, setMode] = useState(() => remembered(MODE_KEY, ""));
+  const [mode, setMode] = useState(() => remembered(MODE_KEY, "normal"));
   const [heroes, setHeroes] = useState<Record<string, string>>({});
   const [roles, setRoles] = useState<Record<string, string>>({});
   const [corrected, setCorrected] = useState<Record<string, boolean>>({});

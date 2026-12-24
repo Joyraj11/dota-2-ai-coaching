@@ -3,6 +3,8 @@
 - At most one unprompted interruption per minute of game time.
 - No repeat of the same action unless its evidence changed.
 - Every interruption expires; expired advice is dropped, not shown late.
+- A shown message is withdrawn as soon as the engine stops proposing it (the item was
+  bought, the window closed). It is hidden, not withdrawn, while the game is paused.
 - Silent while paused, stale, spectating, or dead when the action needs you alive.
 - Every outcome is recorded with its reason.
 
@@ -31,9 +33,16 @@ class AttentionManager:
     def reset(self) -> None:
         self.__init__()  # type: ignore[misc]
 
-    def offer(self, now: dict[str, Any] | None, state: dict[str, Any]) -> dict[str, Any]:
+    def offer(
+        self,
+        now: dict[str, Any] | None,
+        state: dict[str, Any],
+        live_ids: set[str] | None = None,
+    ) -> dict[str, Any]:
+        """Offer this cycle's Now candidate. live_ids: every candidate that survived."""
         game_time = state.get("clock_time")
         self._expire(game_time)
+        self._withdraw(live_ids, game_time)
         if not now or now.get("abstain"):
             return self._record("none", (now or {}).get("reason") or "no recommendation", now)
         if state.get("paused") or state.get("stale") or state.get("spectating"):
@@ -58,9 +67,24 @@ class AttentionManager:
         return self._record("shown", "interrupts", now)
 
     def current(self, state: dict[str, Any]) -> dict[str, Any] | None:
-        """The message on the Now line, if it has not expired."""
+        """The message on the Now line, if it has not expired. Hidden while paused."""
         self._expire(state.get("clock_time"))
+        if state.get("paused"):
+            return None
         return self.active
+
+    def _withdraw(self, live_ids: set[str] | None, game_time: Any) -> None:
+        if self.active is None or live_ids is None or self.active["id"] in live_ids:
+            return
+        self.log.append(
+            {
+                "outcome": "withdrawn",
+                "id": self.active["id"],
+                "game_time": game_time,
+                "reason": "no longer applies",
+            }
+        )
+        self.active = None
 
     def _expire(self, game_time: Any) -> None:
         if self.active is None or not isinstance(game_time, int):

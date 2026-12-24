@@ -65,7 +65,8 @@ class DecisionEngine:
             previous=previous,
         )
         result = decide(ctx, self.domains())
-        outcome = self.attention.offer(result["now"], state)
+        live_ids = {row["id"] for row in result.get("candidates") or []}
+        outcome = self.attention.offer(result["now"], state, live_ids)
         result["attention"] = outcome
         result["interruption"] = self.attention.current(state)
         self.history.append(

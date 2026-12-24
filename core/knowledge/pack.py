@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,9 @@ PATCH_PACK_SCHEMA = 1
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@lru_cache(maxsize=1)
 def packs_root() -> Path:
+    """The packs folder. Cached: it is looked up on every item and hero lookup."""
     for parent in Path(__file__).resolve().parents:
         candidate = parent / "packs"
         if candidate.is_dir():

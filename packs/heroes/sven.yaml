@@ -1,15 +1,35 @@
 hero: sven
 role: 1
-core_items: [power_treads, black_king_bar, blink, daedalus, satanic]
-first_big_item: black_king_bar
+core_items: [power_treads, mask_of_madness, echo_sabre, blink, black_king_bar, daedalus, satanic]
+first_big_item: mask_of_madness
+# The usual order, from packs/reference/sven.json (40 pro games, 7.42). The item engine
+# puts the first item not yet owned on top; boots stay a choice (Phase Boots also fine).
+build_path: [power_treads, mask_of_madness, echo_sabre, blink, black_king_bar, daedalus, satanic]
+# Items that change how Sven plays. The plan names the next one as the power spike.
+spikes: [mask_of_madness, blink, black_king_bar]
 notes: >
-  Position 1 Sven wants immunity before he stands in the middle of a fight.
-  God's Strength is wasted if he is stunned through it. Blink is the usual
-  way to start that fight after Black King Bar.
-vetoes: []
+  Position 1 Sven farms fast with Great Cleave once Mask of Madness is in, joins
+  fights with Blink, and wants Black King Bar before he stands in the middle of
+  a long fight. God's Strength is wasted if he is stunned through it.
+# Job by game phase (core/phases.py). Shown on the Match plan panel as "My job now".
+phases:
+  early: >
+    Last hit and deny in the safe lane. When the wave is pushed or the lane goes
+    quiet, take the nearest jungle camps and come back for the next wave. Do not
+    leave the lane to fight before Mask of Madness.
+  mid: >
+    Clear lanes and camps fast with Great Cleave and Mask of Madness, moving toward
+    the team's next objective. Join fights once Blink is ready: Blink in, Storm
+    Hammer the most important target in reach, Warcry, then God's Strength.
+  late: >
+    Fight with Black King Bar ready and turn it on as you Blink in. Keep buyback
+    gold. Farm the side lanes nearest your team between fights, never alone deep
+    in the enemy jungle.
+# Items that do not fit a position 1 Sven build, whatever the scoring says.
+vetoes: [wraith_band, null_talisman, orb_of_corrosion, glimmer_cape, urn_of_shadows, soul_ring, pavise, buckler, headdress]
 # Post-game review (core/review). Ability and item keys as OpenDota names them.
 review:
   ultimate: sven_gods_strength
   ultimate_name: God's Strength
   immunity_item: black_king_bar
-  key_items: [mask_of_madness, black_king_bar, blink, echo_sabre, daedalus, satanic, harpoon]
+  key_items: [mask_of_madness, echo_sabre, blink, black_king_bar, greater_crit, satanic, harpoon]

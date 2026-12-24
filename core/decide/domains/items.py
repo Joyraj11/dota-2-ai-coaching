@@ -22,12 +22,33 @@ from core.decide.contracts import (
 )
 from core.decide.domains._shared import item_cost
 from core.items import hold_if_unchanged, load_role_pack, recommend
+from core.items.roles import load_hero_notes
 
 DEFENSIVE_TAGS = {"save_self", "spell_immunity", "magic_barrier", "basic_dispel"}
 OBJECTIVE_TIMERS = {"roshan", "tormentor"}
 OBJECTIVE_LEAD_SECONDS = 90
 SPIKE_GOLD_GAP = 1000
 CONFIDENCE_FROM_STRENGTH = {"strong": "strong", "moderate": "moderate", "close call": "close call"}
+
+
+def _minutes(seconds: int) -> str:
+    if seconds < 90:
+        return f"{seconds} s"
+    return f"{round(seconds / 60)} min"
+
+
+def _spike_items(ctx: DecisionContext, role: int) -> set[str]:
+    """The hero's spike items when its notes list them, else the role's core items."""
+    hero = ctx.pack.hero(ctx.state.get("hero_name") or ctx.state.get("hero_id"))
+    if isinstance(hero, dict):
+        notes = load_hero_notes(str(hero.get("slug") or ""))
+        if notes and notes.get("spikes"):
+            return {
+                str(ctx.pack.item(s).get("key") or s)
+                for s in notes["spikes"]
+                if isinstance(ctx.pack.item(s), dict)
+            }
+    return {str(x) for x in load_role_pack(role).get("core_items") or []}
 
 
 def _item_key(name: str | None) -> str | None:
@@ -179,8 +200,7 @@ class ItemsDomain:
         item = rec.get("item")
         if role not in {1, 2} or not item or ctx.value("hero_alive") is False:
             return None
-        core = set(load_role_pack(role).get("core_items") or [])
-        if str(item).removeprefix("item_") not in core:
+        if str(item).removeprefix("item_") not in _spike_items(ctx, role):
             return None
         cost, gold, gpm = item_cost(ctx, _item_key(item)), ctx.value("gold"), ctx.value("gpm")
         if cost is None or not isinstance(gold, int):
@@ -199,13 +219,15 @@ class ItemsDomain:
         spike = ctx.blueprint.get("power_spike")
         if spike:
             rows.append(evidence(f"Your plan's power spike: {spike}", DERIVED, "blueprint"))
-        when = f" (about {eta} s)" if eta is not None else ""
+        when = f", about {_minutes(eta)}" if eta is not None else ""
         return candidate(
             domain="readiness",
             action={"type": "farm_to_spike", "item": _item_key(item)},
             tier=T2,
-            headline=f"{rec.get('display')} is {gap} gold away{when}; farm before you join",
-            why_now="Your next core item is close. Fighting without it wastes the spike.",
+            headline=f"{rec.get('display')}: {gap} gold to go{when}. Keep farming lanes and "
+            "camps until you have it",
+            why_now="It is your next power spike. Fights you take before it are weaker and "
+            "cost farm.",
             evidence_rows=rows,
             confidence="close call",
             score=0.45,

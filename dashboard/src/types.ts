@@ -85,6 +85,10 @@ export type Blueprint = {
   backup?: PlanLine | null;
   your_job_now?: string;
   power_spike?: string;
+  next_item?: string | null;
+  team_job?: string | null;
+  phase?: string;
+  hero_guide?: { phase?: string } | null;
   next_window?: { text?: string; at_game_time?: number | null } | null;
   do_not?: string[];
   would_change_plan?: string[];

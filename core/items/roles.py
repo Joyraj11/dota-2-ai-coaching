@@ -5,6 +5,7 @@ Guessed roles are assumed. Only a correction the player saved is entered.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,19 @@ def load_hero_notes(slug: str, *, root: Path | None = None) -> dict[str, Any] | 
     notes = data if isinstance(data, dict) else None
     _NOTE_CACHE[key] = notes
     return notes
+
+
+_REFERENCE_CACHE: dict[tuple[str, str], dict[str, Any] | None] = {}
+
+
+def load_hero_reference(slug: str, *, root: Path | None = None) -> dict[str, Any] | None:
+    """packs/reference/<slug>.json: item timings from strong players' games, if built."""
+    folder = root or packs_root()
+    key = (str(folder), slug)
+    if key not in _REFERENCE_CACHE:
+        path = folder / "reference" / f"{slug}.json"
+        _REFERENCE_CACHE[key] = json.loads(path.read_text("utf-8")) if path.is_file() else None
+    return _REFERENCE_CACHE[key]
 
 
 def typical_role(hero: dict[str, Any] | UnknownRecord | None, slot: str | None = None) -> int:

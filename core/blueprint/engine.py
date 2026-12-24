@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.blueprint.hero import hero_guide
 from core.blueprint.profiles import (
     TeamProfile,
     add_curve_features,
@@ -178,6 +179,7 @@ def build_blueprint(
     lineup = lineup_from_state(state, pack, roles)
     role = state.get("entered_role") if state.get("entered_role") in {1, 2, 3, 4, 5} else None
     hero = state.get("hero_name")
+    guide = hero_guide(state, pack)
     assumptions: list[str] = []
     if team is None:
         assumptions.append("Your side is unknown, so both teams are unknown.")
@@ -275,8 +277,12 @@ def build_blueprint(
             "score": their_plan["score"],
             "deny": deny_text,
         },
-        "your_job_now": str(plan_row["roles"][job_role]),
-        "power_spike": str(plan_row["spikes"][job_role]),
+        # The hero's own job for this phase leads; the plan's role job is the team part.
+        "your_job_now": (guide or {}).get("job") or str(plan_row["roles"][job_role]),
+        "team_job": str(plan_row["roles"][job_role]),
+        "power_spike": (guide or {}).get("next_spike_text") or str(plan_row["spikes"][job_role]),
+        "next_item": (guide or {}).get("next_item_text"),
+        "hero_guide": guide,
         "next_window": _next_window(plan_row, game_time, pack),
         "objectives": list(plan_row.get("objectives") or []),
         "do_not": do_not,
