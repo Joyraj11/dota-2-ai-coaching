@@ -34,8 +34,18 @@ ANSWERS = {
 }
 
 # Item capabilities a blueprint may ask for as a need.
-CAPABILITY_NEEDS = {"heal_reduction", "break", "accuracy", "detection", "magic_barrier",
-                    "spell_immunity", "basic_dispel", "armor", "catch", "wave_clear"}
+CAPABILITY_NEEDS = {
+    "heal_reduction",
+    "break",
+    "accuracy",
+    "detection",
+    "magic_barrier",
+    "spell_immunity",
+    "basic_dispel",
+    "armor",
+    "catch",
+    "wave_clear",
+}
 
 # Capability on an owned item covers this much of a matching need.
 COVER_STRENGTH = 2.0
@@ -644,9 +654,7 @@ def _team_needs(
         weight = float(row.get("weight") or 1.0)
         if weight > needs.get(need, 0.0):
             needs[need] = weight
-            notes.append(
-                {"need": need, "text": str(row.get("text") or need), "fact": ASSUMED}
-            )
+            notes.append({"need": need, "text": str(row.get("text") or need), "fact": ASSUMED})
     return needs, notes
 
 

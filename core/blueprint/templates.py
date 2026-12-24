@@ -52,7 +52,7 @@ def validate_templates(data: Any) -> None:
         errors.append(f"templates must be exactly {sorted(TEMPLATE_IDS)}")
     for key, row in templates.items():
         for part in ("required", "helpful"):
-            for feature in (row.get(part) or {}):
+            for feature in row.get(part) or {}:
                 if feature not in FEATURES:
                     errors.append(f"{key}.{part}: unknown feature {feature}")
         if row.get("window") not in WINDOWS:

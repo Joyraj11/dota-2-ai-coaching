@@ -74,8 +74,13 @@ class ObjectivesDomain:
         ]
         plan = (ctx.blueprint.get("we_win_by") or {}).get("plan")
         if plan in TRADE_PLANS:
-            rows.append(evidence(f"The plan ({ctx.blueprint['we_win_by'].get('name')}) "
-                                 "prefers trading", DERIVED, "blueprint.we_win_by"))
+            rows.append(
+                evidence(
+                    f"The plan ({ctx.blueprint['we_win_by'].get('name')}) prefers trading",
+                    DERIVED,
+                    "blueprint.we_win_by",
+                )
+            )
             return candidate(
                 domain="objectives",
                 action={"type": "trade_instead", "building": name},

@@ -6,8 +6,15 @@ from typing import Any
 
 from core.decide.context import DecisionContext
 
-REGEN_ITEMS = ("item_flask", "item_tango", "item_faerie_fire", "item_magic_wand",
-               "item_magic_stick", "item_bottle", "item_enchanted_mango")
+REGEN_ITEMS = (
+    "item_flask",
+    "item_tango",
+    "item_faerie_fire",
+    "item_magic_wand",
+    "item_magic_stick",
+    "item_bottle",
+    "item_enchanted_mango",
+)
 
 
 def inventory(ctx: DecisionContext) -> dict[str, dict[str, Any]]:

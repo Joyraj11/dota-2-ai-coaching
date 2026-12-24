@@ -34,7 +34,7 @@
   "would_change_plan": ["carry dies with buyback down", "carry item timing slips"],
   "changed_because": null,
   "previous_plan": null,
-  "assumptions": ["Composition tags are a keyword proposal, not yet reviewed."],
+  "assumptions": [],
   "unknown_heroes": [],
   "guessed_roles": [],
   "needs": ["core_item_timing"],

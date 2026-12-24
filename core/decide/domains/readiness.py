@@ -59,8 +59,11 @@ class ReadinessDomain:
             if self.last_level is not None and game_time is not None:
                 for mark in SPIKE_LEVELS:
                     if self.last_level < mark <= level:
-                        self.spike = {"what": f"level {mark}", "at": game_time,
-                                      "ref": "gsi.hero.level"}
+                        self.spike = {
+                            "what": f"level {mark}",
+                            "at": game_time,
+                            "ref": "gsi.hero.level",
+                        }
             self.last_level = level
         events = ctx.events
         if self.seen_events > len(events):
@@ -72,8 +75,11 @@ class ReadinessDomain:
                 cost = item_cost(ctx, name)
                 at = event.get("game_time")
                 if isinstance(cost, int) and cost >= KEY_ITEM_COST and isinstance(at, int):
-                    self.spike = {"what": ctx.pack.display_item(name), "at": at,
-                                  "ref": "events.item"}
+                    self.spike = {
+                        "what": ctx.pack.display_item(name),
+                        "at": at,
+                        "ref": "events.item",
+                    }
         self.seen_events = len(events)
 
     def _at_spike(self, ctx: DecisionContext) -> dict[str, Any] | None:
@@ -94,9 +100,7 @@ class ReadinessDomain:
         if ready(ult):
             rows.append(evidence("Your ultimate is ready", OBSERVED, "gsi.abilities"))
         if plan.get("power_spike"):
-            rows.append(
-                evidence(f"Your plan's spike: {plan['power_spike']}", DERIVED, "blueprint")
-            )
+            rows.append(evidence(f"Your plan's spike: {plan['power_spike']}", DERIVED, "blueprint"))
         return candidate(
             domain="readiness",
             action={"type": "use_spike", "spike": self.spike["what"]},
@@ -124,8 +128,11 @@ class ReadinessDomain:
         rows = [evidence(f"Ultimate cooldown {cooldown} s", OBSERVED, "gsi.abilities")]
         if fights:
             name = ctx.blueprint.get("we_win_by", {}).get("name")
-            rows.append(evidence(f"The plan ({name}) needs fights with ultimates", DERIVED,
-                                 "blueprint.we_win_by"))
+            rows.append(
+                evidence(
+                    f"The plan ({name}) needs fights with ultimates", DERIVED, "blueprint.we_win_by"
+                )
+            )
         return candidate(
             domain="readiness",
             action={"type": "wait_for_ultimate"},
@@ -153,8 +160,7 @@ class ReadinessDomain:
                 tier=T2,
                 headline=f"{display} is on cooldown for {cooldown} s",
                 why_now="Your key active is not ready.",
-                evidence_rows=[evidence(f"{display} cooldown {cooldown} s", OBSERVED,
-                                        "gsi.items")],
+                evidence_rows=[evidence(f"{display} cooldown {cooldown} s", OBSERVED, "gsi.items")],
                 confidence="close call",
                 score=0.35,
                 game_time=ctx.game_time,
@@ -169,9 +175,9 @@ class ReadinessDomain:
             return None
         previous = ctx.previous or {}
         before_hp, before_top = previous.get("health"), previous.get("max_health")
-        if isinstance(before_hp, int) and isinstance(before_top, int) and before_top > 0:
-            if before_hp / before_top - pct >= FIGHTING_DROP:
-                return None  # Probably fighting: a message now would distract.
+        known = isinstance(before_hp, int) and isinstance(before_top, int) and before_top > 0
+        if known and before_hp / before_top - pct >= FIGHTING_DROP:
+            return None  # Probably fighting: a message now would distract.
         owned = inventory(ctx)
         regen = [name for name in REGEN_ITEMS if name in owned and _usable(owned[name])]
         rows = [evidence(f"Health {round(pct * 100)}%", DERIVED, "gsi.health/max_health")]

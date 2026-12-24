@@ -2,8 +2,8 @@
  "heroes": 128,
  "checks": 10,
  "profiles": 128,
- "profiles_status": "proposed",
- "conflicts": [
+ "profiles_status": "reviewed",
+ "mixed_matchups": [
   {
    "hero": "npc_dota_hero_disruptor",
    "other": "npc_dota_hero_antimage"

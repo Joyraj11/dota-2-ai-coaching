@@ -1,8 +1,8 @@
 schema: 1
 patch: 7.42a
-status: proposed
+status: reviewed
 source: draft_guide@7.42a
-note: 'Keyword proposal. Review, edit, set status: reviewed, save as profiles.yaml.'
+note: Reviewed by the player on 24 December 2026. Keyword proposals go to profiles.proposed.yaml.
 heroes:
   npc_dota_hero_abaddon:
     display: Abaddon

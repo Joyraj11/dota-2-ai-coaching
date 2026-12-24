@@ -150,8 +150,12 @@ def recommendation(
 
 
 def abstention(reason: str, *, game_time: int | None) -> dict[str, Any]:
-    return {"schema": RECOMMENDATION_SCHEMA, "abstain": True, "reason": reason,
-            "game_time": game_time}
+    return {
+        "schema": RECOMMENDATION_SCHEMA,
+        "abstain": True,
+        "reason": reason,
+        "game_time": game_time,
+    }
 
 
 __all__ = [

@@ -59,8 +59,7 @@ def score_template(template: dict[str, Any], profile: TeamProfile) -> dict[str, 
     helpful = template.get("helpful") or {}
     total = sum(float(w) for w in helpful.values()) or 1.0
     helpful_score = (
-        sum(float(w) * max(0.0, min(1.0, features.get(f, 0.0))) for f, w in helpful.items())
-        / total
+        sum(float(w) * max(0.0, min(1.0, features.get(f, 0.0))) for f, w in helpful.items()) / total
     )
     window = template.get("window", "mid")
     curve_score = max(0.0, min(1.0, 0.5 + features.get(f"curve_{window}", 0.0)))
@@ -81,8 +80,12 @@ def score_template(template: dict[str, Any], profile: TeamProfile) -> dict[str, 
     }
 
 
-MIRROR = {"ahead": "behind", "behind": "ahead", "aegis_ours": "aegis_theirs",
-          "aegis_theirs": "aegis_ours"}
+MIRROR = {
+    "ahead": "behind",
+    "behind": "ahead",
+    "aegis_ours": "aegis_theirs",
+    "aegis_theirs": "aegis_ours",
+}
 
 
 def situation_deltas(

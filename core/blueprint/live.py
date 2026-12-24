@@ -257,9 +257,7 @@ class BlueprintTracker:
                     cost = item.get("cost") if isinstance(item, dict) else None
                     if isinstance(cost, int) and cost >= KEY_ITEM_COST:
                         display = self.pack.display_item(name)
-                        found.append(
-                            _trigger(SOFT, "key_item", f"You completed {display}.", at)
-                        )
+                        found.append(_trigger(SOFT, "key_item", f"You completed {display}.", at))
             elif kind == "item_entered":
                 name = str(data.get("item") or "")
                 key = name if name.startswith("item_") else f"item_{name}"
@@ -267,9 +265,7 @@ class BlueprintTracker:
                     self._enemy_items.append(key)
                     if self._plan_breaking(key):
                         display = self.pack.display_item(key)
-                        found.append(
-                            _trigger(HARD, "enemy_item", f"The enemy has {display}.", at)
-                        )
+                        found.append(_trigger(HARD, "enemy_item", f"The enemy has {display}.", at))
             elif kind == "item_entry_undone":
                 name = str(data.get("item") or "")
                 key = name if name.startswith("item_") else f"item_{name}"
@@ -310,9 +306,7 @@ class BlueprintTracker:
             )
         return found
 
-    def _score_triggers(
-        self, state: dict[str, Any], game_time: int | None
-    ) -> list[dict[str, Any]]:
+    def _score_triggers(self, state: dict[str, Any], game_time: int | None) -> list[dict[str, Any]]:
         team = state.get("team")
         radiant, dire = state.get("radiant_score"), state.get("dire_score")
         if team not in {"radiant", "dire"} or game_time is None:

@@ -395,8 +395,9 @@ def write_report(out_dir: Path, patch: str) -> int:
     print(
         f"{report['heroes']} heroes, {report['checks']} checks, "
         f"profiles {report['profiles_status']}; "
-        f"{len(report['conflicts'])} conflicts, {len(report['ally_and_enemy'])} ally-and-enemy "
-        f"pairs, {len(report['asymmetries'])} asymmetries (see validation_report.json)"
+        f"{len(report['mixed_matchups'])} mixed matchups, "
+        f"{len(report['ally_and_enemy'])} ally-and-enemy pairs, "
+        f"{len(report['asymmetries'])} asymmetries (see validation_report.json)"
     )
     return 0
 

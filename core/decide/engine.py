@@ -57,7 +57,11 @@ class DecisionEngine:
         if key is not None:
             self._match_key = key
         ctx = build_context(
-            state, self.pack, blueprint=blueprint, timers=timers, events=events,
+            state,
+            self.pack,
+            blueprint=blueprint,
+            timers=timers,
+            events=events,
             previous=previous,
         )
         result = decide(ctx, self.domains())

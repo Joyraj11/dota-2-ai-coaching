@@ -92,8 +92,8 @@ class DraftPack:
     def matchup(self, ours: str, theirs: str) -> dict[str, Any] | None:
         """Our hero against theirs, from either side of the guide.
 
-        If the guide says both favourable and unfavourable, the result is mixed and
-        carries no reason: plans must not cite a contradicted matchup.
+        If the guide says both favourable and unfavourable, the matchup is mixed. It is
+        kept as mixed and carries no reason, so plans never cite it either way.
         """
         found = self._matchup_rows(ours, theirs)
         results = {row["result"] for row in found}

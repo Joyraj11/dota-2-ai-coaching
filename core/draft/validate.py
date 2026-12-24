@@ -3,8 +3,9 @@
 Hard problems (unknown heroes, missing entries, self-references) fail. Two kinds of
 finding are reported for the player instead:
 
-- conflicts: a hero listed as both good and bad against the same enemy. The matchup
-  lookup treats such a pair as mixed and the blueprint never cites it.
+- mixed_matchups: a hero listed as both good and bad against the same enemy. The guide
+  means the matchup is mixed, and it stays mixed: the lookup returns "mixed" and the
+  blueprint never cites it as a target or a threat.
 - ally_and_enemy: good with X as an ally and bad against X as an enemy. This is often
   true in Dota (Riki with or against Slardar), so it is listed, not rejected.
 
@@ -28,7 +29,7 @@ class DraftPackError(ValueError):
 def validate_draft_pack(draft: DraftPack, pack: PatchPack) -> dict[str, Any]:
     """Raise DraftPackError on a hard problem. Return a report with informational rows."""
     errors: list[str] = []
-    conflicts: list[dict[str, str]] = []
+    mixed: list[dict[str, str]] = []
     ally_and_enemy: list[dict[str, str]] = []
     if draft.patch != pack.patch:
         errors.append(f"draft pack is for {draft.patch}, patch pack is {pack.patch}")
@@ -52,7 +53,7 @@ def validate_draft_pack(draft: DraftPack, pack: PatchPack) -> dict[str, Any]:
         for other in sorted(with_set & bad_set):
             ally_and_enemy.append({"hero": key, "other": other})
         for other in sorted(good_set & bad_set):
-            conflicts.append({"hero": key, "other": other})
+            mixed.append({"hero": key, "other": other})
     for alias, target in draft.aliases.items():
         if target not in pack.heroes:
             errors.append(f"alias {alias!r} points at unknown hero {target}")
@@ -80,7 +81,7 @@ def validate_draft_pack(draft: DraftPack, pack: PatchPack) -> dict[str, Any]:
         "checks": len(draft.checks),
         "profiles": len(draft.profiles),
         "profiles_status": draft.profiles_status,
-        "conflicts": conflicts,
+        "mixed_matchups": mixed,
         "ally_and_enemy": ally_and_enemy,
         "asymmetries": asymmetries(draft),
         "untagged": sorted(k for k in pack.heroes if not draft.tags(k)),

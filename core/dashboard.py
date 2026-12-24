@@ -7,8 +7,8 @@ from typing import Any
 from core.blueprint.engine import build_blueprint
 from core.blueprint.live import BlueprintTracker
 from core.blueprint.stub import fixed_blueprint
-from core.draft.pack import cached_draft_pack
 from core.decide.engine import DecisionEngine
+from core.draft.pack import cached_draft_pack
 from core.items.engine import enemy_item_buttons
 from core.items.roles import assign_roles
 from core.items.slots import slot_label
@@ -128,8 +128,12 @@ def economy_recommendation(result: dict[str, Any]) -> dict[str, Any]:
     if rec:
         return rec
     if economy:
-        return {"headline": economy.get("headline"), "why": economy.get("evidence") or [],
-                "strength": economy.get("confidence"), "unknowns": economy.get("uncertainty")}
+        return {
+            "headline": economy.get("headline"),
+            "why": economy.get("evidence") or [],
+            "strength": economy.get("confidence"),
+            "unknowns": economy.get("uncertainty"),
+        }
     return {"headline": None, "why": [], "strength": None, "unknowns": []}
 
 

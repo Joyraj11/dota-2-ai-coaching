@@ -67,8 +67,12 @@ class AttentionManager:
             return
         if game_time > int(self.active.get("show_until") or 0):
             self.log.append(
-                {"outcome": "expired", "id": self.active["id"], "game_time": game_time,
-                 "reason": "shown time ended"}
+                {
+                    "outcome": "expired",
+                    "id": self.active["id"],
+                    "game_time": game_time,
+                    "reason": "shown time ended",
+                }
             )
             self.active = None
 
