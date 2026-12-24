@@ -178,11 +178,91 @@ export function App() {
         )}
       </section>
 
+      <BlueprintPanel payload={payload} />
       <Recommendation payload={payload} />
       <EnemyItems payload={payload} />
       <Timers payload={payload} />
       <Confirm payload={payload} />
     </div>
+  );
+}
+
+function clock(seconds: number | null | undefined): string {
+  if (seconds == null) return "";
+  const sign = seconds < 0 ? "-" : "";
+  const value = Math.abs(Math.trunc(seconds));
+  return `${sign}${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+}
+
+function BlueprintPanel({ payload }: { payload: DashboardPayload | null }) {
+  const plan = payload?.blueprint;
+  if (!plan) return null;
+  if (plan.stub) {
+    return (
+      <section className="panel blueprint" data-testid="blueprint">
+        <h2>Match plan</h2>
+        <p data-testid="bp-job">My job: {plan.your_job_now || "unknown"}</p>
+        <p className="unknowns">Enter both lineups to build the match plan.</p>
+      </section>
+    );
+  }
+  const upcoming = plan.next_window;
+  const changed = plan.changed_because;
+  return (
+    <section className="panel blueprint" data-testid="blueprint">
+      <h2>Match plan</h2>
+      <dl>
+        <div>
+          <dt>We win by</dt>
+          <dd data-testid="bp-ours">
+            {plan.we_win_by?.name || "unknown"}
+            {plan.close_call ? ` (close call with ${plan.backup?.name ?? "backup"})` : ""}
+          </dd>
+        </div>
+        <div>
+          <dt>They win by</dt>
+          <dd data-testid="bp-theirs">{plan.they_win_by?.name || "unknown"}</dd>
+        </div>
+        <div>
+          <dt>My job now</dt>
+          <dd data-testid="bp-job">{plan.your_job_now || "unknown"}</dd>
+        </div>
+        <div>
+          <dt>Power spike</dt>
+          <dd>{plan.power_spike || "unknown"}</dd>
+        </div>
+        <div>
+          <dt>Next</dt>
+          <dd>
+            {upcoming?.text || "nothing scheduled"}
+            {upcoming?.at_game_time != null ? ` at ${clock(upcoming.at_game_time)}` : ""}
+          </dd>
+        </div>
+        <div>
+          <dt>Deny</dt>
+          <dd>{plan.they_win_by?.deny || "unknown"}</dd>
+        </div>
+      </dl>
+      {(plan.do_not || []).length > 0 && (
+        <ul data-testid="bp-do-not">
+          {(plan.do_not || []).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
+      {(plan.would_change_plan || []).length > 0 && (
+        <p>Plan changes if: {(plan.would_change_plan || []).join("; ")}</p>
+      )}
+      <p data-testid="bp-changed">
+        Confidence: {plan.confidence || "unknown"}
+        {changed?.text
+          ? ` · Last changed at ${clock(changed.game_time)}: ${changed.text}`
+          : " · Not changed yet"}
+      </p>
+      {(plan.assumptions || []).length > 0 && (
+        <p className="unknowns">{(plan.assumptions || []).join(" ")}</p>
+      )}
+    </section>
   );
 }
 

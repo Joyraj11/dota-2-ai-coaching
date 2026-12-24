@@ -31,6 +31,19 @@ revision:
   clearly_better: 0.08     # backup must beat primary by this much at two soft triggers
   close_call: 0.05         # top two within this are reported as close
 
+# Live situation adjustments. Each situation is observable (section 4): kill score,
+# own buildings, Roshan and Aegis events, the clock, entered enemy items.
+# A template's score moves by the listed amount while the situation holds.
+situations:
+  ahead:        {deathball_push: 0.08, tempo_snowball: 0.08, roshan_control: 0.05, outscale_defend: -0.06}
+  behind:       {outscale_defend: 0.08, protect_carry: 0.05, split_push: 0.04, tempo_snowball: -0.08, deathball_push: -0.05}
+  towers_lost:  {outscale_defend: 0.06, split_push: 0.03, deathball_push: -0.05}
+  aegis_ours:   {deathball_push: 0.06, roshan_control: 0.05, teamfight_combo: 0.03}
+  aegis_theirs: {outscale_defend: 0.05, deathball_push: -0.04}
+  window_now:   0.04   # added to every template whose window is the current phase
+  window_past: -0.04   # added to every early template once the game is late
+  breaking_item: -0.06 # per entered enemy item in a template's breaking_items, two at most
+
 templates:
   deathball_push:
     name: Deathball push

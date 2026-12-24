@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from core.items.blueprint_stub import fixed_blueprint
+from core.blueprint.stub import fixed_blueprint
 from core.items.engine import ANSWERS, recommend
 from core.items.roles import assign_roles, load_role_pack
 from core.knowledge.pack import load_pack

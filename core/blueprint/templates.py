@@ -65,6 +65,13 @@ def validate_templates(data: Any) -> None:
         for tag in row.get("breaks_on_enemy_tags") or []:
             if tag not in COMPOSITION_TAGS:
                 errors.append(f"{key}.breaks_on_enemy_tags: unknown tag {tag}")
+    for name, row in (data.get("situations") or {}).items():
+        if isinstance(row, dict):
+            for key in row:
+                if key not in TEMPLATE_IDS:
+                    errors.append(f"situations.{name}: unknown template {key}")
+        elif not isinstance(row, int | float):
+            errors.append(f"situations.{name}: must be a number or a template map")
     for tag in data.get("role_weights") or {}:
         if tag != "default" and tag not in COMPOSITION_TAGS:
             errors.append(f"role_weights: unknown tag {tag}")

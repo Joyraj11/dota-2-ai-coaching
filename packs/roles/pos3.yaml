@@ -1,4 +1,7 @@
 role: 3
+# Used before a match blueprint exists (no lineup yet).
+default_job: Start fights and stand in front of the carry.
+default_needs: [initiation]
 priorities: [lane_survival, initiation, aura, teamfight]
 item_weights: {fit: 0.22, threat: 0.22, team: 0.22, timing: 0.16, plan: 0.12, delay: 0.08}
 core_items:

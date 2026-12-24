@@ -69,10 +69,53 @@ def score_template(template: dict[str, Any], profile: TeamProfile) -> dict[str, 
     }
 
 
-def rank_templates(profile: TeamProfile, templates: dict[str, Any]) -> list[dict[str, Any]]:
+MIRROR = {"ahead": "behind", "behind": "ahead", "aegis_ours": "aegis_theirs",
+          "aegis_theirs": "aegis_ours"}
+
+
+def situation_deltas(
+    templates: dict[str, Any], situation: dict[str, Any] | None, *, mirror: bool = False
+) -> dict[str, list[tuple[str, float]]]:
+    """Score changes from the live situation, per template, each with its reason."""
+    out: dict[str, list[tuple[str, float]]] = {key: [] for key in templates["templates"]}
+    if not situation:
+        return out
+    table = templates.get("situations") or {}
+    for flag in situation.get("flags") or []:
+        name = MIRROR.get(flag, flag) if mirror else flag
+        if mirror and flag == "towers_lost":
+            continue  # Their towers are not observed.
+        for key, delta in (table.get(name) or {}).items():
+            if key in out:
+                out[key].append((name, float(delta)))
+    phase = situation.get("phase")
+    for key, template in templates["templates"].items():
+        if phase and template.get("window") == phase:
+            out[key].append(("window_now", float(table.get("window_now", 0.0))))
+        if phase == "late" and template.get("window") == "early":
+            out[key].append(("window_past", float(table.get("window_past", 0.0))))
+        if not mirror:
+            breaking = set(template.get("breaking_items") or [])
+            hits = [i for i in situation.get("enemy_items") or [] if i in breaking][:2]
+            for item in hits:
+                out[key].append((f"enemy_item:{item}", float(table.get("breaking_item", 0.0))))
+    return out
+
+
+def rank_templates(
+    profile: TeamProfile,
+    templates: dict[str, Any],
+    deltas: dict[str, list[tuple[str, float]]] | None = None,
+) -> list[dict[str, Any]]:
     rows = []
     for key, template in templates["templates"].items():
-        rows.append({"plan": key, **score_template(template, profile)})
+        row = {"plan": key, **score_template(template, profile)}
+        changes = (deltas or {}).get(key) or []
+        if changes:
+            row["base_score"] = row["score"]
+            row["score"] = round(max(0.0, row["score"] + sum(d for _, d in changes)), 4)
+            row["situation"] = [{"why": why, "delta": d} for why, d in changes]
+        rows.append(row)
     # Ties break by name so the order never depends on dict order.
     rows.sort(key=lambda row: (-row["score"], row["plan"]))
     return rows
@@ -118,6 +161,7 @@ def build_blueprint(
     previous: dict[str, Any] | None = None,
     changed_because: dict[str, Any] | None = None,
     keep_plan: str | None = None,
+    situation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a blueprint. `keep_plan` holds the primary plan (stability rule) when given."""
     templates = templates or cached_templates()
@@ -150,8 +194,9 @@ def build_blueprint(
     if guessed:
         assumptions.append("Some roles are guesses and may be wrong.")
 
-    our_rank = rank_templates(ours, templates)
-    their_rank = rank_templates(theirs, templates)
+    live = {**(situation or {}), "phase": phase}
+    our_rank = rank_templates(ours, templates, situation_deltas(templates, live))
+    their_rank = rank_templates(theirs, templates, situation_deltas(templates, live, mirror=True))
     primary = our_rank[0]
     if keep_plan and keep_plan != primary["plan"]:
         held = next((row for row in our_rank if row["plan"] == keep_plan), None)
@@ -243,6 +288,7 @@ def build_blueprint(
         "enemy_problems": problems,
         "profiles": {"ours": ours.to_dict(), "theirs": theirs.to_dict()},
         "ranking": {"ours": our_rank, "theirs": their_rank},
+        "situation": live,
         "evidence": evidence,
     }
 

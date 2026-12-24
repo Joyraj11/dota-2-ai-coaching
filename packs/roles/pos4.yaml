@@ -1,4 +1,7 @@
 role: 4
+# Used before a match blueprint exists (no lineup yet).
+default_job: Move with smokes, catch, and set up kills.
+default_needs: [save_ally]
 priorities: [vision, roam, catch, saves]
 item_weights: {fit: 0.18, threat: 0.22, team: 0.30, timing: 0.12, plan: 0.14, delay: 0.06}
 core_items:

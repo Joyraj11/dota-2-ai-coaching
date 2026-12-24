@@ -60,5 +60,26 @@ export type DashboardPayload = {
       entered: Array<{ item: string; display: string; kind: string }>;
     }>;
   };
-  blueprint?: { stub?: boolean; your_job_now?: string };
+  blueprint?: Blueprint;
+};
+
+export type PlanLine = { plan?: string; name?: string; text?: string; deny?: string };
+
+export type Blueprint = {
+  schema?: number;
+  version?: number;
+  stub?: boolean;
+  we_win_by?: PlanLine & { phase_text?: string };
+  they_win_by?: PlanLine;
+  backup?: PlanLine | null;
+  your_job_now?: string;
+  power_spike?: string;
+  next_window?: { text?: string; at_game_time?: number | null } | null;
+  do_not?: string[];
+  would_change_plan?: string[];
+  close_call?: boolean;
+  confidence?: string;
+  changed_because?: { text?: string; game_time?: number | null } | null;
+  assumptions?: string[];
+  unknown_heroes?: string[];
 };

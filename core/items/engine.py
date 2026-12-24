@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.items.blueprint_stub import fixed_blueprint
 from core.items.roles import assign_roles, load_hero_notes, load_role_pack
 from core.knowledge.pack import PatchPack, UnknownRecord
 from core.state.models import ASSUMED, DERIVED, ENTERED, OBSERVED
@@ -174,11 +173,7 @@ def recommend(
 
     role_pack = load_role_pack(role or 1)
     weights = dict(role_pack.get("item_weights") or {})
-    plan = blueprint or fixed_blueprint(
-        hero=data.get("hero_name"),
-        role=role,
-        game_time=data.get("clock_time"),
-    )
+    plan = blueprint or _role_default_plan(role_pack)
 
     owned = _owned_keys(data, pack)
     inventory_full = _inventory_full(data)
@@ -313,6 +308,12 @@ def recommend(
         "item": item_key,
         "change_reason": _change_reason(previous, data),
     }
+
+
+def _role_default_plan(role_pack: dict[str, Any]) -> dict[str, Any]:
+    """Without a blueprint, the role pack's default job. Marked stub, as before."""
+    job = str(role_pack.get("default_job") or "")
+    return {"stub": True, "your_job_now": job, "needs": list(role_pack.get("default_needs") or [])}
 
 
 def hold_if_unchanged(
@@ -1256,7 +1257,7 @@ def _explain(
             {
                 "text": str(plan["your_job_now"]),
                 "fact": DERIVED,
-                "ref": "blueprint.stub",
+                "ref": "blueprint.stub" if plan.get("stub") else "blueprint",
             }
         )
     guessed = [

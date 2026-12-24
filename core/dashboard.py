@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.items.blueprint_stub import fixed_blueprint
+from core.blueprint.engine import build_blueprint
+from core.blueprint.live import BlueprintTracker
+from core.blueprint.stub import fixed_blueprint
+from core.draft.pack import cached_draft_pack
 from core.items.engine import enemy_item_buttons, hold_if_unchanged, recommend
 from core.items.roles import assign_roles
 from core.items.slots import slot_label
@@ -39,6 +42,8 @@ def dashboard_payload(
     previous_recommendation: dict[str, Any] | None = None,
     previous_state: dict[str, Any] | None = None,
     pack_outdated: bool = False,
+    tracker: BlueprintTracker | None = None,
+    events: list[Any] | None = None,
 ) -> dict[str, Any]:
     data = state.to_dict() if isinstance(state, MatchState) else dict(state)
     if pack_outdated:
@@ -52,11 +57,7 @@ def dashboard_payload(
         roshan_kills=roshan_kills,
         tormentor_dead_at=tormentor_dead_at,
     )
-    blueprint = fixed_blueprint(
-        hero=data.get("hero_name"),
-        role=data.get("entered_role"),
-        game_time=data.get("clock_time"),
-    )
+    blueprint = blueprint_for(data, pack, confirm["roles"], tracker=tracker, events=events)
     recommendation = recommend(data, pack, blueprint=blueprint)
     recommendation = hold_if_unchanged(
         previous_recommendation, recommendation, data, previous_state
@@ -102,6 +103,27 @@ def dashboard_payload(
             "next_item": recommendation.get("headline"),
         },
     }
+
+
+def blueprint_for(
+    data: dict[str, Any],
+    pack: PatchPack,
+    roles: dict[str, Any],
+    *,
+    tracker: BlueprintTracker | None = None,
+    events: list[Any] | None = None,
+) -> dict[str, Any]:
+    """The live blueprint once the side and lineup are known; the role default before."""
+    ready = data.get("team") in {"radiant", "dire"} and bool(data.get("entered_heroes"))
+    if not ready:
+        return fixed_blueprint(
+            hero=data.get("hero_name"),
+            role=data.get("entered_role"),
+            game_time=data.get("clock_time"),
+        )
+    if tracker is not None:
+        return tracker.update(data, events or [], roles=roles)
+    return build_blueprint(data, pack, cached_draft_pack(pack.patch), roles=roles)
 
 
 def _shown_unknown(state: dict[str, Any]) -> bool:

@@ -1,4 +1,7 @@
 role: 5
+# Used before a match blueprint exists (no lineup yet).
+default_job: Keep the carry alive and keep vision up.
+default_needs: [save_ally]
 priorities: [lane_partner_survival, vision, saves, smoke_timing, own_items]
 benchmarks: {last_hits: ignore, first_save_item: from_statistics}
 item_weights: {fit: 0.15, threat: 0.20, team: 0.35, timing: 0.10, plan: 0.20, delay: 0.05}

@@ -16,7 +16,9 @@ from fastapi import FastAPI, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from core.blueprint.live import BlueprintTracker
 from core.dashboard import dashboard_payload
+from core.draft.pack import cached_draft_pack
 from core.knowledge.pack import PatchPack, load_pack
 from core.pipeline import Pipeline
 
@@ -68,6 +70,8 @@ def create_app(
     app.state.pack_outdated = pack_outdated or bool(loaded.data.get("outdated"))
     app.state.previous_recommendation = None
     app.state.previous_state = None
+    app.state.blueprints = BlueprintTracker(loaded, cached_draft_pack(loaded.patch))
+    app.state.blueprint_saved = 0
 
     def allowed_hosts() -> set[str]:
         names = {
@@ -158,7 +162,10 @@ def create_app(
             previous_recommendation=app.state.previous_recommendation,
             previous_state=app.state.previous_state,
             pack_outdated=bool(app.state.pack_outdated),
+            tracker=app.state.blueprints,
+            events=list(pipeline.events),
         )
+        _save_blueprint_history(app, pipeline)
         app.state.previous_recommendation = payload.get("recommendation")
         app.state.previous_state = state
         return payload
@@ -329,6 +336,24 @@ async def _broadcast(app: FastAPI, payload: dict[str, Any]) -> None:
             dead.append(socket)
     for socket in dead:
         app.state.clients.discard(socket)
+
+
+def _save_blueprint_history(app: FastAPI, pipeline: Pipeline) -> None:
+    """Keep the blueprint history beside the current recording, off the /gsi path."""
+    tracker: BlueprintTracker = app.state.blueprints
+    if len(tracker.history) == app.state.blueprint_saved:
+        return
+    recorder = pipeline.recorder
+    current = getattr(recorder, "current", None) if recorder is not None else None
+    path = getattr(current, "path", None)
+    if path is None:
+        return
+    stem = path.name.removesuffix(".jsonl.gz")
+    try:
+        tracker.save_history(path.parent, stem=f"{stem}.blueprint")
+    except OSError:
+        return
+    app.state.blueprint_saved = len(tracker.history)
 
 
 def _roshan_from_events(pipeline: Pipeline) -> tuple[int | None, int]:

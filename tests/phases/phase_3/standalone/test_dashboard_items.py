@@ -16,7 +16,9 @@ def test_readable_slot_names_and_recommendation(pack):
     assert rec["headline"]
     assert rec["why"]
     assert rec["strength"] in {"strong", "moderate", "close call"}
-    assert payload["blueprint"]["stub"] is True
+    # Side and lineup are known, so the real blueprint replaces the role default (v3.1 Sprint 3).
+    assert payload["blueprint"]["stub"] is False
+    assert payload["blueprint"]["schema"] == 2
     slots = payload["confirm"]["slots"]
     assert all(slot.get("role") in {1, 2, 3, 4, 5} for slot in slots)
     guessed = [slot for slot in slots if slot.get("role_guess")]

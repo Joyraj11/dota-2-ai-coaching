@@ -1,4 +1,7 @@
 role: 1
+# Used before a match blueprint exists (no lineup yet).
+default_job: Farm toward the next core item, then fight with the team.
+default_needs: [core_item_timing]
 priorities: [farm, core_items, fight_timing, survival]
 item_weights: {fit: 0.30, threat: 0.25, team: 0.10, timing: 0.20, plan: 0.10, delay: 0.10}
 core_items:

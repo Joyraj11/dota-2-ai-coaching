@@ -1,4 +1,7 @@
 role: 2
+# Used before a match blueprint exists (no lineup yet).
+default_job: Keep tempo and take fights while the lead lasts.
+default_needs: [core_item_timing]
 priorities: [tempo, rune_control, pickoff, core_items]
 item_weights: {fit: 0.28, threat: 0.22, team: 0.12, timing: 0.22, plan: 0.12, delay: 0.08}
 core_items:
