@@ -16,3 +16,6 @@ settings.json
 fps-tests/
 capture-benchmark-*.json
 .md
+# Replay parser: downloaded jars and compiled classes
+tools/replay_parser/lib/
+tools/replay_parser/build/

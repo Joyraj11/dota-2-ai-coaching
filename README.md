@@ -21,9 +21,10 @@ A coach for Dota 2 that explains what to buy, how to win and what to improve, fr
 | `core/draft/`, `core/blueprint/` | Draft pack loader and validation; blueprint engine and live revision |
 | `core/decide/`, `core/attention/` | One arbitration point for all advice; the interruption policy |
 | `core/review/`, `packs/reference/` | Post-game review by match ID, and hero reference packs from pro matches (Sven first) |
+| `tools/replay_parser/` | Java 21 replay parser (Clarity) for fight details in the review |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
-| `python tools/test.py --through 3` | Phase 0 to Phase 3 automated tests |
+| `python tools/test.py --through 7` | Automated tests for Phases 0 to 7 (Phase 6 has none yet) |
 
 ## Run the coach
 
@@ -59,7 +60,15 @@ Rebuild the reference pack after a patch (about one OpenDota call per game, cach
 python tools/hero_reference_builder.py --hero sven --games 40
 ```
 
-Target choice, the exact Black King Bar moment and fog need the local replay parser, which comes next (decision 0015).
+### Fight details from the replay
+
+With Java 21 installed (`winget install Microsoft.OpenJDK.21`), build the replay parser once:
+
+```text
+python tools/replay_parser/build.py
+```
+
+The review then also reads the replay: the one the Dota client downloaded (Watch > Replays, found automatically), a file named with `--replay`, or one fetched from Valve with `--download-replay`. Per fight it adds whom you hit and whether a weaker enemy was in reach, every disable that landed and when BKB went up, your health and the heroes around you when the fight turned, and whether the hero who killed you was visible to your team (decision 0016). `--no-replay` skips it.
 
 ## Recordings
 
@@ -77,7 +86,7 @@ python -m venv .venv
 .venv/bin/pip install -e ".[dev]"     # Windows: .venv\Scripts\pip
 cd dashboard && npm ci && npm run build && cd ..
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
-python tools/test.py --through 3
+python tools/test.py --through 7
 ```
 
 Rebuild the draft pack with `python tools/draft_pack_builder.py`. Add `--propose-profiles` to write fresh keyword tags to `packs/draft/7.42a/profiles.proposed.yaml`; review them, set `status: reviewed`, and save the file as `profiles.yaml`. Until then plans say the tags are unreviewed and cap their confidence.

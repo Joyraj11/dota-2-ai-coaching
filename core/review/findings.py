@@ -27,6 +27,12 @@ PARSER_ONLY = (
 )
 
 
+NOT_CHECKED = (
+    "Vision before each choice: the replay shows whether an enemy was visible when they "
+    "hit you, not the whole map at the moment you chose to go in",
+)
+
+
 def clock(seconds: int | float | None) -> str:
     if seconds is None:
         return "?"
@@ -54,8 +60,10 @@ def _finding(
     could_know: str,
     confidence: str,
     phase: str | None = None,
+    fight: int | None = None,
 ) -> dict[str, Any]:
     return {
+        "fight": fight,
         "kind": kind,
         "phase": phase or game_phase(time),
         "time": time,
@@ -257,6 +265,7 @@ def fight_findings(summary: dict[str, Any], keys: HeroKeys) -> list[dict[str, An
                     ],
                     could_know="yes",
                     confidence="moderate",
+                    fight=fight["number"],
                 )
             )
         if (
@@ -279,6 +288,7 @@ def fight_findings(summary: dict[str, Any], keys: HeroKeys) -> list[dict[str, An
                     ],
                     could_know="yes",
                     confidence="close call",
+                    fight=fight["number"],
                 )
             )
         if (
@@ -300,6 +310,7 @@ def fight_findings(summary: dict[str, Any], keys: HeroKeys) -> list[dict[str, An
                     ],
                     could_know="yes",
                     confidence="close call",
+                    fight=fight["number"],
                 )
             )
         if not fight["present"] and fight["result"] == "lost" and fight["our_deaths"] >= 3:
@@ -313,6 +324,7 @@ def fight_findings(summary: dict[str, Any], keys: HeroKeys) -> list[dict[str, An
                     evidence=base,
                     could_know="unknown",
                     confidence="low",
+                    fight=fight["number"],
                 )
             )
     return out
@@ -367,18 +379,31 @@ def review(
     reference: dict[str, Any] | None,
     *,
     decisions: list[dict[str, Any]] | None = None,
+    replay: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    deaths = death_findings(summary, reference)
+    if replay:
+        # The replay says who killed you and whether they were visible: it replaces the
+        # generic note on deaths away from fights.
+        deaths = [f for f in deaths if f["kind"] != "death_outside_fight"]
     findings = [
         *farm_findings(summary, reference),
         *item_findings(summary, reference, keys),
-        *death_findings(summary, reference),
+        *deaths,
         *fight_findings(summary, keys),
         *live_findings(summary, decisions),
+        *((replay or {}).get("findings") or []),
+    ]
+    # Where the replay judged the moment to leave a fight, drop the OpenDota estimate.
+    replay_bails = {f.get("fight") for f in findings if f["kind"] == "bail_moment"}
+    findings = [
+        f for f in findings if not (f["kind"] == "late_bail" and f.get("fight") in replay_bails)
     ]
     findings.sort(key=lambda f: (PHASES.index(f["phase"]), f["time"] is None, f["time"] or 0))
     by_phase = {phase: [f for f in findings if f["phase"] == phase] for phase in PHASES}
     fights = summary["fights"]
     present = [f for f in fights if f["present"]]
+    replay_fights = {d["number"]: d for d in (replay or {}).get("fights") or []}
     return {
         "schema": FINDINGS_SCHEMA,
         "match_id": summary["match_id"],
@@ -411,6 +436,7 @@ def review(
                     "killed",
                 )
             }
+            | {"replay": replay_fights.get(f["number"])}
             for f in fights
         ],
         "fight_summary": {
@@ -419,7 +445,9 @@ def review(
             "died_in": sum(1 for f in present if f["died"]),
             "top_damage_targets": dict(list(summary["damage_targets"].items())[:5]),
         },
-        "needs_replay_parser": list(PARSER_ONLY),
+        "replay_used": bool(replay),
+        "needs_replay_parser": [] if replay else list(PARSER_ONLY),
+        "not_checked": list(NOT_CHECKED) if replay else [],
         "note": "Results are context, not proof. A won fight does not make a choice right.",
     }
 

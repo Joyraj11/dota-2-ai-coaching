@@ -41,9 +41,15 @@ jobs:
         working-directory: dashboard
       - run: npm run build
         working-directory: dashboard
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Compiles the replay parser (pinned, checksummed jars). Its tests use saved events.
+      - run: python tools/replay_parser/build.py
       - run: ruff check .
       - run: ruff format --check .
-      - run: python tools/test.py --through 3
+      - run: python tools/test.py --through 7
 
   windows-scripts:
     runs-on: windows-latest

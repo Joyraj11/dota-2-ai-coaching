@@ -1,6 +1,11 @@
 """Review a finished match by its match ID.
 
     python -m core.review 1234567890 --hero sven [--decisions FILE] [--out DIR]
+        [--replay FILE | --download-replay | --no-replay]
+
+With the replay parser built (python tools/replay_parser/build.py, Java 21), the
+review also reads the replay: the one Dota downloaded, a file you name, or one fetched
+from Valve with --download-replay.
 
 The match must be parsed on OpenDota. If it is not, pass --request-parse once,
 wait a few minutes, and run again.
@@ -13,9 +18,18 @@ import json
 from pathlib import Path
 
 from core.knowledge.pack import load_pack
-from core.review.extract import MatchNotParsed, PlayerNotFound, is_parsed, player_summary
+from core.review.extract import HeroKeys, MatchNotParsed, PlayerNotFound, is_parsed, player_summary
 from core.review.findings import review
 from core.review.reference import hero_keys, load_reference
+from core.review.replay import (
+    ReplayError,
+    analyse,
+    download_replay,
+    find_local_replay,
+    load_events,
+    run_parser,
+    unpack,
+)
 from core.review.report import to_markdown
 from core.stats.client import OpenDotaClient, OpenDotaError
 
@@ -39,6 +53,39 @@ def _read_decisions(path: Path | None) -> list[dict]:
     return rows
 
 
+def _replay_findings(
+    args: argparse.Namespace,
+    match: dict,
+    summary: dict,
+    keys: HeroKeys,
+    home: Path,
+) -> dict | None:
+    """Fight details from the replay file. The review still works without it."""
+    folder = home / "replays"
+    try:
+        path = args.replay or find_local_replay(args.match_id)
+        if path is None and args.download_replay:
+            print("Downloading the replay from Valve (50 to 100 MB)...")
+            path = download_replay(match, folder)
+        if path is None:
+            print(
+                "No replay on this PC: fight details skipped. Download it in the Dota "
+                "client (Watch > Replays) or add --download-replay."
+            )
+            return None
+        folder.mkdir(parents=True, exist_ok=True)
+        dem = unpack(Path(path), folder)
+        print(f"Reading the replay {dem.name}...")
+        events_file = run_parser(dem, folder / f"{args.match_id}.coach.jsonl")
+        with events_file.open(encoding="utf-8") as handle:
+            events = load_events(handle)
+        hero = load_pack(args.patch).hero(keys.slug)
+        return analyse(events, summary, keys, str(hero.get("name")))
+    except ReplayError as error:
+        print(f"Replay skipped: {error}")
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Post-game review from an OpenDota match ID")
     parser.add_argument("match_id", type=int)
@@ -54,6 +101,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--request-parse", action="store_true", help="ask OpenDota to parse the replay, then exit"
     )
+    parser.add_argument(
+        "--replay",
+        type=Path,
+        default=None,
+        help="the match's .dem file; by default the one in Dota's replays folder, if any",
+    )
+    parser.add_argument(
+        "--download-replay",
+        action="store_true",
+        help="fetch the replay from Valve's replay server when it is not on this PC",
+    )
+    parser.add_argument("--no-replay", action="store_true", help="skip the replay parser")
     args = parser.parse_args(argv)
 
     home = _home()
@@ -80,11 +139,16 @@ def main(argv: list[str] | None = None) -> int:
     except OpenDotaError as error:
         print(f"OpenDota error: {error}. Private or very new matches may not be available.")
         return 2
-    result = review(
-        summary, keys, load_reference(args.hero), decisions=_read_decisions(args.decisions)
-    )
     out = args.out or (home / "reviews")
     out.mkdir(parents=True, exist_ok=True)
+    replay = None if args.no_replay else _replay_findings(args, match, summary, keys, home)
+    result = review(
+        summary,
+        keys,
+        load_reference(args.hero),
+        decisions=_read_decisions(args.decisions),
+        replay=replay,
+    )
     stem = f"{args.match_id}.{args.hero}.review"
     (out / f"{stem}.json").write_text(json.dumps(result, indent=2), "utf-8")
     text = to_markdown(result)
