@@ -19,13 +19,13 @@ from core.blueprint.profiles import (
 from core.blueprint.templates import cached_templates
 from core.draft.pack import DraftPack
 from core.knowledge.pack import PatchPack
+from core.phases import game_phase
 from core.state.models import ASSUMED, DERIVED, ENTERED
 
 BLUEPRINT_SCHEMA = 2
 # Score parts. Required features carry most of the weight.
 REQUIRED_WEIGHT, HELPFUL_WEIGHT, CURVE_WEIGHT = 0.5, 0.3, 0.2
 MISSING_REQUIRED_FACTOR = 0.6
-PHASE_EDGES = (900, 2100)  # early ends at 15:00, mid at 35:00
 # Words in an enemy's weaknesses (and bad-against reasons) that name an item capability.
 WEAKNESS_NEEDS = (
     (("anti-heal", "anti heal", "healing reduction"), "heal_reduction"),
@@ -38,14 +38,6 @@ WEAKNESS_NEEDS = (
     (("aoe", "wave clear", "cleave"), "wave_clear"),
 )
 WEAKNESS_WEIGHT, WEAKNESS_CAP = 0.8, 2.4
-
-
-def game_phase(game_time: int | None) -> str:
-    if game_time is None or game_time < PHASE_EDGES[0]:
-        return "early"
-    if game_time < PHASE_EDGES[1]:
-        return "mid"
-    return "late"
 
 
 def score_template(template: dict[str, Any], profile: TeamProfile) -> dict[str, Any]:

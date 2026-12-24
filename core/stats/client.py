@@ -49,7 +49,8 @@ class OpenDotaClient:
         self._day: list[float] = []
         self.set_aside: list[dict[str, Any]] = []
 
-    def get(self, path: str) -> Any:
+    def get(self, path: str, *, keep: Callable[[Any], bool] | None = None) -> Any:
+        """GET with caching. keep decides whether a reply is cached (default: always)."""
         cached = self._read_cache(path)
         if cached is not None:
             return cached
@@ -78,15 +79,26 @@ class OpenDotaClient:
             if not _looks_valid(payload):
                 self.set_aside.append({"path": path, "reason": "malformed", "payload": payload})
                 raise OpenDotaError(f"malformed reply for {path}")
-            self._write_cache(path, payload)
+            if keep is None or keep(payload):
+                self._write_cache(path, payload)
             return payload
         raise OpenDotaError(f"gave up on {path}: {last_error}")
 
-    def _fetch(self, path: str) -> Any:
+    def post(self, path: str) -> Any:
+        """POST without a body and without caching, for example /request/<match_id>."""
+        self._wait_for_slot()
+        try:
+            return self._fetch(path, method="POST")
+        except HTTPError as error:
+            raise OpenDotaError(f"POST {path} failed with {error.code}") from error
+        except (TimeoutError, URLError) as error:
+            raise OpenDotaError(f"timeout for {path}") from error
+
+    def _fetch(self, path: str, method: str = "GET") -> Any:
         url = path if path.startswith("https://") else f"{BASE}{path}"
         if not url.startswith("https://api.opendota.com/"):
             raise OpenDotaError("refusing a non-OpenDota URL")
-        request = Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
+        request = Request(url, headers={"User-Agent": USER_AGENT}, method=method)  # noqa: S310
         with self.opener(request, timeout=self.timeout) as response:  # noqa: S310
             raw = response.read()
         try:

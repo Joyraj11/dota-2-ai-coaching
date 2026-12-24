@@ -1,0 +1,533 @@
+{
+  "deaths_by_phase": {
+    "early": {
+      "median": 1.0,
+      "n": 40,
+      "p25": 0.0,
+      "p75": 2.0
+    },
+    "late": {
+      "median": 0.5,
+      "n": 40,
+      "p25": 0.0,
+      "p75": 2.0
+    },
+    "mid": {
+      "median": 1.0,
+      "n": 40,
+      "p25": 0.0,
+      "p75": 3.0
+    }
+  },
+  "fights": {
+    "died_after_two_allies": {
+      "hits": 32,
+      "n": 85,
+      "share": 0.376
+    },
+    "died_in_lost_fight": {
+      "hits": 61,
+      "n": 111,
+      "share": 0.55
+    },
+    "immunity_used_when_ready": {
+      "hits": 57,
+      "n": 84,
+      "share": 0.679
+    },
+    "present_per_game": {
+      "median": 6.0,
+      "n": 40,
+      "p25": 4.0,
+      "p75": 8.0
+    },
+    "ultimate_used": {
+      "hits": 74,
+      "n": 109,
+      "share": 0.679
+    }
+  },
+  "games": 40,
+  "hero": "sven",
+  "hero_id": 18,
+  "items": {
+    "armlet": {
+      "bought_in": {
+        "hits": 12,
+        "n": 40,
+        "share": 0.3
+      },
+      "time": {
+        "median": 1968.5,
+        "n": 12,
+        "p25": 1871.5,
+        "p75": 2200.0
+      }
+    },
+    "belt_of_strength": {
+      "bought_in": {
+        "hits": 35,
+        "n": 40,
+        "share": 0.875
+      },
+      "time": {
+        "median": 349.0,
+        "n": 35,
+        "p25": 196.0,
+        "p75": 892.5
+      }
+    },
+    "black_king_bar": {
+      "bought_in": {
+        "hits": 35,
+        "n": 40,
+        "share": 0.875
+      },
+      "time": {
+        "median": 1412.0,
+        "n": 35,
+        "p25": 1306.0,
+        "p75": 1516.0
+      }
+    },
+    "blade_of_alacrity": {
+      "bought_in": {
+        "hits": 28,
+        "n": 40,
+        "share": 0.7
+      },
+      "time": {
+        "median": 1584.0,
+        "n": 28,
+        "p25": 1193.0,
+        "p75": 1938.2
+      }
+    },
+    "blades_of_attack": {
+      "bought_in": {
+        "hits": 38,
+        "n": 40,
+        "share": 0.95
+      },
+      "time": {
+        "median": 1406.0,
+        "n": 38,
+        "p25": 380.8,
+        "p75": 1645.5
+      }
+    },
+    "blink": {
+      "bought_in": {
+        "hits": 35,
+        "n": 40,
+        "share": 0.875
+      },
+      "time": {
+        "median": 1087.0,
+        "n": 35,
+        "p25": 1013.0,
+        "p75": 1161.0
+      }
+    },
+    "boots": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 217.0,
+        "n": 39,
+        "p25": 135.0,
+        "p75": 260.0
+      }
+    },
+    "broadsword": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 804.0,
+        "n": 39,
+        "p25": 749.0,
+        "p75": 885.5
+      }
+    },
+    "chainmail": {
+      "bought_in": {
+        "hits": 16,
+        "n": 40,
+        "share": 0.4
+      },
+      "time": {
+        "median": 341.0,
+        "n": 16,
+        "p25": 279.0,
+        "p75": 382.0
+      }
+    },
+    "claymore": {
+      "bought_in": {
+        "hits": 30,
+        "n": 40,
+        "share": 0.75
+      },
+      "time": {
+        "median": 1537.5,
+        "n": 30,
+        "p25": 1414.0,
+        "p75": 1646.0
+      }
+    },
+    "demon_edge": {
+      "bought_in": {
+        "hits": 25,
+        "n": 40,
+        "share": 0.625
+      },
+      "time": {
+        "median": 1807.0,
+        "n": 25,
+        "p25": 1602.0,
+        "p75": 1938.0
+      }
+    },
+    "dragon_lance": {
+      "bought_in": {
+        "hits": 28,
+        "n": 40,
+        "share": 0.7
+      },
+      "time": {
+        "median": 1605.0,
+        "n": 28,
+        "p25": 1207.5,
+        "p75": 1967.8
+      }
+    },
+    "echo_sabre": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 895.0,
+        "n": 39,
+        "p25": 832.0,
+        "p75": 949.0
+      }
+    },
+    "gloves": {
+      "bought_in": {
+        "hits": 36,
+        "n": 40,
+        "share": 0.9
+      },
+      "time": {
+        "median": 283.5,
+        "n": 36,
+        "p25": 202.0,
+        "p75": 382.8
+      }
+    },
+    "greater_crit": {
+      "bought_in": {
+        "hits": 24,
+        "n": 40,
+        "share": 0.6
+      },
+      "time": {
+        "median": 1830.5,
+        "n": 24,
+        "p25": 1685.5,
+        "p75": 1978.8
+      }
+    },
+    "harpoon": {
+      "bought_in": {
+        "hits": 28,
+        "n": 40,
+        "share": 0.7
+      },
+      "time": {
+        "median": 1627.5,
+        "n": 28,
+        "p25": 1211.2,
+        "p75": 1979.0
+      }
+    },
+    "helm_of_iron_will": {
+      "bought_in": {
+        "hits": 13,
+        "n": 40,
+        "share": 0.325
+      },
+      "time": {
+        "median": 1928.0,
+        "n": 13,
+        "p25": 1744.0,
+        "p75": 2171.0
+      }
+    },
+    "lesser_crit": {
+      "bought_in": {
+        "hits": 30,
+        "n": 40,
+        "share": 0.75
+      },
+      "time": {
+        "median": 1583.5,
+        "n": 30,
+        "p25": 1414.2,
+        "p75": 1652.5
+      }
+    },
+    "lifesteal": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 501.0,
+        "n": 39,
+        "p25": 432.0,
+        "p75": 527.5
+      }
+    },
+    "magic_stick": {
+      "bought_in": {
+        "hits": 10,
+        "n": 40,
+        "share": 0.25
+      },
+      "time": {
+        "median": 61.5,
+        "n": 10,
+        "p25": 14.2,
+        "p75": 139.2
+      }
+    },
+    "magic_wand": {
+      "bought_in": {
+        "hits": 14,
+        "n": 40,
+        "share": 0.35
+      },
+      "time": {
+        "median": 220.0,
+        "n": 14,
+        "p25": 163.0,
+        "p75": 604.0
+      }
+    },
+    "mask_of_madness": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 620.0,
+        "n": 39,
+        "p25": 562.5,
+        "p75": 668.0
+      }
+    },
+    "mithril_hammer": {
+      "bought_in": {
+        "hits": 37,
+        "n": 40,
+        "share": 0.925
+      },
+      "time": {
+        "median": 1261.0,
+        "n": 37,
+        "p25": 1123.0,
+        "p75": 1336.0
+      }
+    },
+    "ogre_axe": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 708.0,
+        "n": 39,
+        "p25": 643.5,
+        "p75": 766.0
+      }
+    },
+    "phase_boots": {
+      "bought_in": {
+        "hits": 16,
+        "n": 40,
+        "share": 0.4
+      },
+      "time": {
+        "median": 410.5,
+        "n": 16,
+        "p25": 377.0,
+        "p75": 462.8
+      }
+    },
+    "power_treads": {
+      "bought_in": {
+        "hits": 25,
+        "n": 40,
+        "share": 0.625
+      },
+      "time": {
+        "median": 369.0,
+        "n": 25,
+        "p25": 333.0,
+        "p75": 408.0
+      }
+    },
+    "quarterstaff": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 598.0,
+        "n": 39,
+        "p25": 515.5,
+        "p75": 637.5
+      }
+    },
+    "satanic": {
+      "bought_in": {
+        "hits": 8,
+        "n": 40,
+        "share": 0.2
+      },
+      "time": {
+        "median": 2187.5,
+        "n": 8,
+        "p25": 2118.0,
+        "p75": 2240.8
+      }
+    },
+    "void_stone": {
+      "bought_in": {
+        "hits": 39,
+        "n": 40,
+        "share": 0.975
+      },
+      "time": {
+        "median": 833.0,
+        "n": 39,
+        "p25": 786.0,
+        "p75": 896.0
+      }
+    }
+  },
+  "keys": {
+    "immunity_item": "black_king_bar",
+    "key_items": [
+      "mask_of_madness",
+      "black_king_bar",
+      "blink",
+      "echo_sabre",
+      "daedalus",
+      "satanic",
+      "harpoon"
+    ],
+    "ultimate": "sven_gods_strength"
+  },
+  "last_hits": {
+    "10": {
+      "median": 69.5,
+      "n": 40,
+      "p25": 58.8,
+      "p75": 78.0
+    },
+    "20": {
+      "median": 218.0,
+      "n": 39,
+      "p25": 194.5,
+      "p75": 255.5
+    }
+  },
+  "match_ids": [
+    9147011798,
+    9147122157,
+    9147398966,
+    9149050138,
+    9150153968,
+    9151352404,
+    9151512004,
+    9151531481,
+    9151883442,
+    9151984067,
+    9152368619,
+    9153108836,
+    9153581408,
+    9154076920,
+    9154458889,
+    9154618887,
+    9154678015,
+    9154893030,
+    9155014743,
+    9155054978,
+    9155175580,
+    9155301123,
+    9155328626,
+    9155469185,
+    9156164432,
+    9156628091,
+    9156935821,
+    9157352439,
+    9157462395,
+    9157519731,
+    9157522781,
+    9158149656,
+    9160060462,
+    9160180470,
+    9160979996,
+    9161424276,
+    9162494278,
+    9163250079,
+    9163567813,
+    9164253647
+  ],
+  "median_duration": 2357.0,
+  "net_worth": {
+    "10": {
+      "median": 4054.0,
+      "n": 40,
+      "p25": 3517.0,
+      "p75": 4789.5
+    },
+    "20": {
+      "median": 10513.0,
+      "n": 39,
+      "p25": 9302.5,
+      "p75": 11942.0
+    },
+    "30": {
+      "median": 17715.0,
+      "n": 33,
+      "p25": 15435.0,
+      "p75": 20427.0
+    }
+  },
+  "patches": [
+    "7.42"
+  ],
+  "schema": 1,
+  "skipped": {
+    "error": 0,
+    "other_patch": 0,
+    "unparsed": 0
+  },
+  "small_sample_below": 15,
+  "source": "opendota_pro_matches"
+}

@@ -136,7 +136,16 @@ def _plan_panel(blueprint: dict[str, Any]) -> dict[str, Any]:
 
 
 def _brief(row: dict[str, Any]) -> dict[str, Any]:
-    keys = ("id", "domain", "tier", "headline", "confidence", "score", "expires_at_game_time")
+    keys = (
+        "id",
+        "domain",
+        "tier",
+        "game_phase",
+        "headline",
+        "confidence",
+        "score",
+        "expires_at_game_time",
+    )
     out = {key: row.get(key) for key in keys}
     if row.get("demoted"):
         out["demoted"] = row["demoted"]

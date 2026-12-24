@@ -10,6 +10,7 @@ import hashlib
 import json
 from typing import Any
 
+from core.phases import game_phase
 from core.state.models import ASSUMED, DERIVED, ENTERED, OBSERVED
 
 CANDIDATE_SCHEMA = 1
@@ -73,6 +74,7 @@ def candidate(
         "action": dict(action),
         "tier": tier,
         "horizon": TIER_NAMES[tier],
+        "game_phase": game_phase(game_time),
         "expires_at_game_time": expires,
         "headline": headline,
         "why_now": why_now,
@@ -128,6 +130,7 @@ def recommendation(
         "candidate": chosen["id"],
         "domain": chosen["domain"],
         "tier": chosen["tier"],
+        "game_phase": chosen.get("game_phase") or game_phase(game_time),
         "action": chosen["action"],
         "headline": chosen["headline"],
         "why_now": chosen["why_now"],

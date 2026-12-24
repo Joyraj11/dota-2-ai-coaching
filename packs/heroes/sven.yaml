@@ -7,3 +7,9 @@ notes: >
   God's Strength is wasted if he is stunned through it. Blink is the usual
   way to start that fight after Black King Bar.
 vetoes: []
+# Post-game review (core/review). Ability and item keys as OpenDota names them.
+review:
+  ultimate: sven_gods_strength
+  ultimate_name: God's Strength
+  immunity_item: black_king_bar
+  key_items: [mask_of_madness, black_king_bar, blink, echo_sabre, daedalus, satanic, harpoon]

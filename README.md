@@ -20,6 +20,7 @@ A coach for Dota 2 that explains what to buy, how to win and what to improve, fr
 | `packs/blueprint/` | The eight win-condition templates, role weights, situations and revision rules |
 | `core/draft/`, `core/blueprint/` | Draft pack loader and validation; blueprint engine and live revision |
 | `core/decide/`, `core/attention/` | One arbitration point for all advice; the interruption policy |
+| `core/review/`, `packs/reference/` | Post-game review by match ID, and hero reference packs from pro matches (Sven first) |
 | [`docs/decisions/`](docs/decisions/) | Why things are the way they are |
 | [`docs/test-reports/`](docs/test-reports/) | Phase sign-off sheets |
 | `python tools/test.py --through 3` | Phase 0 to Phase 3 automated tests |
@@ -37,9 +38,28 @@ It listens on `127.0.0.1:47630`. Open `http://127.0.0.1:47630/` for the dashboar
 ## Fair play
 
 - The kit and the core read what Dota sends through Game State Integration. They never open the Dota process.
-- Live state holds your own hero only. Red and unknown fields are dropped before state, logs or recordings. Steam IDs, player names and match IDs are not stored.
+- Live state holds your own hero only. Red and unknown fields are dropped before state, logs or recordings. Steam IDs, player names and match IDs are not stored during play. A match ID you type into the post-game review is kept with that review.
 - Spectating turns live coaching off.
 - Valve has not approved this project. Using it carries a ban risk that cannot be ruled out.
+
+## Review a finished match
+
+After the game, find the match ID in the client (or on OpenDota) and run:
+
+```text
+python -m core.review 1234567890 --hero sven
+python -m core.review 1234567890 --hero sven --decisions C:\path\to\recording.decisions.jsonl
+```
+
+The review is split into early (to 15:00), mid (to 35:00) and late game, then lists every team fight: whether you were in it, used God's Strength and Black King Bar, died, and whether two allies were already down when you died. Numbers are compared with `packs/reference/sven.json`, built from 40 recent pro Sven games on patch 7.42. Pro habits are a reference, not proof of what was right. The match must be parsed on OpenDota: if it is not, run with `--request-parse`, wait a few minutes and try again. Reviews are saved to `reviews/` in the kit folder. This is the one place a match ID is kept, because you entered it.
+
+Rebuild the reference pack after a patch (about one OpenDota call per game, cached under `data/`):
+
+```text
+python tools/hero_reference_builder.py --hero sven --games 40
+```
+
+Target choice, the exact Black King Bar moment and fog need the local replay parser, which comes next (decision 0015).
 
 ## Recordings
 
