@@ -321,8 +321,9 @@ def propose_profiles(heroes: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
 
 
 def build(guide: Path, patch: str) -> dict[str, Any]:
-    raw = guide.read_bytes()
-    text = raw.decode("utf-8")
+    # Hash with LF line endings so the value is the same on every checkout.
+    text = guide.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    raw = text.encode("utf-8")
     pack = load_pack(patch)
     heroes, checks = parse_guide(text, pack)
     snapshot = re.search(r"\*\*Roster snapshot:\*\*\s*([^\n]+)", text)
@@ -332,7 +333,7 @@ def build(guide: Path, patch: str) -> dict[str, Any]:
         "source": {
             "id": f"draft_guide@{patch}",
             "file": guide.name,
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "sha256_lf": hashlib.sha256(raw).hexdigest(),
             "date": snapshot.group(1).strip() if snapshot else None,
             "kind": "assumed",
         },
