@@ -19,3 +19,6 @@ capture-benchmark-*.json
 # Replay parser: downloaded jars and compiled classes
 tools/replay_parser/lib/
 tools/replay_parser/build/
+# Plans and roadmaps stay local (the hero draft guide is tracked: the draft pack reads it)
+dota2_ai_coach_development_plan*.md
+dota2_ai_coach_development_roadmap*.md

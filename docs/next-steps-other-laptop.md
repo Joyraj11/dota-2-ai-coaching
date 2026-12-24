@@ -15,7 +15,8 @@ say "next" before starting the following task.
   - Sven's build order and a job per game phase (`packs/heroes/sven.yaml`);
   - the Java replay parser for fight details (decision 0016);
   - tests for Phases 4, 5 and 7.
-- Read `dota2_ai_coach_development_roadmap_v3.1.md` and `docs/decisions/0009` to `0016`
+- Read `docs/decisions/0009` to `0016` (and the roadmap v3.1, if the player has copied it
+  to this laptop; it is no longer in the repository)
   before changing behaviour. The key rules:
   - Rules decide and the LLM never does.
   - Live decisions use only what the player's own client can observe.

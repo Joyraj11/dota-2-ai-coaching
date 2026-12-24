@@ -1,6 +1,6 @@
 # Dota 2 AI coach
 
-A coach for Dota 2 that explains what to buy, how to win and what to improve, from permitted information only. The work follows [`dota2_ai_coach_development_roadmap_v3.1.md`](dota2_ai_coach_development_roadmap_v3.1.md). Phases 0 to 3 are signed off. **Phase 4** (Match Blueprint with the draft knowledge pack) and **Phase 5** (Decision Intelligence Engine: items, readiness, objectives, a minimal attention manager) are built and waiting for tests and review.
+A coach for Dota 2 that explains what to buy, how to win and what to improve, from permitted information only. The work follows the development roadmap v3.1, kept outside the repository. Phases 0 to 3 are signed off. **Phase 4** (Match Blueprint with the draft knowledge pack) and **Phase 5** (Decision Intelligence Engine: items, readiness, objectives, a minimal attention manager) are built and waiting for tests and review.
 
 ## What is here
 
