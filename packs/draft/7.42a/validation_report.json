@@ -1,0 +1,2317 @@
+{
+ "heroes": 128,
+ "checks": 10,
+ "profiles": 128,
+ "profiles_status": "proposed",
+ "conflicts": [
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "other": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "other": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "other": "npc_dota_hero_storm_spirit"
+  }
+ ],
+ "ally_and_enemy": [
+  {
+   "hero": "npc_dota_hero_ancient_apparition",
+   "other": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "other": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "other": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "other": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "other": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_enchantress",
+   "other": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "other": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "other": "npc_dota_hero_spirit_breaker"
+  },
+  {
+   "hero": "npc_dota_hero_hoodwink",
+   "other": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_keeper_of_the_light",
+   "other": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_kez",
+   "other": "npc_dota_hero_shadow_shaman"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "other": "npc_dota_hero_dazzle"
+  },
+  {
+   "hero": "npc_dota_hero_mirana",
+   "other": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_pugna",
+   "other": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "other": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "other": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "other": "npc_dota_hero_warlock"
+  },
+  {
+   "hero": "npc_dota_hero_sniper",
+   "other": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_tinker",
+   "other": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_undying",
+   "other": "npc_dota_hero_luna"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "other": "npc_dota_hero_drow_ranger"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "other": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_zuus",
+   "other": "npc_dota_hero_spectre"
+  }
+ ],
+ "asymmetries": [
+  {
+   "hero": "npc_dota_hero_abaddon",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_abaddon",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_abaddon",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_abyssal_underlord",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_abyssal_underlord",
+   "bad_against": "npc_dota_hero_slark"
+  },
+  {
+   "hero": "npc_dota_hero_abyssal_underlord",
+   "bad_against": "npc_dota_hero_ursa"
+  },
+  {
+   "hero": "npc_dota_hero_abyssal_underlord",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_alchemist",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_alchemist",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_alchemist",
+   "bad_against": "npc_dota_hero_slark"
+  },
+  {
+   "hero": "npc_dota_hero_alchemist",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_ancient_apparition",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_ancient_apparition",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_ancient_apparition",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_ancient_apparition",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_antimage",
+   "bad_against": "npc_dota_hero_meepo"
+  },
+  {
+   "hero": "npc_dota_hero_antimage",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_antimage",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_antimage",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_antimage",
+   "bad_against": "npc_dota_hero_bane"
+  },
+  {
+   "hero": "npc_dota_hero_arc_warden",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_arc_warden",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_arc_warden",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_arc_warden",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "good_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_axe",
+   "bad_against": "npc_dota_hero_venomancer"
+  },
+  {
+   "hero": "npc_dota_hero_bane",
+   "bad_against": "npc_dota_hero_abaddon"
+  },
+  {
+   "hero": "npc_dota_hero_bane",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_bane",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_bane",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_batrider",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_batrider",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_batrider",
+   "bad_against": "npc_dota_hero_abaddon"
+  },
+  {
+   "hero": "npc_dota_hero_batrider",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_beastmaster",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_beastmaster",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_beastmaster",
+   "bad_against": "npc_dota_hero_phantom_lancer"
+  },
+  {
+   "hero": "npc_dota_hero_beastmaster",
+   "bad_against": "npc_dota_hero_naga_siren"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_terrorblade"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_furion"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_treant"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_lone_druid"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_huskar"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "good_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_abaddon"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_riki"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_grimstroke"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_omniknight"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_bex",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_bloodseeker",
+   "good_against": "npc_dota_hero_queenofpain"
+  },
+  {
+   "hero": "npc_dota_hero_bloodseeker",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_bloodseeker",
+   "bad_against": "npc_dota_hero_medusa"
+  },
+  {
+   "hero": "npc_dota_hero_bloodseeker",
+   "bad_against": "npc_dota_hero_skeleton_king"
+  },
+  {
+   "hero": "npc_dota_hero_bloodseeker",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_bounty_hunter",
+   "bad_against": "npc_dota_hero_bristleback"
+  },
+  {
+   "hero": "npc_dota_hero_brewmaster",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_brewmaster",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_brewmaster",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_brewmaster",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_bristleback",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_bristleback",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_bristleback",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_bristleback",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_bristleback",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_broodmother",
+   "bad_against": "npc_dota_hero_earthshaker"
+  },
+  {
+   "hero": "npc_dota_hero_broodmother",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_broodmother",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_broodmother",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_centaur",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_centaur",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_centaur",
+   "bad_against": "npc_dota_hero_dark_willow"
+  },
+  {
+   "hero": "npc_dota_hero_centaur",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_centaur",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_chaos_knight",
+   "bad_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_chaos_knight",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_chaos_knight",
+   "bad_against": "npc_dota_hero_sand_king"
+  },
+  {
+   "hero": "npc_dota_hero_chaos_knight",
+   "bad_against": "npc_dota_hero_warlock"
+  },
+  {
+   "hero": "npc_dota_hero_chaos_knight",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_chen",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_chen",
+   "bad_against": "npc_dota_hero_earthshaker"
+  },
+  {
+   "hero": "npc_dota_hero_chen",
+   "bad_against": "npc_dota_hero_enigma"
+  },
+  {
+   "hero": "npc_dota_hero_chen",
+   "bad_against": "npc_dota_hero_leshrac"
+  },
+  {
+   "hero": "npc_dota_hero_clinkz",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_clinkz",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_clinkz",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_clinkz",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_crystal_maiden",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_crystal_maiden",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_crystal_maiden",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_crystal_maiden",
+   "bad_against": "npc_dota_hero_pudge"
+  },
+  {
+   "hero": "npc_dota_hero_crystal_maiden",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_dark_seer",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_dark_seer",
+   "bad_against": "npc_dota_hero_rubick"
+  },
+  {
+   "hero": "npc_dota_hero_dark_seer",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_dark_seer",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_dark_willow",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_dark_willow",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_dark_willow",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_dark_willow",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_dawnbreaker",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_dawnbreaker",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_dawnbreaker",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_dawnbreaker",
+   "bad_against": "npc_dota_hero_disruptor"
+  },
+  {
+   "hero": "npc_dota_hero_dazzle",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_dazzle",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_dazzle",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_dazzle",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_death_prophet",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_death_prophet",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_death_prophet",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_death_prophet",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "good_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "good_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "good_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "good_against": "npc_dota_hero_weaver"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_disruptor",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_doom_bringer",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_doom_bringer",
+   "bad_against": "npc_dota_hero_phantom_lancer"
+  },
+  {
+   "hero": "npc_dota_hero_doom_bringer",
+   "bad_against": "npc_dota_hero_terrorblade"
+  },
+  {
+   "hero": "npc_dota_hero_doom_bringer",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_doom_bringer",
+   "bad_against": "npc_dota_hero_abaddon"
+  },
+  {
+   "hero": "npc_dota_hero_dragon_knight",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_dragon_knight",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_dragon_knight",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_dragon_knight",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_drow_ranger",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_drow_ranger",
+   "bad_against": "npc_dota_hero_earth_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_drow_ranger",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_drow_ranger",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_earth_spirit",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_earth_spirit",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_earth_spirit",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_earth_spirit",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_earthshaker",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_earthshaker",
+   "bad_against": "npc_dota_hero_disruptor"
+  },
+  {
+   "hero": "npc_dota_hero_earthshaker",
+   "bad_against": "npc_dota_hero_rubick"
+  },
+  {
+   "hero": "npc_dota_hero_earthshaker",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_earthshaker",
+   "bad_against": "npc_dota_hero_venomancer"
+  },
+  {
+   "hero": "npc_dota_hero_elder_titan",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_elder_titan",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_elder_titan",
+   "bad_against": "npc_dota_hero_drow_ranger"
+  },
+  {
+   "hero": "npc_dota_hero_elder_titan",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_ember_spirit",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_ember_spirit",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_ember_spirit",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_ember_spirit",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_enchantress",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_enchantress",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_enchantress",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_enchantress",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_enigma",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_enigma",
+   "bad_against": "npc_dota_hero_rubick"
+  },
+  {
+   "hero": "npc_dota_hero_enigma",
+   "bad_against": "npc_dota_hero_vengefulspirit"
+  },
+  {
+   "hero": "npc_dota_hero_enigma",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_faceless_void",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_faceless_void",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_faceless_void",
+   "bad_against": "npc_dota_hero_pugna"
+  },
+  {
+   "hero": "npc_dota_hero_faceless_void",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_furion",
+   "bad_against": "npc_dota_hero_spirit_breaker"
+  },
+  {
+   "hero": "npc_dota_hero_grimstroke",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_grimstroke",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_grimstroke",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_grimstroke",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_gyrocopter",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_gyrocopter",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_gyrocopter",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_gyrocopter",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_hoodwink",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_hoodwink",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_hoodwink",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_hoodwink",
+   "bad_against": "npc_dota_hero_spirit_breaker"
+  },
+  {
+   "hero": "npc_dota_hero_huskar",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_huskar",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_huskar",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_invoker",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_invoker",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_invoker",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_jakiro",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_jakiro",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_jakiro",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_jakiro",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_juggernaut",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_juggernaut",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_juggernaut",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_juggernaut",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_keeper_of_the_light",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_keeper_of_the_light",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_keeper_of_the_light",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_keeper_of_the_light",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_kez",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_kez",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_kez",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_kez",
+   "bad_against": "npc_dota_hero_shadow_shaman"
+  },
+  {
+   "hero": "npc_dota_hero_kunkka",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_kunkka",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_kunkka",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_kunkka",
+   "bad_against": "npc_dota_hero_huskar"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "good_against": "npc_dota_hero_phoenix"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "good_against": "npc_dota_hero_pugna"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "good_against": "npc_dota_hero_monkey_king"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "good_against": "npc_dota_hero_terrorblade"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "good_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_huskar"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_marci"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_jakiro"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_wisp"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_faceless_void"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_mars"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_largo",
+   "bad_against": "npc_dota_hero_magnataur"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "bad_against": "npc_dota_hero_dazzle"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "bad_against": "npc_dota_hero_kunkka"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_legion_commander",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_leshrac",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_leshrac",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_leshrac",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_leshrac",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_lich",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_lich",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_lich",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_lich",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_life_stealer",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_life_stealer",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_life_stealer",
+   "bad_against": "npc_dota_hero_ursa"
+  },
+  {
+   "hero": "npc_dota_hero_life_stealer",
+   "bad_against": "npc_dota_hero_troll_warlord"
+  },
+  {
+   "hero": "npc_dota_hero_lina",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_lina",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_lina",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_lina",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_lion",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_lion",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_lion",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_lion",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_lone_druid",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_lone_druid",
+   "bad_against": "npc_dota_hero_dark_willow"
+  },
+  {
+   "hero": "npc_dota_hero_lone_druid",
+   "bad_against": "npc_dota_hero_furion"
+  },
+  {
+   "hero": "npc_dota_hero_lone_druid",
+   "bad_against": "npc_dota_hero_spirit_breaker"
+  },
+  {
+   "hero": "npc_dota_hero_luna",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_luna",
+   "bad_against": "npc_dota_hero_medusa"
+  },
+  {
+   "hero": "npc_dota_hero_luna",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_luna",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_lycan",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_lycan",
+   "bad_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_lycan",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_lycan",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_lycan",
+   "bad_against": "npc_dota_hero_kunkka"
+  },
+  {
+   "hero": "npc_dota_hero_magnataur",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_magnataur",
+   "bad_against": "npc_dota_hero_rubick"
+  },
+  {
+   "hero": "npc_dota_hero_magnataur",
+   "bad_against": "npc_dota_hero_vengefulspirit"
+  },
+  {
+   "hero": "npc_dota_hero_magnataur",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_marci",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_marci",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_marci",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_marci",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_mars",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_mars",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_mars",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_mars",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_medusa",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_medusa",
+   "bad_against": "npc_dota_hero_slark"
+  },
+  {
+   "hero": "npc_dota_hero_medusa",
+   "bad_against": "npc_dota_hero_invoker"
+  },
+  {
+   "hero": "npc_dota_hero_meepo",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_meepo",
+   "bad_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_meepo",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_meepo",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_mirana",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_mirana",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_mirana",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_mirana",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_monkey_king",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_monkey_king",
+   "bad_against": "npc_dota_hero_batrider"
+  },
+  {
+   "hero": "npc_dota_hero_monkey_king",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_morphling",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_morphling",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_morphling",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_morphling",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_muerta",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_muerta",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_muerta",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_muerta",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_naga_siren",
+   "bad_against": "npc_dota_hero_leshrac"
+  },
+  {
+   "hero": "npc_dota_hero_naga_siren",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_naga_siren",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_necrolyte",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_necrolyte",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_necrolyte",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_nevermore",
+   "bad_against": "npc_dota_hero_templar_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_nevermore",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_nevermore",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_nevermore",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_night_stalker",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_night_stalker",
+   "bad_against": "npc_dota_hero_phoenix"
+  },
+  {
+   "hero": "npc_dota_hero_night_stalker",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_night_stalker",
+   "bad_against": "npc_dota_hero_bane"
+  },
+  {
+   "hero": "npc_dota_hero_night_stalker",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_nyx_assassin",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_nyx_assassin",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_nyx_assassin",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_nyx_assassin",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_obsidian_destroyer",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_obsidian_destroyer",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_obsidian_destroyer",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_ogre_magi",
+   "bad_against": "npc_dota_hero_phantom_lancer"
+  },
+  {
+   "hero": "npc_dota_hero_ogre_magi",
+   "bad_against": "npc_dota_hero_naga_siren"
+  },
+  {
+   "hero": "npc_dota_hero_ogre_magi",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_ogre_magi",
+   "bad_against": "npc_dota_hero_chaos_knight"
+  },
+  {
+   "hero": "npc_dota_hero_omniknight",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_omniknight",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_omniknight",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_omniknight",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_oracle",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_oracle",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_oracle",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_oracle",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_pangolier",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_pangolier",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_pangolier",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_pangolier",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_assassin",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_assassin",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_assassin",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_assassin",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_assassin",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_lancer",
+   "bad_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_lancer",
+   "bad_against": "npc_dota_hero_leshrac"
+  },
+  {
+   "hero": "npc_dota_hero_phantom_lancer",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_phoenix",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_phoenix",
+   "bad_against": "npc_dota_hero_snapfire"
+  },
+  {
+   "hero": "npc_dota_hero_phoenix",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_phoenix",
+   "bad_against": "npc_dota_hero_lina"
+  },
+  {
+   "hero": "npc_dota_hero_primal_beast",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_primal_beast",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_primal_beast",
+   "bad_against": "npc_dota_hero_bane"
+  },
+  {
+   "hero": "npc_dota_hero_primal_beast",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_puck",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_puck",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_puck",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_pudge",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_pudge",
+   "bad_against": "npc_dota_hero_lone_druid"
+  },
+  {
+   "hero": "npc_dota_hero_pudge",
+   "bad_against": "npc_dota_hero_chaos_knight"
+  },
+  {
+   "hero": "npc_dota_hero_pudge",
+   "bad_against": "npc_dota_hero_terrorblade"
+  },
+  {
+   "hero": "npc_dota_hero_pugna",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_pugna",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_pugna",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_pugna",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_queenofpain",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_queenofpain",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_queenofpain",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_queenofpain",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_morphling"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_ursa"
+  },
+  {
+   "hero": "npc_dota_hero_rattletrap",
+   "bad_against": "npc_dota_hero_rubick"
+  },
+  {
+   "hero": "npc_dota_hero_razor",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_razor",
+   "bad_against": "npc_dota_hero_phantom_lancer"
+  },
+  {
+   "hero": "npc_dota_hero_razor",
+   "bad_against": "npc_dota_hero_naga_siren"
+  },
+  {
+   "hero": "npc_dota_hero_razor",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_riki",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_ringmaster",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_ringmaster",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_ringmaster",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_ringmaster",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_rubick",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_rubick",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_rubick",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_rubick",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_sand_king",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_sand_king",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_sand_king",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_sand_king",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_demon",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_demon",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_demon",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_demon",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_shaman",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_shaman",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_shaman",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_shadow_shaman",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_death_prophet"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_shredder",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_silencer",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_silencer",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_silencer",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_silencer",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "bad_against": "npc_dota_hero_phantom_lancer"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "bad_against": "npc_dota_hero_venomancer"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "bad_against": "npc_dota_hero_warlock"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_skeleton_king",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_skywrath_mage",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_skywrath_mage",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_skywrath_mage",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_skywrath_mage",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_slardar",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_slardar",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_slardar",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_slardar",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_slark",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_slark",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_slark",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_slark",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_snapfire",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_snapfire",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_snapfire",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_snapfire",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_sniper",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_sniper",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_sniper",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_sniper",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_spectre",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_spectre",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_spectre",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_spectre",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "good_against": "npc_dota_hero_crystal_maiden"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "good_against": "npc_dota_hero_shadow_shaman"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "good_against": "npc_dota_hero_lina"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "bad_against": "npc_dota_hero_abyssal_underlord"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "bad_against": "npc_dota_hero_tiny"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "bad_against": "npc_dota_hero_mars"
+  },
+  {
+   "hero": "npc_dota_hero_spirit_breaker",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_storm_spirit",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_storm_spirit",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_troll_warlord"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_templar_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_huskar"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_phoenix"
+  },
+  {
+   "hero": "npc_dota_hero_sven",
+   "bad_against": "npc_dota_hero_bane"
+  },
+  {
+   "hero": "npc_dota_hero_techies",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_techies",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_techies",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_techies",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_templar_assassin",
+   "bad_against": "npc_dota_hero_batrider"
+  },
+  {
+   "hero": "npc_dota_hero_templar_assassin",
+   "bad_against": "npc_dota_hero_venomancer"
+  },
+  {
+   "hero": "npc_dota_hero_templar_assassin",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_terrorblade",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_terrorblade",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_terrorblade",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_terrorblade",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_terrorblade",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_tidehunter",
+   "bad_against": "npc_dota_hero_ursa"
+  },
+  {
+   "hero": "npc_dota_hero_tidehunter",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_tidehunter",
+   "bad_against": "npc_dota_hero_slark"
+  },
+  {
+   "hero": "npc_dota_hero_tidehunter",
+   "bad_against": "npc_dota_hero_obsidian_destroyer"
+  },
+  {
+   "hero": "npc_dota_hero_tinker",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_tinker",
+   "bad_against": "npc_dota_hero_spectre"
+  },
+  {
+   "hero": "npc_dota_hero_tinker",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_tinker",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_tiny",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_tiny",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_tiny",
+   "bad_against": "npc_dota_hero_slark"
+  },
+  {
+   "hero": "npc_dota_hero_tiny",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_tiny",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_treant",
+   "bad_against": "npc_dota_hero_shredder"
+  },
+  {
+   "hero": "npc_dota_hero_treant",
+   "bad_against": "npc_dota_hero_batrider"
+  },
+  {
+   "hero": "npc_dota_hero_treant",
+   "bad_against": "npc_dota_hero_venomancer"
+  },
+  {
+   "hero": "npc_dota_hero_treant",
+   "bad_against": "npc_dota_hero_furion"
+  },
+  {
+   "hero": "npc_dota_hero_troll_warlord",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_troll_warlord",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_troll_warlord",
+   "bad_against": "npc_dota_hero_necrolyte"
+  },
+  {
+   "hero": "npc_dota_hero_tusk",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_tusk",
+   "bad_against": "npc_dota_hero_oracle"
+  },
+  {
+   "hero": "npc_dota_hero_tusk",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_undying",
+   "bad_against": "npc_dota_hero_snapfire"
+  },
+  {
+   "hero": "npc_dota_hero_undying",
+   "bad_against": "npc_dota_hero_ursa"
+  },
+  {
+   "hero": "npc_dota_hero_undying",
+   "bad_against": "npc_dota_hero_luna"
+  },
+  {
+   "hero": "npc_dota_hero_undying",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_ursa",
+   "bad_against": "npc_dota_hero_viper"
+  },
+  {
+   "hero": "npc_dota_hero_ursa",
+   "bad_against": "npc_dota_hero_razor"
+  },
+  {
+   "hero": "npc_dota_hero_ursa",
+   "bad_against": "npc_dota_hero_shadow_demon"
+  },
+  {
+   "hero": "npc_dota_hero_ursa",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_vengefulspirit",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_vengefulspirit",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_vengefulspirit",
+   "bad_against": "npc_dota_hero_puck"
+  },
+  {
+   "hero": "npc_dota_hero_vengefulspirit",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_venomancer",
+   "bad_against": "npc_dota_hero_juggernaut"
+  },
+  {
+   "hero": "npc_dota_hero_venomancer",
+   "bad_against": "npc_dota_hero_life_stealer"
+  },
+  {
+   "hero": "npc_dota_hero_venomancer",
+   "bad_against": "npc_dota_hero_abaddon"
+  },
+  {
+   "hero": "npc_dota_hero_venomancer",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_viper",
+   "bad_against": "npc_dota_hero_drow_ranger"
+  },
+  {
+   "hero": "npc_dota_hero_visage",
+   "bad_against": "npc_dota_hero_winter_wyvern"
+  },
+  {
+   "hero": "npc_dota_hero_visage",
+   "bad_against": "npc_dota_hero_earthshaker"
+  },
+  {
+   "hero": "npc_dota_hero_visage",
+   "bad_against": "npc_dota_hero_sven"
+  },
+  {
+   "hero": "npc_dota_hero_visage",
+   "bad_against": "npc_dota_hero_leshrac"
+  },
+  {
+   "hero": "npc_dota_hero_void_spirit",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_void_spirit",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_void_spirit",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_void_spirit",
+   "bad_against": "npc_dota_hero_night_stalker"
+  },
+  {
+   "hero": "npc_dota_hero_warlock",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_warlock",
+   "bad_against": "npc_dota_hero_silencer"
+  },
+  {
+   "hero": "npc_dota_hero_warlock",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_warlock",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_weaver",
+   "bad_against": "npc_dota_hero_bounty_hunter"
+  },
+  {
+   "hero": "npc_dota_hero_weaver",
+   "bad_against": "npc_dota_hero_slardar"
+  },
+  {
+   "hero": "npc_dota_hero_weaver",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_windrunner",
+   "bad_against": "npc_dota_hero_phantom_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_windrunner",
+   "bad_against": "npc_dota_hero_zuus"
+  },
+  {
+   "hero": "npc_dota_hero_windrunner",
+   "bad_against": "npc_dota_hero_sniper"
+  },
+  {
+   "hero": "npc_dota_hero_windrunner",
+   "bad_against": "npc_dota_hero_bloodseeker"
+  },
+  {
+   "hero": "npc_dota_hero_winter_wyvern",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_winter_wyvern",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_winter_wyvern",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_winter_wyvern",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_wisp",
+   "bad_against": "npc_dota_hero_ancient_apparition"
+  },
+  {
+   "hero": "npc_dota_hero_wisp",
+   "bad_against": "npc_dota_hero_doom_bringer"
+  },
+  {
+   "hero": "npc_dota_hero_wisp",
+   "bad_against": "npc_dota_hero_axe"
+  },
+  {
+   "hero": "npc_dota_hero_wisp",
+   "bad_against": "npc_dota_hero_legion_commander"
+  },
+  {
+   "hero": "npc_dota_hero_witch_doctor",
+   "bad_against": "npc_dota_hero_antimage"
+  },
+  {
+   "hero": "npc_dota_hero_witch_doctor",
+   "bad_against": "npc_dota_hero_rattletrap"
+  },
+  {
+   "hero": "npc_dota_hero_witch_doctor",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_witch_doctor",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_zuus",
+   "bad_against": "npc_dota_hero_nyx_assassin"
+  },
+  {
+   "hero": "npc_dota_hero_zuus",
+   "bad_against": "npc_dota_hero_storm_spirit"
+  },
+  {
+   "hero": "npc_dota_hero_zuus",
+   "bad_against": "npc_dota_hero_spectre"
+  }
+ ],
+ "untagged": [
+  "npc_dota_hero_bounty_hunter",
+  "npc_dota_hero_hoodwink",
+  "npc_dota_hero_kez",
+  "npc_dota_hero_lich",
+  "npc_dota_hero_lina",
+  "npc_dota_hero_rubick",
+  "npc_dota_hero_templar_assassin"
+ ]
+}

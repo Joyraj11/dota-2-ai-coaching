@@ -1,0 +1,868 @@
+schema: 1
+patch: 7.42a
+status: proposed
+source: draft_guide@7.42a
+note: 'Keyword proposal. Review, edit, set status: reviewed, save as profiles.yaml.'
+heroes:
+  npc_dota_hero_abaddon:
+    display: Abaddon
+    tags:
+      dispel: 1
+      frontline: 1
+      save: 2
+    scaling: mid
+  npc_dota_hero_abyssal_underlord:
+    display: Underlord
+    tags:
+      frontline: 1
+    scaling: mid
+  npc_dota_hero_alchemist:
+    display: Alchemist
+    tags:
+      frontline: 1
+      initiation: 1
+      sustain: 2
+    scaling: late
+  npc_dota_hero_ancient_apparition:
+    display: Ancient Apparition
+    tags:
+      anti_heal: 2
+      global: 1
+      pickoff: 1
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_antimage:
+    display: Anti-Mage
+    tags:
+      push: 1
+      split_push: 1
+    scaling: late
+  npc_dota_hero_arc_warden:
+    display: Arc Warden
+    tags:
+      push: 1
+      split_push: 1
+    scaling: late
+  npc_dota_hero_axe:
+    display: Axe
+    tags:
+      frontline: 1
+      initiation: 2
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_bane:
+    display: Bane
+    tags:
+      catch: 2
+      frontline: 1
+    scaling: mid
+  npc_dota_hero_batrider:
+    display: Batrider
+    tags:
+      initiation: 1
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_beastmaster:
+    display: Beastmaster
+    tags:
+      frontline: 1
+      initiation: 2
+      push: 1
+      summons: 2
+    scaling: mid
+  npc_dota_hero_bex:
+    display: Bex & Bogg
+    tags:
+      frontline: 1
+      initiation: 1
+      push: 1
+      summons: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_bloodseeker:
+    display: Bloodseeker
+    tags:
+      initiation: 1
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_bounty_hunter:
+    display: Bounty Hunter
+    tags: {}
+    scaling: mid
+  npc_dota_hero_brewmaster:
+    display: Brewmaster
+    tags:
+      dispel: 1
+      frontline: 2
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_bristleback:
+    display: Bristleback
+    tags:
+      frontline: 2
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_broodmother:
+    display: Broodmother
+    tags:
+      push: 1
+      summons: 2
+    scaling: mid
+  npc_dota_hero_centaur:
+    display: Centaur Warrunner
+    tags:
+      frontline: 2
+      initiation: 2
+      sustain: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_chaos_knight:
+    display: Chaos Knight
+    tags:
+      frontline: 1
+      illusions: 2
+      initiation: 1
+      pickoff: 1
+      push: 1
+    scaling: mid
+  npc_dota_hero_chen:
+    display: Chen
+    tags:
+      global: 1
+      push: 2
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_clinkz:
+    display: Clinkz
+    tags:
+      pickoff: 1
+      push: 2
+      split_push: 1
+    scaling: mid
+  npc_dota_hero_crystal_maiden:
+    display: Crystal Maiden
+    tags:
+      channelled: 1
+    scaling: mid
+  npc_dota_hero_dark_seer:
+    display: Dark Seer
+    tags:
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_dark_willow:
+    display: Dark Willow
+    tags:
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_dawnbreaker:
+    display: Dawnbreaker
+    tags:
+      frontline: 1
+      global: 1
+      save: 1
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_dazzle:
+    display: Dazzle
+    tags:
+      save: 2
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_death_prophet:
+    display: Death Prophet
+    tags:
+      push: 2
+      silence: 1
+      sustain: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_disruptor:
+    display: Disruptor
+    tags:
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_doom_bringer:
+    display: Doom
+    tags:
+      frontline: 1
+      initiation: 1
+      save: 1
+    scaling: late
+  npc_dota_hero_dragon_knight:
+    display: Dragon Knight
+    tags:
+      catch: 2
+      frontline: 2
+      initiation: 1
+      push: 2
+    scaling: late
+  npc_dota_hero_drow_ranger:
+    display: Drow Ranger
+    tags:
+      burst_physical: 2
+      push: 1
+      silence: 1
+    scaling: mid
+  npc_dota_hero_earth_spirit:
+    display: Earth Spirit
+    tags:
+      frontline: 1
+      initiation: 1
+      pickoff: 1
+      silence: 1
+    scaling: mid
+  npc_dota_hero_earthshaker:
+    display: Earthshaker
+    tags:
+      illusions: 1
+      initiation: 2
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_elder_titan:
+    display: Elder Titan
+    tags:
+      frontline: 1
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_ember_spirit:
+    display: Ember Spirit
+    tags:
+      initiation: 1
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_enchantress:
+    display: Enchantress
+    tags:
+      frontline: 1
+      push: 1
+      sustain: 2
+    scaling: early
+  npc_dota_hero_enigma:
+    display: Enigma
+    tags:
+      illusions: 1
+      initiation: 1
+      push: 2
+    scaling: mid
+  npc_dota_hero_faceless_void:
+    display: Faceless Void
+    tags:
+      frontline: 1
+      initiation: 1
+    scaling: late
+  npc_dota_hero_furion:
+    display: Nature's Prophet
+    tags:
+      global: 1
+      push: 2
+      split_push: 1
+    scaling: mid
+  npc_dota_hero_grimstroke:
+    display: Grimstroke
+    tags:
+      silence: 1
+    scaling: mid
+  npc_dota_hero_gyrocopter:
+    display: Gyrocopter
+    tags:
+      burst_physical: 2
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_hoodwink:
+    display: Hoodwink
+    tags: {}
+    scaling: mid
+  npc_dota_hero_huskar:
+    display: Huskar
+    tags:
+      frontline: 1
+      initiation: 1
+      push: 1
+    scaling: early
+  npc_dota_hero_invoker:
+    display: Invoker
+    tags:
+      initiation: 1
+      push: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_jakiro:
+    display: Jakiro
+    tags:
+      push: 2
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_juggernaut:
+    display: Juggernaut
+    tags:
+      push: 2
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_keeper_of_the_light:
+    display: Keeper of the Light
+    tags:
+      save: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_kez:
+    display: Kez
+    tags: {}
+    scaling: mid
+  npc_dota_hero_kunkka:
+    display: Kunkka
+    tags:
+      burst_physical: 2
+      frontline: 2
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_largo:
+    display: Largo
+    tags:
+      catch: 2
+      dispel: 1
+      frontline: 1
+      sustain: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_legion_commander:
+    display: Legion Commander
+    tags:
+      dispel: 1
+      frontline: 1
+      initiation: 1
+      pickoff: 1
+      sustain: 2
+    scaling: early
+  npc_dota_hero_leshrac:
+    display: Leshrac
+    tags:
+      burst_magic: 2
+      illusions: 1
+      push: 2
+      sustain: 1
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_lich:
+    display: Lich
+    tags: {}
+    scaling: mid
+  npc_dota_hero_life_stealer:
+    display: Lifestealer
+    tags:
+      frontline: 1
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_lina:
+    display: Lina
+    tags: {}
+    scaling: late
+  npc_dota_hero_lion:
+    display: Lion
+    tags:
+      catch: 2
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_lone_druid:
+    display: Lone Druid
+    tags:
+      frontline: 1
+      push: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_luna:
+    display: Luna
+    tags:
+      burst_magic: 2
+      burst_physical: 2
+      push: 2
+      summons: 2
+    scaling: late
+  npc_dota_hero_lycan:
+    display: Lycan
+    tags:
+      frontline: 1
+      push: 2
+      summons: 2
+    scaling: mid
+  npc_dota_hero_magnataur:
+    display: Magnus
+    tags:
+      initiation: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_marci:
+    display: Marci
+    tags:
+      initiation: 1
+      save: 2
+    scaling: early
+  npc_dota_hero_mars:
+    display: Mars
+    tags:
+      frontline: 1
+      initiation: 2
+    scaling: mid
+  npc_dota_hero_medusa:
+    display: Medusa
+    tags:
+      frontline: 1
+    scaling: late
+  npc_dota_hero_meepo:
+    display: Meepo
+    tags:
+      catch: 2
+      initiation: 1
+      push: 2
+    scaling: early
+  npc_dota_hero_mirana:
+    display: Mirana
+    tags:
+      initiation: 1
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_monkey_king:
+    display: Monkey King
+    tags:
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_morphling:
+    display: Morphling
+    tags:
+      frontline: 1
+    scaling: mid
+  npc_dota_hero_muerta:
+    display: Muerta
+    tags:
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_naga_siren:
+    display: Naga Siren
+    tags:
+      catch: 2
+      illusions: 2
+      initiation: 1
+      push: 2
+      split_push: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_necrolyte:
+    display: Necrophos
+    tags:
+      frontline: 2
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_nevermore:
+    display: Shadow Fiend
+    tags:
+      burst_magic: 2
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_night_stalker:
+    display: Night Stalker
+    tags:
+      frontline: 1
+      initiation: 1
+      pickoff: 1
+      silence: 1
+    scaling: mid
+  npc_dota_hero_nyx_assassin:
+    display: Nyx Assassin
+    tags:
+      initiation: 2
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_obsidian_destroyer:
+    display: Outworld Destroyer
+    tags:
+      pickoff: 1
+      save: 1
+      sustain: 1
+    scaling: late
+  npc_dota_hero_ogre_magi:
+    display: Ogre Magi
+    tags:
+      catch: 2
+      frontline: 2
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_omniknight:
+    display: Omniknight
+    tags:
+      dispel: 1
+      frontline: 1
+      save: 2
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_oracle:
+    display: Oracle
+    tags:
+      dispel: 1
+      save: 2
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_pangolier:
+    display: Pangolier
+    tags:
+      dispel: 1
+      frontline: 1
+      initiation: 1
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_phantom_assassin:
+    display: Phantom Assassin
+    tags:
+      burst_physical: 2
+    scaling: late
+  npc_dota_hero_phantom_lancer:
+    display: Phantom Lancer
+    tags:
+      illusions: 2
+      push: 2
+      split_push: 1
+    scaling: late
+  npc_dota_hero_phoenix:
+    display: Phoenix
+    tags:
+      initiation: 1
+      save: 1
+      sustain: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_primal_beast:
+    display: Primal Beast
+    tags:
+      frontline: 1
+      initiation: 2
+    scaling: early
+  npc_dota_hero_puck:
+    display: Puck
+    tags:
+      initiation: 1
+      silence: 1
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_pudge:
+    display: Pudge
+    tags:
+      frontline: 1
+      initiation: 1
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_pugna:
+    display: Pugna
+    tags:
+      burst_magic: 2
+      push: 2
+      save: 1
+    scaling: mid
+  npc_dota_hero_queenofpain:
+    display: Queen of Pain
+    tags:
+      silence: 1
+      teamfight: 1
+    scaling: early
+  npc_dota_hero_rattletrap:
+    display: Clockwerk
+    tags:
+      channelled: 1
+      frontline: 1
+      initiation: 2
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_razor:
+    display: Razor
+    tags:
+      frontline: 2
+      push: 1
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_riki:
+    display: Riki
+    tags:
+      initiation: 1
+      pickoff: 1
+      silence: 1
+    scaling: mid
+  npc_dota_hero_ringmaster:
+    display: Ringmaster
+    tags:
+      save: 2
+    scaling: mid
+  npc_dota_hero_rubick:
+    display: Rubick
+    tags: {}
+    scaling: mid
+  npc_dota_hero_sand_king:
+    display: Sand King
+    tags:
+      initiation: 1
+      teamfight: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_shadow_demon:
+    display: Shadow Demon
+    tags:
+      break: 1
+      illusions: 2
+      initiation: 1
+      save: 2
+    scaling: mid
+  npc_dota_hero_shadow_shaman:
+    display: Shadow Shaman
+    tags:
+      catch: 2
+      initiation: 1
+      push: 2
+    scaling: mid
+  npc_dota_hero_shredder:
+    display: Timbersaw
+    tags:
+      frontline: 1
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_silencer:
+    display: Silencer
+    tags:
+      global: 1
+      initiation: 1
+      silence: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_skeleton_king:
+    display: Wraith King
+    tags:
+      catch: 2
+      frontline: 1
+      initiation: 1
+    scaling: late
+  npc_dota_hero_skywrath_mage:
+    display: Skywrath Mage
+    tags:
+      burst_magic: 2
+      dispel: 1
+      silence: 1
+    scaling: mid
+  npc_dota_hero_slardar:
+    display: Slardar
+    tags:
+      burst_physical: 2
+      catch: 2
+      frontline: 1
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_slark:
+    display: Slark
+    tags:
+      dispel: 1
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_snapfire:
+    display: Snapfire
+    tags:
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_sniper:
+    display: Sniper
+    tags:
+      frontline: 1
+      push: 1
+    scaling: mid
+  npc_dota_hero_spectre:
+    display: Spectre
+    tags:
+      frontline: 1
+      global: 1
+    scaling: late
+  npc_dota_hero_spirit_breaker:
+    display: Spirit Breaker
+    tags:
+      catch: 2
+      frontline: 1
+      global: 1
+      initiation: 2
+      push: 1
+      split_push: 1
+    scaling: mid
+  npc_dota_hero_storm_spirit:
+    display: Storm Spirit
+    tags:
+      initiation: 2
+      pickoff: 1
+    scaling: late
+  npc_dota_hero_sven:
+    display: Sven
+    tags:
+      burst_physical: 2
+      catch: 2
+      frontline: 1
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_techies:
+    display: Techies
+    tags:
+      initiation: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_templar_assassin:
+    display: Templar Assassin
+    tags: {}
+    scaling: mid
+  npc_dota_hero_terrorblade:
+    display: Terrorblade
+    tags:
+      illusions: 2
+      push: 1
+    scaling: late
+  npc_dota_hero_tidehunter:
+    display: Tidehunter
+    tags:
+      frontline: 2
+      initiation: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_tinker:
+    display: Tinker
+    tags:
+      burst_magic: 2
+      push: 1
+      wave_clear: 1
+    scaling: mid
+  npc_dota_hero_tiny:
+    display: Tiny
+    tags:
+      frontline: 1
+      initiation: 1
+      pickoff: 1
+      push: 1
+    scaling: mid
+  npc_dota_hero_treant:
+    display: Treant Protector
+    tags:
+      frontline: 1
+      global: 1
+      initiation: 1
+      sustain: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_troll_warlord:
+    display: Troll Warlord
+    tags:
+      frontline: 1
+      push: 1
+      sustain: 2
+    scaling: mid
+  npc_dota_hero_tusk:
+    display: Tusk
+    tags:
+      initiation: 2
+      save: 1
+    scaling: early
+  npc_dota_hero_undying:
+    display: Undying
+    tags:
+      frontline: 1
+      push: 1
+      teamfight: 1
+    scaling: early
+  npc_dota_hero_ursa:
+    display: Ursa
+    tags:
+      frontline: 2
+    scaling: mid
+  npc_dota_hero_vengefulspirit:
+    display: Vengeful Spirit
+    tags:
+      burst_physical: 1
+      catch: 2
+      initiation: 1
+      save: 2
+    scaling: mid
+  npc_dota_hero_venomancer:
+    display: Venomancer
+    tags:
+      initiation: 1
+      push: 2
+    scaling: mid
+  npc_dota_hero_viper:
+    display: Viper
+    tags:
+      anti_heal: 1
+      break: 1
+      frontline: 1
+      initiation: 1
+    scaling: mid
+  npc_dota_hero_visage:
+    display: Visage
+    tags:
+      frontline: 1
+      push: 2
+      summons: 2
+    scaling: early
+  npc_dota_hero_void_spirit:
+    display: Void Spirit
+    tags:
+      burst_magic: 2
+      initiation: 1
+    scaling: late
+  npc_dota_hero_warlock:
+    display: Warlock
+    tags:
+      initiation: 1
+      push: 1
+      sustain: 1
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_weaver:
+    display: Weaver
+    tags:
+      pickoff: 1
+    scaling: mid
+  npc_dota_hero_windrunner:
+    display: Windranger
+    tags:
+      catch: 2
+      push: 1
+    scaling: mid
+  npc_dota_hero_winter_wyvern:
+    display: Winter Wyvern
+    tags:
+      frontline: 1
+      initiation: 1
+      save: 2
+    scaling: mid
+  npc_dota_hero_wisp:
+    display: Io
+    tags:
+      global: 1
+      pickoff: 1
+      save: 1
+      sustain: 1
+    scaling: mid
+  npc_dota_hero_witch_doctor:
+    display: Witch Doctor
+    tags:
+      sustain: 2
+      teamfight: 1
+    scaling: mid
+  npc_dota_hero_zuus:
+    display: Zeus
+    tags:
+      burst_magic: 2
+      global: 1
+      summons: 1
+    scaling: mid
