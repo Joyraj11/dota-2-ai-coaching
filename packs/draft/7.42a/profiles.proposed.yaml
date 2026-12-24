@@ -190,7 +190,6 @@ heroes:
     tags:
       frontline: 1
       initiation: 1
-      save: 1
     scaling: late
   npc_dota_hero_dragon_knight:
     display: Dragon Knight
@@ -218,10 +217,7 @@ heroes:
   npc_dota_hero_earthshaker:
     display: Earthshaker
     tags:
-      illusions: 1
-      initiation: 2
-      teamfight: 1
-      wave_clear: 1
+      initiation: 1
     scaling: mid
   npc_dota_hero_elder_titan:
     display: Elder Titan
@@ -247,7 +243,6 @@ heroes:
   npc_dota_hero_enigma:
     display: Enigma
     tags:
-      illusions: 1
       initiation: 1
       push: 2
     scaling: mid
@@ -347,7 +342,6 @@ heroes:
     display: Leshrac
     tags:
       burst_magic: 2
-      illusions: 1
       push: 2
       sustain: 1
       teamfight: 1
@@ -386,7 +380,6 @@ heroes:
       burst_magic: 2
       burst_physical: 2
       push: 2
-      summons: 2
     scaling: late
   npc_dota_hero_lycan:
     display: Lycan
@@ -460,7 +453,7 @@ heroes:
   npc_dota_hero_necrolyte:
     display: Necrophos
     tags:
-      frontline: 2
+      frontline: 1
       sustain: 2
     scaling: mid
   npc_dota_hero_nevermore:
@@ -489,8 +482,7 @@ heroes:
     tags:
       pickoff: 1
       save: 1
-      sustain: 1
-    scaling: late
+    scaling: mid
   npc_dota_hero_ogre_magi:
     display: Ogre Magi
     tags:
@@ -601,7 +593,7 @@ heroes:
   npc_dota_hero_ringmaster:
     display: Ringmaster
     tags:
-      save: 2
+      save: 1
     scaling: mid
   npc_dota_hero_rubick:
     display: Rubick
@@ -654,7 +646,6 @@ heroes:
     display: Skywrath Mage
     tags:
       burst_magic: 2
-      dispel: 1
       silence: 1
     scaling: mid
   npc_dota_hero_slardar:
@@ -669,7 +660,6 @@ heroes:
     display: Slark
     tags:
       dispel: 1
-      pickoff: 1
     scaling: mid
   npc_dota_hero_snapfire:
     display: Snapfire
@@ -695,8 +685,6 @@ heroes:
       frontline: 1
       global: 1
       initiation: 2
-      push: 1
-      split_push: 1
     scaling: mid
   npc_dota_hero_storm_spirit:
     display: Storm Spirit
@@ -782,7 +770,7 @@ heroes:
   npc_dota_hero_ursa:
     display: Ursa
     tags:
-      frontline: 2
+      frontline: 1
     scaling: mid
   npc_dota_hero_vengefulspirit:
     display: Vengeful Spirit
@@ -841,8 +829,6 @@ heroes:
   npc_dota_hero_winter_wyvern:
     display: Winter Wyvern
     tags:
-      frontline: 1
-      initiation: 1
       save: 2
     scaling: mid
   npc_dota_hero_wisp:

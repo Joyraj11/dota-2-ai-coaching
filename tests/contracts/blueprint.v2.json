@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "version": 1,
+  "stub": false,
+  "game_time": 600,
+  "phase": "early",
+  "patch": "7.42a",
+  "draft_source": "draft_guide@7.42a",
+  "templates_version": 1,
+  "you": {"hero": "npc_dota_hero_sven", "role": 1, "slot": "radiant_1"},
+  "we_win_by": {
+    "plan": "protect_carry",
+    "name": "Protect the carry",
+    "text": "Keep the carry farming and alive until it wins fights alone.",
+    "phase_text": "Give the carry a safe lane; stack camps for it.",
+    "score": 0.7662,
+    "needs": ["core_item_timing"],
+    "missing": []
+  },
+  "they_win_by": {
+    "plan": "protect_carry",
+    "name": "Protect the carry",
+    "text": "Keep the carry farming and alive until it wins fights alone.",
+    "score": 0.7392,
+    "deny": "Pressure their carry early; take its farm and kill it before items finish."
+  },
+  "your_job_now": "Farm; you are the win condition. Fight only when key items are ready.",
+  "power_spike": "second core item",
+  "next_window": {"objective": "defend", "text": "Defend towers", "at_game_time": null, "fact": "derived"},
+  "do_not": [],
+  "backup": {"plan": "teamfight_combo", "name": "Teamfight combo", "text": "Win grouped fights with layered area control and burst.", "score": 0.6666},
+  "close_call": false,
+  "confidence": "moderate",
+  "would_change_plan": ["carry dies with buyback down", "carry item timing slips"],
+  "changed_because": null,
+  "previous_plan": null,
+  "assumptions": ["Composition tags are a keyword proposal, not yet reviewed."],
+  "unknown_heroes": [],
+  "guessed_roles": [],
+  "needs": ["core_item_timing"],
+  "synergies": [{"heroes": ["npc_dota_hero_sven", "npc_dota_hero_dazzle"], "reason": "save", "from": "npc_dota_hero_sven"}],
+  "matchups": {},
+  "enemy_problems": [],
+  "profiles": {"ours": {}, "theirs": {}},
+  "ranking": {"ours": [], "theirs": []},
+  "evidence": [
+    {"text": "Protect the carry needs save: we have enough (Dazzle).", "fact": "assumed", "ref": "blueprint.profile.save", "source": "draft_guide@7.42a"}
+  ]
+}

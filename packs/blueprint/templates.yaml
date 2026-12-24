@@ -1,0 +1,225 @@
+# Win-condition templates (roadmap v3.1 section 6.3, plan v2.2 section 7.1).
+#
+# Features are team-profile values: composition tags summed over the five heroes,
+# each weighted by the hero's role (role_weights), plus derived features:
+#   curve_early / curve_mid / curve_late : our strength minus theirs in that window
+#   carry_late    : how well our position 1 scales (0 to 1)
+#   control       : reliable disables (catch tags and chain stuns)
+# required: feature -> threshold. Missing a required feature lowers the score sharply.
+# helpful:  feature -> weight. Each counts up to a value of 1.0.
+schema: 1
+version: 1
+
+role_weights:
+  default:    {1: 0.7, 2: 0.8, 3: 0.9, 4: 0.9, 5: 0.9}
+  save:       {1: 0.2, 2: 0.4, 3: 0.5, 4: 0.9, 5: 1.0}
+  initiation: {1: 0.4, 2: 0.7, 3: 1.0, 4: 0.9, 5: 0.6}
+  catch:      {1: 0.5, 2: 0.8, 3: 0.8, 4: 1.0, 5: 0.9}
+  frontline:  {1: 0.6, 2: 0.6, 3: 1.0, 4: 0.6, 5: 0.5}
+  split_push: {1: 1.0, 2: 0.8, 3: 0.8, 4: 0.4, 5: 0.3}
+  push:       {1: 0.9, 2: 0.9, 3: 0.9, 4: 0.7, 5: 0.6}
+  burst_physical: {1: 1.0, 2: 0.9, 3: 0.7, 4: 0.5, 5: 0.4}
+  burst_magic:    {1: 0.6, 2: 1.0, 3: 0.8, 4: 0.9, 5: 0.8}
+
+# Revision rules (section 6.5). Numbers are starting values to tune from recordings.
+revision:
+  kill_swing: 5            # kills more for one side than the other ...
+  kill_swing_seconds: 180  # ... within this many seconds
+  deaths_count: 2          # the player dies this many times ...
+  deaths_seconds: 240      # ... within this many seconds
+  item_late_seconds: 300   # key item later than the template timing by this much
+  clearly_better: 0.08     # backup must beat primary by this much at two soft triggers
+  close_call: 0.05         # top two within this are reported as close
+
+templates:
+  deathball_push:
+    name: Deathball push
+    text: Group early as five and take towers before the enemy cores come online.
+    window: mid
+    required: {push: 1.2, frontline: 0.8}
+    helpful: {wave_clear: 1.0, sustain: 0.8, summons: 0.6, curve_mid: 1.0, save: 0.5}
+    deny: Stop their five-man push with wave clear and defend high ground with buybacks.
+    phases:
+      early: Win lanes and take the first tower together.
+      mid: Group as five behind the frontline and hit towers one after another.
+      late: End before their carry is complete. Do not wait.
+    roles:
+      1: Join the push as soon as your first core item is done; farm the lane ahead of the group.
+      2: Push your lane hard, then group with the team on every tower.
+      3: Stand in front and tank tower shots while the team hits the building.
+      4: Push with the team and keep smoke and vision ahead of the group.
+      5: Keep the group alive under towers; place wards on the next tower's approaches.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [save_ally], 5: [save_ally]}
+    spikes: {1: first core item, 2: level 6 and first item, 3: level 6, 4: level 6, 5: Glimmer or Force}
+    objectives: [towers, tormentor, roshan]
+    breaks_on_enemy_tags: [wave_clear, teamfight]
+    breaking_items: [item_pipe, item_crimson_guard, item_shivas_guard]
+    failing_signs: [no tower by 15 minutes, team keeps splitting up]
+
+  teamfight_combo:
+    name: Teamfight combo
+    text: Win grouped fights with layered area control and burst.
+    window: mid
+    required: {teamfight: 1.0, initiation: 1.0}
+    helpful: {control: 1.0, burst_magic: 0.8, frontline: 0.6, save: 0.5, curve_mid: 0.8}
+    deny: Spread out, bait their ultimates and fight when their key spells are down.
+    phases:
+      early: Get levels for ultimates; avoid giving free kills.
+      mid: Fight together when the key ultimates and Blink are ready.
+      late: Take fights on your terms near objectives; never fight with ultimates down.
+    roles:
+      1: Arrive after the initiation and clean up; do not start the fight.
+      2: Follow the initiation with your burst on clumped enemies.
+      3: Start the fight on as many enemies as you can catch.
+      4: Layer your control right after the initiation lands.
+      5: Save the initiator or the carry once the fight starts.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [initiation], 5: [save_ally]}
+    spikes: {1: first core item, 2: level 6, 3: Blink and level 6, 4: level 6, 5: level 6 and Glimmer or Force}
+    objectives: [roshan, tormentor, towers]
+    breaks_on_enemy_tags: [split_push, save, dispel]
+    breaking_items: [item_black_king_bar, item_lotus_orb, item_aeon_disk]
+    failing_signs: [initiation lands on one hero only, fights happen with ultimates down]
+
+  pickoff_choke:
+    name: Pick-off and choke
+    text: Catch heroes who move alone and control the map with vision.
+    window: early
+    required: {pickoff: 0.8, catch: 0.8}
+    helpful: {global: 1.0, burst_magic: 0.8, silence: 0.6, curve_early: 1.0, initiation: 0.4}
+    deny: Move in groups, carry detection and keep wards on the routes they use.
+    phases:
+      early: Rotate and gank lanes with smoke; deny the enemy safe farm.
+      mid: Hold vision in their jungle and catch anyone farming alone.
+      late: Catch one hero before every objective, then take it.
+    roles:
+      1: Farm safely and join the catches that happen near you.
+      2: Rune, rotate and gank; your level lead is the plan.
+      3: Pressure the enemy offlane and join smokes.
+      4: Smoke and gank lanes; you start most catches.
+      5: Ward their jungle and join the smoke when it is near.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [initiation], 5: [save_ally]}
+    spikes: {1: first core item, 2: level 6, 3: level 6, 4: smoke and level 6, 5: wards placed}
+    objectives: [catch_first, towers, roshan]
+    breaks_on_enemy_tags: [save, teamfight, frontline]
+    breaking_items: [item_ghost, item_glimmer_cape, item_force_staff, item_dust]
+    failing_signs: [catches stop landing, enemies always move in groups]
+
+  split_push:
+    name: Split push
+    text: Pressure several lanes at once so the enemy cannot group.
+    window: mid
+    required: {split_push: 1.0, push: 1.0}
+    helpful: {global: 1.0, wave_clear: 0.8, illusions: 0.6, summons: 0.6, curve_mid: 0.6}
+    deny: Kill the split pusher with a catch, or force a five-man fight while they are spread.
+    phases:
+      early: Farm and get the hero that splits to its items.
+      mid: Push a far lane while the team holds the opposite side safely.
+      late: Draw enemies away, then take the objective that opens.
+    roles:
+      1: Push the far lane and leave when they come for you.
+      2: Push a lane opposite your carry to split their attention.
+      3: Hold the middle with the team and avoid five-man fights.
+      4: Keep vision around the splitting hero's lane.
+      5: Defend with the team; do not give a free fight.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [save_ally], 5: [save_ally]}
+    spikes: {1: escape item, 2: first core item, 3: level 6, 4: level 6, 5: level 6}
+    objectives: [towers, outposts, roshan]
+    breaks_on_enemy_tags: [global, pickoff, catch]
+    breaking_items: [item_gem, item_blink, item_sheepstick]
+    failing_signs: [the splitting hero dies alone, team loses fights four versus five]
+
+  protect_carry:
+    name: Protect the carry
+    text: Keep the carry farming and alive until it wins fights alone.
+    window: late
+    required: {carry_late: 0.6, save: 1.0}
+    helpful: {frontline: 0.8, sustain: 0.6, wave_clear: 0.6, curve_late: 1.0}
+    deny: Pressure their carry early; take its farm and kill it before items finish.
+    phases:
+      early: Give the carry a safe lane; stack camps for it.
+      mid: Defend towers, keep the carry's farm safe, avoid even fights.
+      late: Fight around the carry once its key items are done.
+    roles:
+      1: Farm; you are the win condition. Fight only when key items are ready.
+      2: Take space and draw enemies away from your carry.
+      3: Hold the enemy offlane away from your carry and stand in front in fights.
+      4: Stack camps and keep the carry's farming area warded.
+      5: Stay near the carry and save it in every fight.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [save_ally], 5: [save_ally]}
+    spikes: {1: second core item, 2: level 6, 3: level 6, 4: Force Staff, 5: Glimmer or Force}
+    objectives: [defend, roshan_late]
+    breaks_on_enemy_tags: [pickoff, global, split_push]
+    breaking_items: [item_nullifier, item_abyssal_blade, item_sheepstick]
+    failing_signs: [carry dies with buyback down, carry item timing slips]
+
+  tempo_snowball:
+    name: Tempo snowball
+    text: Turn early lane wins into kills, towers and map control before they scale.
+    window: early
+    required: {curve_early: 0.15, initiation: 0.8}
+    helpful: {pickoff: 1.0, push: 0.8, burst_physical: 0.6, burst_magic: 0.6, catch: 0.6}
+    deny: Survive the early game, trade towers if needed, and wait for your timings.
+    phases:
+      early: Win lanes and gank; every kill should become a tower or Tormentor.
+      mid: Keep pressure; do not let them farm safely.
+      late: You are weaker now. End before this phase or play safe.
+    roles:
+      1: Take the tower when a kill opens it; keep farming between fights.
+      2: Rotate early; your tempo starts the snowball.
+      3: Win your lane and pressure towers early.
+      4: Gank every lane you can reach.
+      5: Keep wards up so ganks have vision, and join the fights.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [initiation], 5: [save_ally]}
+    spikes: {1: first item, 2: bottle and level 6, 3: level 6, 4: level 6, 5: level 6}
+    objectives: [towers, tormentor, roshan]
+    breaks_on_enemy_tags: [wave_clear, save, sustain]
+    breaking_items: [item_pipe, item_glimmer_cape, item_force_staff]
+    failing_signs: [lanes lost, no tower by 12 minutes]
+
+  roshan_control:
+    name: Roshan control
+    text: Take Roshan and Aegis at every window and fight with Aegis.
+    window: mid
+    required: {burst_physical: 1.2, frontline: 0.8, curve_mid: 0.1}
+    helpful: {frontline: 1.0, sustain: 0.6, summons: 0.6, initiation: 0.6, control: 0.6}
+    deny: Watch the pit, ward it, and contest Roshan when their key spells are down.
+    phases:
+      early: Get the cores to the items that kill Roshan quickly.
+      mid: Take Roshan at each window; push with the Aegis.
+      late: Control the pit; never give them a free Roshan.
+    roles:
+      1: Hit Roshan fast; be ready to fight with the Aegis.
+      2: Help kill Roshan and guard the pit entrance.
+      3: Tank Roshan or guard the pit.
+      4: Ward around the pit and check for the enemy.
+      5: Ward the pit and keep the team's health up.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [save_ally], 5: [save_ally]}
+    spikes: {1: first core item, 2: level 6 and first item, 3: level 6, 4: level 6, 5: level 6}
+    objectives: [roshan, tormentor, towers]
+    breaks_on_enemy_tags: [teamfight, initiation]
+    breaking_items: []
+    failing_signs: [enemy takes Roshan, Aegis is not used to push]
+
+  outscale_defend:
+    name: Outscale and defend
+    text: Defend towers, avoid bad fights, and win after the cores are complete.
+    window: late
+    required: {curve_late: 0.1, wave_clear: 0.8}
+    helpful: {save: 1.0, frontline: 0.6, teamfight: 0.6, carry_late: 0.8, sustain: 0.6}
+    deny: Push early and force fights before their late game arrives.
+    phases:
+      early: Survive the lanes; give up little.
+      mid: Clear waves, defend under towers, take only safe fights.
+      late: Fight once the cores are complete; take Roshan then.
+    roles:
+      1: Farm safely; your items decide the game.
+      2: Clear waves and stay alive; do not trade your life for nothing.
+      3: Hold the line, clear waves and stand in front when they dive.
+      4: Ward defensively and help clear waves.
+      5: Keep everyone alive; save before you attack.
+    needs: {1: [core_item_timing], 2: [core_item_timing], 3: [initiation], 4: [save_ally], 5: [save_ally]}
+    spikes: {1: second core item, 2: second item, 3: level 12, 4: level 12, 5: Glimmer or Force}
+    objectives: [defend, roshan_late]
+    breaks_on_enemy_tags: [split_push, push, pickoff]
+    breaking_items: [item_heavens_halberd, item_nullifier]
+    failing_signs: [towers fall before 20 minutes, buybacks used early]

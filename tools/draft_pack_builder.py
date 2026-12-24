@@ -168,6 +168,7 @@ CHECKS: dict[str, dict[str, Any]] = {
 }
 
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
+COUNTER_WORDS = re.compile(r"\b(against|punish\w*|counter\w*)\b")
 
 
 class DraftBuildError(ValueError):
@@ -289,7 +290,10 @@ def propose_profiles(heroes: dict[str, Any], pack: PatchPack) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for key in sorted(heroes):
         entry = heroes[key]
-        strengths = str(entry.get("strengths", "")).lower()
+        # A clause about what the hero beats ("excellent against illusion armies")
+        # describes the enemy, not this hero's toolkit.
+        clauses = re.split(r"[;.]", str(entry.get("strengths", "")).lower())
+        strengths = "; ".join(c for c in clauses if not COUNTER_WORDS.search(c))
         weaknesses = str(entry.get("weaknesses", "")).lower()
         known = {f"role:{r}" for r in (pack.heroes.get(key) or {}).get("roles") or []}
         known |= {f"threat:{t}" for t in pack.hero_tags.get(key) or {}}
